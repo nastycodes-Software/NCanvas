@@ -1,0 +1,76 @@
+{
+  "_doc": "Presentation of the NCanvas Form renderer, expressed as Tailwind classes.\n\nThis replaces FormRenderer::BASE_CSS. Forms keep full ownership of their schema, fields, steps, validation, logic and submissions — only the presentation moved onto the shared theme, so a form is styled by the same tokens and utilities as everything else on the page and there is no separate form stylesheet to keep in sync.\n\nThe `nc-form-*` class names survive as behavioural/targeting hooks (they pair with `data-part`), but they carry no styling of their own.",
+
+  "parts": {
+    "form": "flex flex-col gap-5",
+
+    "step": "m-0 min-w-0 border-0 p-0",
+    "stepTitle": "m-0 mb-1 p-0 text-lg font-semibold",
+    "stepDescription": "m-0 mb-3 text-muted-foreground",
+    "stepQuestion": "m-0 mb-2 p-0 text-2xl font-semibold leading-tight tracking-tight text-balance md:text-3xl",
+    "stepEnter": "transition duration-300 ease-out data-[nc-entering]:translate-y-2 data-[nc-entering]:opacity-0 motion-reduce:transition-none",
+    "labelHidden": "sr-only",
+
+    "choices": "mt-1 grid gap-3 lg:grid-cols-2",
+    "choice": "relative flex min-h-14 cursor-pointer items-start gap-3 rounded-xl border border-border bg-background p-4 transition-colors hover:border-foreground/40 has-[:checked]:border-primary has-[:checked]:bg-primary/5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring has-[:disabled]:cursor-not-allowed",
+    "choiceText": "flex min-w-0 flex-col gap-0.5",
+    "choiceLabel": "font-medium leading-snug",
+    "choiceHint": "text-sm leading-snug text-muted-foreground",
+
+    "review": "m-0 mb-6 flex flex-col border-t border-border",
+    "reviewItem": "group flex w-full cursor-pointer items-baseline gap-4 border-0 border-b border-border bg-transparent px-0 py-3 text-start text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-ring",
+    "reviewTerm": "w-28 shrink-0 text-sm text-muted-foreground sm:w-36",
+    "reviewValue": "min-w-0 flex-1 break-words",
+    "reviewEdit": "shrink-0 text-sm text-muted-foreground underline-offset-4 group-hover:text-primary group-hover:underline",
+
+    "fields": "grid grid-cols-6 gap-5",
+    "field": "col-span-6 flex min-w-0 flex-col gap-1.5",
+    "fieldHalf": "md:col-span-3",
+    "fieldThird": "md:col-span-2",
+    "fieldTwoThirds": "md:col-span-4",
+
+    "label": "font-medium leading-snug",
+    "required": "ms-0.5 text-danger",
+    "help": "m-0 text-sm text-muted-foreground",
+    "error": "m-0 text-sm text-danger",
+
+    "control": "w-full rounded-md border border-border bg-background px-3 py-2.5 text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[invalid=true]:border-danger",
+    "textarea": "min-h-30 resize-y",
+
+    "selectWrap": "relative min-w-0",
+    "select": "cursor-pointer appearance-none pe-11",
+    "selectIcon": "pointer-events-none absolute end-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground",
+
+    "toggle": "relative mt-px inline-grid size-5 shrink-0 place-items-center",
+    "toggleControl": "peer col-start-1 row-start-1 m-0 size-5 cursor-pointer appearance-none rounded-[0.3125rem] border border-border bg-background transition-colors checked:border-primary checked:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[invalid=true]:border-danger disabled:cursor-not-allowed disabled:opacity-60",
+    "toggleControlRadio": "rounded-full",
+    "toggleMark": "pointer-events-none col-start-1 row-start-1 size-3.5 text-primary-foreground opacity-0 transition-opacity peer-checked:opacity-100",
+
+    "checkbox": "flex items-start gap-3",
+    "checkboxLabel": "font-normal",
+
+    "group": "m-0 min-w-0 border-0 p-0",
+    "options": "mt-1.5 flex flex-col gap-2",
+    "optionsHorizontal": "flex-row flex-wrap gap-4",
+    "option": "flex items-start gap-3",
+    "optionLabel": "font-normal",
+
+    "actions": "flex flex-wrap items-center gap-3",
+    "button": "cursor-pointer rounded-lg border border-transparent bg-primary px-6 py-3 font-semibold leading-tight text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-progress disabled:opacity-60",
+    "buttonBack": "cursor-pointer rounded-lg border border-border bg-transparent px-6 py-3 font-semibold leading-tight text-foreground transition-colors hover:bg-muted",
+
+    "progressList": "m-0 flex list-none flex-wrap gap-4 p-0 text-sm text-muted-foreground",
+    "progressItem": "aria-[current=step]:font-semibold aria-[current=step]:text-primary",
+    "progressLabel": "m-0 mb-2 text-sm text-muted-foreground",
+    "progressTrack": "relative h-1 w-full overflow-hidden rounded-full bg-muted",
+    "progressFill": "absolute inset-y-0 start-0 w-full origin-left scale-x-0 bg-primary transition-transform duration-500 ease-out motion-reduce:transition-none",
+    "keyHint": "text-sm text-muted-foreground max-sm:hidden",
+
+    "status": "m-0 data-[nc-tone=error]:text-danger",
+    "success": "flex flex-col gap-2",
+    "successHeading": "text-xl font-semibold",
+
+    "placeholder": "rounded-lg border border-dashed border-border p-6 text-center text-muted-foreground",
+    "honeypot": "absolute start-[-9999px] size-px overflow-hidden"
+  }
+}

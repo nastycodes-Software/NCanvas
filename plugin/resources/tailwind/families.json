@@ -1,0 +1,310 @@
+{
+  "_doc": "Functional (value-taking) Tailwind utility families.\n\nA family entry is either a single spec, or { variants: [spec, ...] } for polymorphic families such as `text` (font-size OR color). Specs are tried in order; the first that resolves the value wins.\n\nspec fields:\n  order          canonical emission order (see statics.json)\n  css            CSS properties the resolved value is written to\n  kind           spacing | color | theme | themeOrSpacing | number | integer | px | percent | degree | ms | span | gridTemplate | ratio | keyword | raw | url | gradient | content\n  namespace      theme namespace for kind=theme (`radius` -> var(--radius-lg))\n  keywords       literal value map, consulted before `kind`\n  bare           value used when the utility is written without one (`border`, `blur`)\n  negative       family accepts a leading `-`\n  fractions      family accepts `1/2` style fractions (-> percentage)\n  containers     family also resolves the `--container-*` namespace (`max-w-2xl`)\n  arbitrary      value type accepted from `[...]` / `(...)`: length | color | number | any\n  childSelector  emit against `& > * + *` instead of the element itself\n  forceSelector  emit against this selector instead of the element itself\n  lineHeight     font-size specs also emit the paired `--text-*--line-height`\n  wrap           wrap the resolved value, e.g. `blur({value})`\n  compose        compose group (see composeGroups) this spec contributes to\n  composeVar     the custom property this spec writes inside its compose group\n  gradientStop   from | via | to\n  special        compiler-implemented utility (`container`)",
+
+  "composeGroups": {
+    "_doc": "Families that share one CSS property compose through custom properties instead of overwriting each other, mirroring how Tailwind keeps `blur-sm brightness-50` or `translate-x-2 translate-y-4` additive. The group's `template` is re-emitted by every member so whichever member sorts last still carries all the slots.",
+    "transform": { "property": "transform", "template": "skewX(var(--nc-skew-x, 0)) skewY(var(--nc-skew-y, 0))" },
+    "translate": { "property": "translate", "template": "var(--nc-translate-x, 0) var(--nc-translate-y, 0)" },
+    "scale": { "property": "scale", "template": "var(--nc-scale-x, 1) var(--nc-scale-y, 1)" },
+    "filter": { "property": "filter", "template": "var(--nc-blur,) var(--nc-brightness,) var(--nc-contrast,) var(--nc-grayscale,) var(--nc-hue-rotate,) var(--nc-invert,) var(--nc-saturate,) var(--nc-sepia,) var(--nc-drop-shadow,)" },
+    "backdrop": { "property": "backdrop-filter", "template": "var(--nc-backdrop-blur,) var(--nc-backdrop-brightness,) var(--nc-backdrop-saturate,) var(--nc-backdrop-opacity,)" },
+    "boxShadow": { "property": "box-shadow", "template": "var(--nc-shadow, 0 0 #0000), var(--nc-inset-shadow, 0 0 #0000), var(--nc-ring, 0 0 #0000)" }
+  },
+
+  "families": {
+    "container": { "order": 1650, "special": "container" },
+
+    "inset":   { "order": 1150, "css": ["inset"], "kind": "spacing", "negative": true, "fractions": true, "keywords": { "auto": "auto", "full": "100%", "px": "1px" }, "arbitrary": "length" },
+    "inset-x": { "order": 1151, "css": ["left", "right"], "kind": "spacing", "negative": true, "fractions": true, "keywords": { "auto": "auto", "full": "100%", "px": "1px" }, "arbitrary": "length" },
+    "inset-y": { "order": 1152, "css": ["top", "bottom"], "kind": "spacing", "negative": true, "fractions": true, "keywords": { "auto": "auto", "full": "100%", "px": "1px" }, "arbitrary": "length" },
+    "top":     { "order": 1153, "css": ["top"], "kind": "spacing", "negative": true, "fractions": true, "keywords": { "auto": "auto", "full": "100%", "px": "1px" }, "arbitrary": "length" },
+    "right":   { "order": 1154, "css": ["right"], "kind": "spacing", "negative": true, "fractions": true, "keywords": { "auto": "auto", "full": "100%", "px": "1px" }, "arbitrary": "length" },
+    "bottom":  { "order": 1155, "css": ["bottom"], "kind": "spacing", "negative": true, "fractions": true, "keywords": { "auto": "auto", "full": "100%", "px": "1px" }, "arbitrary": "length" },
+    "left":    { "order": 1156, "css": ["left"], "kind": "spacing", "negative": true, "fractions": true, "keywords": { "auto": "auto", "full": "100%", "px": "1px" }, "arbitrary": "length" },
+    "start":   { "order": 1157, "css": ["inset-inline-start"], "kind": "spacing", "negative": true, "fractions": true, "keywords": { "auto": "auto", "full": "100%", "px": "1px" }, "arbitrary": "length" },
+    "end":     { "order": 1158, "css": ["inset-inline-end"], "kind": "spacing", "negative": true, "fractions": true, "keywords": { "auto": "auto", "full": "100%", "px": "1px" }, "arbitrary": "length" },
+
+    "z":     { "order": 1250, "css": ["z-index"], "kind": "integer", "negative": true, "keywords": { "auto": "auto" }, "arbitrary": "number" },
+    "order": { "order": 1300, "css": ["order"], "kind": "integer", "negative": true, "keywords": { "first": "-9999", "last": "9999", "none": "0" }, "arbitrary": "number" },
+
+    "col-span":  { "order": 1350, "css": ["grid-column"], "kind": "span", "arbitrary": "any" },
+    "col-start": { "order": 1351, "css": ["grid-column-start"], "kind": "integer", "negative": true, "keywords": { "auto": "auto" }, "arbitrary": "any" },
+    "col-end":   { "order": 1352, "css": ["grid-column-end"], "kind": "integer", "negative": true, "keywords": { "auto": "auto" }, "arbitrary": "any" },
+    "col":       { "order": 1353, "css": ["grid-column"], "kind": "raw", "arbitrary": "any" },
+    "row-span":  { "order": 1360, "css": ["grid-row"], "kind": "span", "arbitrary": "any" },
+    "row-start": { "order": 1361, "css": ["grid-row-start"], "kind": "integer", "negative": true, "keywords": { "auto": "auto" }, "arbitrary": "any" },
+    "row-end":   { "order": 1362, "css": ["grid-row-end"], "kind": "integer", "negative": true, "keywords": { "auto": "auto" }, "arbitrary": "any" },
+    "row":       { "order": 1363, "css": ["grid-row"], "kind": "raw", "arbitrary": "any" },
+
+    "m":  { "order": 1450, "css": ["margin"], "kind": "spacing", "negative": true, "keywords": { "auto": "auto", "px": "1px" }, "arbitrary": "length" },
+    "mx": { "order": 1451, "css": ["margin-left", "margin-right"], "kind": "spacing", "negative": true, "keywords": { "auto": "auto", "px": "1px" }, "arbitrary": "length" },
+    "my": { "order": 1452, "css": ["margin-top", "margin-bottom"], "kind": "spacing", "negative": true, "keywords": { "auto": "auto", "px": "1px" }, "arbitrary": "length" },
+    "mt": { "order": 1453, "css": ["margin-top"], "kind": "spacing", "negative": true, "keywords": { "auto": "auto", "px": "1px" }, "arbitrary": "length" },
+    "mr": { "order": 1454, "css": ["margin-right"], "kind": "spacing", "negative": true, "keywords": { "auto": "auto", "px": "1px" }, "arbitrary": "length" },
+    "mb": { "order": 1455, "css": ["margin-bottom"], "kind": "spacing", "negative": true, "keywords": { "auto": "auto", "px": "1px" }, "arbitrary": "length" },
+    "ml": { "order": 1456, "css": ["margin-left"], "kind": "spacing", "negative": true, "keywords": { "auto": "auto", "px": "1px" }, "arbitrary": "length" },
+    "ms": { "order": 1457, "css": ["margin-inline-start"], "kind": "spacing", "negative": true, "keywords": { "auto": "auto", "px": "1px" }, "arbitrary": "length" },
+    "me": { "order": 1458, "css": ["margin-inline-end"], "kind": "spacing", "negative": true, "keywords": { "auto": "auto", "px": "1px" }, "arbitrary": "length" },
+
+    "size":  { "order": 1700, "css": ["width", "height"], "kind": "spacing", "fractions": true, "keywords": { "auto": "auto", "full": "100%", "min": "min-content", "max": "max-content", "fit": "fit-content", "px": "1px" }, "arbitrary": "length" },
+    "w":     { "order": 1710, "css": ["width"], "kind": "spacing", "fractions": true, "containers": true, "keywords": { "auto": "auto", "full": "100%", "screen": "100vw", "dvw": "100dvw", "svw": "100svw", "lvw": "100lvw", "min": "min-content", "max": "max-content", "fit": "fit-content", "px": "1px" }, "arbitrary": "length" },
+    "min-w": { "order": 1715, "css": ["min-width"], "kind": "spacing", "fractions": true, "containers": true, "keywords": { "auto": "auto", "full": "100%", "screen": "100vw", "min": "min-content", "max": "max-content", "fit": "fit-content", "px": "1px" }, "arbitrary": "length" },
+    "max-w": { "order": 1720, "css": ["max-width"], "kind": "spacing", "fractions": true, "containers": true, "keywords": { "none": "none", "full": "100%", "screen": "100vw", "min": "min-content", "max": "max-content", "fit": "fit-content", "prose": "65ch", "px": "1px" }, "arbitrary": "length" },
+    "h":     { "order": 1730, "css": ["height"], "kind": "spacing", "fractions": true, "keywords": { "auto": "auto", "full": "100%", "screen": "100vh", "dvh": "100dvh", "svh": "100svh", "lvh": "100lvh", "min": "min-content", "max": "max-content", "fit": "fit-content", "px": "1px" }, "arbitrary": "length" },
+    "min-h": { "order": 1735, "css": ["min-height"], "kind": "spacing", "fractions": true, "keywords": { "auto": "auto", "full": "100%", "screen": "100vh", "dvh": "100dvh", "svh": "100svh", "lvh": "100lvh", "min": "min-content", "max": "max-content", "fit": "fit-content", "px": "1px" }, "arbitrary": "length" },
+    "max-h": { "order": 1740, "css": ["max-height"], "kind": "spacing", "fractions": true, "keywords": { "none": "none", "full": "100%", "screen": "100vh", "dvh": "100dvh", "svh": "100svh", "lvh": "100lvh", "min": "min-content", "max": "max-content", "fit": "fit-content", "px": "1px" }, "arbitrary": "length" },
+
+    "basis":  { "order": 1760, "css": ["flex-basis"], "kind": "spacing", "fractions": true, "containers": true, "keywords": { "auto": "auto", "full": "100%", "px": "1px" }, "arbitrary": "length" },
+    "shrink": { "order": 1770, "css": ["flex-shrink"], "kind": "number", "arbitrary": "number" },
+    "grow":   { "order": 1780, "css": ["flex-grow"], "kind": "number", "arbitrary": "number" },
+    "flex":   { "order": 1790, "css": ["flex"], "kind": "number", "fractions": true, "arbitrary": "any" },
+
+    "border-spacing": { "order": 1830, "css": ["border-spacing"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+
+    "origin":      { "order": 1855, "css": ["transform-origin"], "kind": "keyword", "keywords": { "center": "center", "top": "top", "top-right": "top right", "right": "right", "bottom-right": "bottom right", "bottom": "bottom", "bottom-left": "bottom left", "left": "left", "top-left": "top left" }, "arbitrary": "any" },
+    "scale":       { "order": 1861, "css": [], "kind": "percent", "negative": true, "compose": "scale", "composeVar": ["--nc-scale-x", "--nc-scale-y"], "arbitrary": "number" },
+    "scale-x":     { "order": 1862, "css": [], "kind": "percent", "negative": true, "compose": "scale", "composeVar": ["--nc-scale-x"], "arbitrary": "number" },
+    "scale-y":     { "order": 1863, "css": [], "kind": "percent", "negative": true, "compose": "scale", "composeVar": ["--nc-scale-y"], "arbitrary": "number" },
+    "rotate":      { "order": 1864, "css": ["rotate"], "kind": "degree", "negative": true, "keywords": { "none": "none" }, "arbitrary": "any" },
+    "translate-x": { "order": 1865, "css": [], "kind": "spacing", "negative": true, "fractions": true, "compose": "translate", "composeVar": ["--nc-translate-x"], "keywords": { "full": "100%", "px": "1px" }, "arbitrary": "length" },
+    "translate-y": { "order": 1866, "css": [], "kind": "spacing", "negative": true, "fractions": true, "compose": "translate", "composeVar": ["--nc-translate-y"], "keywords": { "full": "100%", "px": "1px" }, "arbitrary": "length" },
+    "skew-x":      { "order": 1867, "css": [], "kind": "degree", "negative": true, "compose": "transform", "composeVar": ["--nc-skew-x"], "arbitrary": "any" },
+    "skew-y":      { "order": 1868, "css": [], "kind": "degree", "negative": true, "compose": "transform", "composeVar": ["--nc-skew-y"], "arbitrary": "any" },
+
+    "animate": { "order": 1900, "css": ["animation"], "kind": "theme", "namespace": "animate", "arbitrary": "any" },
+
+    "list": { "order": 2050, "css": ["list-style-type"], "kind": "raw", "arbitrary": "any" },
+
+    "columns": { "order": 2100, "css": ["columns"], "kind": "integer", "containers": true, "keywords": { "auto": "auto" }, "arbitrary": "any" },
+
+    "auto-cols":  { "order": 2160, "css": ["grid-auto-columns"], "kind": "raw", "arbitrary": "any" },
+    "auto-rows":  { "order": 2170, "css": ["grid-auto-rows"], "kind": "raw", "arbitrary": "any" },
+    "grid-cols":  { "order": 2200, "css": ["grid-template-columns"], "kind": "gridTemplate", "arbitrary": "any" },
+    "grid-rows":  { "order": 2210, "css": ["grid-template-rows"], "kind": "gridTemplate", "arbitrary": "any" },
+
+    "gap":   { "order": 2400, "css": ["gap"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "gap-x": { "order": 2401, "css": ["column-gap"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "gap-y": { "order": 2402, "css": ["row-gap"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+
+    "space-x": { "order": 2450, "css": ["margin-inline-start"], "kind": "spacing", "negative": true, "childSelector": true, "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "space-y": { "order": 2451, "css": ["margin-top"], "kind": "spacing", "negative": true, "childSelector": true, "keywords": { "px": "1px" }, "arbitrary": "length" },
+
+    "divide-x": { "order": 2500, "css": ["border-inline-start-width"], "kind": "px", "bare": "1px", "childSelector": true, "arbitrary": "length" },
+    "divide-y": { "order": 2501, "css": ["border-top-width"], "kind": "px", "bare": "1px", "childSelector": true, "arbitrary": "length" },
+    "divide": {
+      "variants": [
+        { "order": 2510, "css": ["border-style"], "kind": "keyword", "childSelector": true, "keywords": { "solid": "solid", "dashed": "dashed", "dotted": "dotted", "double": "double", "none": "none" } },
+        { "order": 2520, "css": ["border-color"], "kind": "color", "childSelector": true, "arbitrary": "color" }
+      ]
+    },
+
+    "overscroll":   { "order": 2650, "css": ["overscroll-behavior"], "kind": "keyword", "keywords": { "auto": "auto", "contain": "contain", "none": "none" } },
+    "overscroll-x": { "order": 2651, "css": ["overscroll-behavior-x"], "kind": "keyword", "keywords": { "auto": "auto", "contain": "contain", "none": "none" } },
+    "overscroll-y": { "order": 2652, "css": ["overscroll-behavior-y"], "kind": "keyword", "keywords": { "auto": "auto", "contain": "contain", "none": "none" } },
+    "scroll":       { "order": 2700, "css": ["scroll-behavior"], "kind": "keyword", "keywords": { "auto": "auto", "smooth": "smooth" } },
+    "scroll-m":  { "order": 2701, "css": ["scroll-margin"], "kind": "spacing", "negative": true, "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "scroll-mx": { "order": 2702, "css": ["scroll-margin-inline"], "kind": "spacing", "negative": true, "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "scroll-my": { "order": 2703, "css": ["scroll-margin-block"], "kind": "spacing", "negative": true, "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "scroll-ms": { "order": 2704, "css": ["scroll-margin-inline-start"], "kind": "spacing", "negative": true, "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "scroll-me": { "order": 2705, "css": ["scroll-margin-inline-end"], "kind": "spacing", "negative": true, "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "scroll-mt": { "order": 2706, "css": ["scroll-margin-top"], "kind": "spacing", "negative": true, "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "scroll-mr": { "order": 2707, "css": ["scroll-margin-right"], "kind": "spacing", "negative": true, "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "scroll-mb": { "order": 2708, "css": ["scroll-margin-bottom"], "kind": "spacing", "negative": true, "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "scroll-ml": { "order": 2709, "css": ["scroll-margin-left"], "kind": "spacing", "negative": true, "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "scroll-p":  { "order": 2711, "css": ["scroll-padding"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "scroll-px": { "order": 2712, "css": ["scroll-padding-inline"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "scroll-py": { "order": 2713, "css": ["scroll-padding-block"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "scroll-ps": { "order": 2714, "css": ["scroll-padding-inline-start"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "scroll-pe": { "order": 2715, "css": ["scroll-padding-inline-end"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "scroll-pt": { "order": 2716, "css": ["scroll-padding-top"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "scroll-pr": { "order": 2717, "css": ["scroll-padding-right"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "scroll-pb": { "order": 2718, "css": ["scroll-padding-bottom"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "scroll-pl": { "order": 2719, "css": ["scroll-padding-left"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+
+    "rounded":    { "order": 2900, "css": ["border-radius"], "kind": "theme", "namespace": "radius", "bareTheme": true, "keywords": { "full": "calc(infinity * 1px)", "none": "0" }, "arbitrary": "length" },
+    "rounded-t":  { "order": 2901, "css": ["border-top-left-radius", "border-top-right-radius"], "kind": "theme", "namespace": "radius", "bareTheme": true, "keywords": { "full": "calc(infinity * 1px)", "none": "0" }, "arbitrary": "length" },
+    "rounded-r":  { "order": 2902, "css": ["border-top-right-radius", "border-bottom-right-radius"], "kind": "theme", "namespace": "radius", "bareTheme": true, "keywords": { "full": "calc(infinity * 1px)", "none": "0" }, "arbitrary": "length" },
+    "rounded-b":  { "order": 2903, "css": ["border-bottom-right-radius", "border-bottom-left-radius"], "kind": "theme", "namespace": "radius", "bareTheme": true, "keywords": { "full": "calc(infinity * 1px)", "none": "0" }, "arbitrary": "length" },
+    "rounded-l":  { "order": 2904, "css": ["border-top-left-radius", "border-bottom-left-radius"], "kind": "theme", "namespace": "radius", "bareTheme": true, "keywords": { "full": "calc(infinity * 1px)", "none": "0" }, "arbitrary": "length" },
+    "rounded-s":  { "order": 2905, "css": ["border-start-start-radius", "border-end-start-radius"], "kind": "theme", "namespace": "radius", "bareTheme": true, "keywords": { "full": "calc(infinity * 1px)", "none": "0" }, "arbitrary": "length" },
+    "rounded-e":  { "order": 2906, "css": ["border-start-end-radius", "border-end-end-radius"], "kind": "theme", "namespace": "radius", "bareTheme": true, "keywords": { "full": "calc(infinity * 1px)", "none": "0" }, "arbitrary": "length" },
+    "rounded-ss": { "order": 2907, "css": ["border-start-start-radius"], "kind": "theme", "namespace": "radius", "bareTheme": true, "keywords": { "full": "calc(infinity * 1px)", "none": "0" }, "arbitrary": "length" },
+    "rounded-se": { "order": 2907, "css": ["border-start-end-radius"], "kind": "theme", "namespace": "radius", "bareTheme": true, "keywords": { "full": "calc(infinity * 1px)", "none": "0" }, "arbitrary": "length" },
+    "rounded-es": { "order": 2907, "css": ["border-end-start-radius"], "kind": "theme", "namespace": "radius", "bareTheme": true, "keywords": { "full": "calc(infinity * 1px)", "none": "0" }, "arbitrary": "length" },
+    "rounded-ee": { "order": 2907, "css": ["border-end-end-radius"], "kind": "theme", "namespace": "radius", "bareTheme": true, "keywords": { "full": "calc(infinity * 1px)", "none": "0" }, "arbitrary": "length" },
+    "rounded-tl": { "order": 2907, "css": ["border-top-left-radius"], "kind": "theme", "namespace": "radius", "bareTheme": true, "keywords": { "full": "calc(infinity * 1px)", "none": "0" }, "arbitrary": "length" },
+    "rounded-tr": { "order": 2908, "css": ["border-top-right-radius"], "kind": "theme", "namespace": "radius", "bareTheme": true, "keywords": { "full": "calc(infinity * 1px)", "none": "0" }, "arbitrary": "length" },
+    "rounded-br": { "order": 2909, "css": ["border-bottom-right-radius"], "kind": "theme", "namespace": "radius", "bareTheme": true, "keywords": { "full": "calc(infinity * 1px)", "none": "0" }, "arbitrary": "length" },
+    "rounded-bl": { "order": 2910, "css": ["border-bottom-left-radius"], "kind": "theme", "namespace": "radius", "bareTheme": true, "keywords": { "full": "calc(infinity * 1px)", "none": "0" }, "arbitrary": "length" },
+
+    "border": {
+      "variants": [
+        { "order": 3000, "css": ["border-width"], "kind": "px", "bare": "1px", "arbitrary": "length" },
+        { "order": 3100, "css": ["border-color"], "kind": "color", "arbitrary": "color" }
+      ]
+    },
+    "border-x": {
+      "variants": [
+        { "order": 3001, "css": ["border-left-width", "border-right-width"], "kind": "px", "bare": "1px", "arbitrary": "length" },
+        { "order": 3101, "css": ["border-left-color", "border-right-color"], "kind": "color", "arbitrary": "color" }
+      ]
+    },
+    "border-y": {
+      "variants": [
+        { "order": 3002, "css": ["border-top-width", "border-bottom-width"], "kind": "px", "bare": "1px", "arbitrary": "length" },
+        { "order": 3102, "css": ["border-top-color", "border-bottom-color"], "kind": "color", "arbitrary": "color" }
+      ]
+    },
+    "border-t": {
+      "variants": [
+        { "order": 3003, "css": ["border-top-width"], "kind": "px", "bare": "1px", "arbitrary": "length" },
+        { "order": 3103, "css": ["border-top-color"], "kind": "color", "arbitrary": "color" }
+      ]
+    },
+    "border-r": {
+      "variants": [
+        { "order": 3004, "css": ["border-right-width"], "kind": "px", "bare": "1px", "arbitrary": "length" },
+        { "order": 3104, "css": ["border-right-color"], "kind": "color", "arbitrary": "color" }
+      ]
+    },
+    "border-b": {
+      "variants": [
+        { "order": 3005, "css": ["border-bottom-width"], "kind": "px", "bare": "1px", "arbitrary": "length" },
+        { "order": 3105, "css": ["border-bottom-color"], "kind": "color", "arbitrary": "color" }
+      ]
+    },
+    "border-l": {
+      "variants": [
+        { "order": 3006, "css": ["border-left-width"], "kind": "px", "bare": "1px", "arbitrary": "length" },
+        { "order": 3106, "css": ["border-left-color"], "kind": "color", "arbitrary": "color" }
+      ]
+    },
+    "border-s": {
+      "variants": [
+        { "order": 3007, "css": ["border-inline-start-width"], "kind": "px", "bare": "1px", "arbitrary": "length" },
+        { "order": 3107, "css": ["border-inline-start-color"], "kind": "color", "arbitrary": "color" }
+      ]
+    },
+    "border-e": {
+      "variants": [
+        { "order": 3008, "css": ["border-inline-end-width"], "kind": "px", "bare": "1px", "arbitrary": "length" },
+        { "order": 3108, "css": ["border-inline-end-color"], "kind": "color", "arbitrary": "color" }
+      ]
+    },
+
+    "bg": {
+      "variants": [
+        { "order": 3150, "css": ["background-color"], "kind": "color", "arbitrary": "color" },
+        { "order": 3200, "css": ["background-image"], "kind": "url", "arbitrary": "any" }
+      ]
+    },
+    "bg-linear": { "order": 3201, "css": ["background-image"], "kind": "gradient", "gradientType": "linear", "arbitrary": "any" },
+    "bg-radial": { "order": 3202, "css": ["background-image"], "kind": "gradient", "gradientType": "radial", "arbitrary": "any" },
+    "from": { "order": 3250, "css": [], "kind": "color", "gradientStop": "from", "arbitrary": "color" },
+    "via":  { "order": 3251, "css": [], "kind": "color", "gradientStop": "via", "arbitrary": "color" },
+    "to":   { "order": 3252, "css": [], "kind": "color", "gradientStop": "to", "arbitrary": "color" },
+
+    "p":  { "order": 3450, "css": ["padding"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "px": { "order": 3451, "css": ["padding-left", "padding-right"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "py": { "order": 3452, "css": ["padding-top", "padding-bottom"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "pt": { "order": 3453, "css": ["padding-top"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "pr": { "order": 3454, "css": ["padding-right"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "pb": { "order": 3455, "css": ["padding-bottom"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "pl": { "order": 3456, "css": ["padding-left"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "ps": { "order": 3457, "css": ["padding-inline-start"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+    "pe": { "order": 3458, "css": ["padding-inline-end"], "kind": "spacing", "keywords": { "px": "1px" }, "arbitrary": "length" },
+
+    "indent": { "order": 3600, "css": ["text-indent"], "kind": "spacing", "negative": true, "keywords": { "px": "1px" }, "arbitrary": "length" },
+
+    "font": {
+      "variants": [
+        { "order": 3700, "css": ["font-family"], "kind": "theme", "namespace": "font", "arbitrary": "any" },
+        { "order": 3800, "css": ["font-weight"], "kind": "theme", "namespace": "font-weight", "arbitrary": "number" }
+      ]
+    },
+
+    "text": {
+      "variants": [
+        { "order": 3750, "css": ["font-size"], "kind": "theme", "namespace": "text", "lineHeight": true, "arbitrary": "length" },
+        { "order": 4100, "css": ["color"], "kind": "color", "arbitrary": "color" }
+      ]
+    },
+
+    "tracking": { "order": 3950, "css": ["letter-spacing"], "kind": "theme", "namespace": "tracking", "negative": true, "arbitrary": "length" },
+    "leading":  { "order": 4050, "css": ["line-height"], "kind": "themeOrSpacing", "namespace": "leading", "keywords": { "none": "1" }, "arbitrary": "any" },
+
+    "line-clamp": { "order": 4000, "css": ["-webkit-line-clamp"], "kind": "integer", "clamp": true, "keywords": { "none": "none" }, "arbitrary": "number" },
+
+    "decoration": {
+      "variants": [
+        { "order": 4200, "css": ["text-decoration-thickness"], "kind": "px", "keywords": { "auto": "auto", "from-font": "from-font" }, "arbitrary": "length" },
+        { "order": 4205, "css": ["text-decoration-color"], "kind": "color", "arbitrary": "color" }
+      ]
+    },
+    "underline-offset": { "order": 4250, "css": ["text-underline-offset"], "kind": "px", "keywords": { "auto": "auto" }, "arbitrary": "length" },
+
+    "placeholder": { "order": 4400, "css": ["color"], "kind": "color", "forceSelector": "&::placeholder", "arbitrary": "color" },
+    "accent":      { "order": 4410, "css": ["accent-color"], "kind": "color", "keywords": { "auto": "auto" }, "arbitrary": "color" },
+    "caret":       { "order": 4420, "css": ["caret-color"], "kind": "color", "arbitrary": "color" },
+
+    "opacity": { "order": 4450, "css": ["opacity"], "kind": "percent", "arbitrary": "number" },
+
+    "shadow":       { "order": 4550, "css": [], "kind": "theme", "namespace": "shadow", "bareTheme": true, "compose": "boxShadow", "composeVar": ["--nc-shadow"], "keywords": { "none": "0 0 #0000" }, "arbitrary": "any" },
+    "inset-shadow": { "order": 4650, "css": [], "kind": "theme", "namespace": "inset-shadow", "compose": "boxShadow", "composeVar": ["--nc-inset-shadow"], "keywords": { "none": "0 0 #0000" }, "arbitrary": "any" },
+    "ring": {
+      "variants": [
+        { "order": 4700, "css": [], "kind": "ring", "bare": "1px", "compose": "boxShadow", "composeVar": ["--nc-ring"], "arbitrary": "length" },
+        { "order": 4710, "css": ["--nc-ring-color"], "kind": "color", "arbitrary": "color" }
+      ]
+    },
+    "ring-offset": {
+      "variants": [
+        { "order": 4720, "css": ["--nc-ring-offset-width"], "kind": "px", "arbitrary": "length" },
+        { "order": 4730, "css": ["--nc-ring-offset-color"], "kind": "color", "arbitrary": "color" }
+      ]
+    },
+
+    "drop-shadow": { "order": 4809, "css": [], "kind": "theme", "namespace": "drop-shadow", "bareTheme": true, "wrap": "drop-shadow({value})", "compose": "filter", "composeVar": ["--nc-drop-shadow"], "arbitrary": "any" },
+    "blur":        { "order": 4801, "css": [], "kind": "theme", "namespace": "blur", "bare": "8px", "wrap": "blur({value})", "compose": "filter", "composeVar": ["--nc-blur"], "keywords": { "none": "" }, "arbitrary": "length" },
+    "brightness":  { "order": 4802, "css": [], "kind": "percent", "wrap": "brightness({value})", "compose": "filter", "composeVar": ["--nc-brightness"], "arbitrary": "number" },
+    "contrast":    { "order": 4803, "css": [], "kind": "percent", "wrap": "contrast({value})", "compose": "filter", "composeVar": ["--nc-contrast"], "arbitrary": "number" },
+    "saturate":    { "order": 4804, "css": [], "kind": "percent", "wrap": "saturate({value})", "compose": "filter", "composeVar": ["--nc-saturate"], "arbitrary": "number" },
+    "hue-rotate":  { "order": 4805, "css": [], "kind": "degree", "negative": true, "wrap": "hue-rotate({value})", "compose": "filter", "composeVar": ["--nc-hue-rotate"], "arbitrary": "any" },
+    "grayscale":   { "order": 4806, "css": [], "kind": "percent", "bare": "100%", "wrap": "grayscale({value})", "compose": "filter", "composeVar": ["--nc-grayscale"], "arbitrary": "number" },
+    "invert":      { "order": 4807, "css": [], "kind": "percent", "bare": "100%", "wrap": "invert({value})", "compose": "filter", "composeVar": ["--nc-invert"], "arbitrary": "number" },
+    "sepia":       { "order": 4808, "css": [], "kind": "percent", "bare": "100%", "wrap": "sepia({value})", "compose": "filter", "composeVar": ["--nc-sepia"], "arbitrary": "number" },
+
+    "backdrop-blur":       { "order": 4851, "css": [], "kind": "theme", "namespace": "blur", "bare": "8px", "wrap": "blur({value})", "compose": "backdrop", "composeVar": ["--nc-backdrop-blur"], "arbitrary": "length" },
+    "backdrop-brightness": { "order": 4852, "css": [], "kind": "percent", "wrap": "brightness({value})", "compose": "backdrop", "composeVar": ["--nc-backdrop-brightness"], "arbitrary": "number" },
+    "backdrop-saturate":   { "order": 4853, "css": [], "kind": "percent", "wrap": "saturate({value})", "compose": "backdrop", "composeVar": ["--nc-backdrop-saturate"], "arbitrary": "number" },
+    "backdrop-opacity":    { "order": 4854, "css": [], "kind": "percent", "wrap": "opacity({value})", "compose": "backdrop", "composeVar": ["--nc-backdrop-opacity"], "arbitrary": "number" },
+
+    "outline": {
+      "variants": [
+        { "order": 4760, "css": ["outline-width"], "kind": "px", "bare": "1px", "arbitrary": "length" },
+        { "order": 4770, "css": ["outline-color"], "kind": "color", "arbitrary": "color" }
+      ]
+    },
+    "outline-offset": { "order": 4780, "css": ["outline-offset"], "kind": "px", "negative": true, "arbitrary": "length" },
+
+    "duration": { "order": 4910, "css": ["transition-duration"], "kind": "ms", "arbitrary": "any" },
+    "delay":    { "order": 4920, "css": ["transition-delay"], "kind": "ms", "arbitrary": "any" },
+    "ease":     { "order": 4930, "css": ["transition-timing-function"], "kind": "theme", "namespace": "ease", "keywords": { "linear": "linear" }, "arbitrary": "any" },
+
+    "will-change": { "order": 4950, "css": ["will-change"], "kind": "raw", "arbitrary": "any" },
+    "object": { "order": 3411, "css": ["object-position"], "kind": "raw", "arbitrary": "any" },
+    "content":     { "order": 5000, "css": ["content"], "kind": "content", "keywords": { "none": "none" }, "arbitrary": "any" },
+
+    "touch": { "order": 5060, "css": ["touch-action"], "kind": "keyword", "keywords": { "auto": "auto", "none": "none", "pan-x": "pan-x", "pan-y": "pan-y", "manipulation": "manipulation" } },
+
+    "aspect": { "order": 1601, "css": ["aspect-ratio"], "kind": "ratio", "namespace": "aspect", "arbitrary": "any" },
+
+    "fill":   { "order": 5150, "css": ["fill"], "kind": "color", "arbitrary": "color" },
+    "stroke": {
+      "variants": [
+        { "order": 5160, "css": ["stroke-width"], "kind": "number", "arbitrary": "number" },
+        { "order": 5165, "css": ["stroke"], "kind": "color", "arbitrary": "color" }
+      ]
+    }
+  }
+}

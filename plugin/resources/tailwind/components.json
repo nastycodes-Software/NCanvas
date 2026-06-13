@@ -1,0 +1,282 @@
+{
+    "_doc": "Presentation of the built-in document component types, expressed as Tailwind classes.\n\nThis replaces WebDocumentRenderer::componentDeclarations() and the hand-written `.nc-btn` / `.nc-list--*` base stylesheet. It is loaded by both the PHP renderer and the builder canvas, so a component looks the same in the Builder, the preview and the published page by construction rather than by two implementations agreeing.\n\nEntry shape:\n  base    classes always applied to the node\n  parts   classes for the sub-elements the renderer emits (markers, media, chevrons)\n  props   prop-driven classes, applied after `base`:\n            { prop, map, default }                enum prop -> class\n            { prop, family, kind:'length', default }  length prop -> `family-<scale|[exact]>`\n            { prop, family, kind:'int', min, max, default }  integer prop -> `family-N`\n            { prop, family, kind:'color', default }   colour prop -> `family-[value]`\n            { prop, family, kind:'count', of, min, max }  length of an array prop -> `family-N`\n\nAuthored node classes are appended AFTER these, so an author's utility always wins the conflict against a component default.",
+    "components": {
+        "section": {
+            "base": "py-16"
+        },
+        "template_content": {
+            "base": "flex min-h-[30dvh] w-full items-center justify-center rounded-lg border-2 border-dashed border-border bg-muted",
+            "parts": {
+                "label": "text-sm font-medium tracking-wide text-muted-foreground"
+            }
+        },
+        "container": {
+            "base": "mx-auto w-full max-w-(--container-7xl) px-6"
+        },
+        "stack": {
+            "base": "flex",
+            "props": [
+                {
+                    "prop": "direction",
+                    "default": "column",
+                    "map": {
+                        "column": "flex-col",
+                        "row": "flex-row"
+                    }
+                },
+                {
+                    "prop": "align",
+                    "default": "stretch",
+                    "map": {
+                        "stretch": "items-stretch",
+                        "flex-start": "items-start",
+                        "center": "items-center",
+                        "flex-end": "items-end",
+                        "baseline": "items-baseline"
+                    }
+                },
+                {
+                    "prop": "gap",
+                    "family": "gap",
+                    "kind": "length",
+                    "default": "16px"
+                }
+            ]
+        },
+        "grid": {
+            "base": "grid",
+            "props": [
+                {
+                    "prop": "columns",
+                    "family": "grid-cols",
+                    "kind": "int",
+                    "min": 1,
+                    "max": 12,
+                    "default": 3
+                },
+                {
+                    "prop": "gap",
+                    "family": "gap",
+                    "kind": "length",
+                    "default": "24px"
+                }
+            ]
+        },
+        "card": {
+            "base": "rounded-xl bg-surface p-6 shadow-sm"
+        },
+        "testimonial": {
+            "base": "rounded-xl bg-muted p-8",
+            "parts": {
+                "quote": "m-0 mb-4 text-lg leading-relaxed text-muted-foreground",
+                "byline": "flex items-center gap-3",
+                "avatar": "size-12 rounded-full object-cover",
+                "avatarFallback": "flex size-12 items-center justify-center rounded-full bg-muted font-semibold text-muted-foreground",
+                "author": "font-semibold",
+                "role": "text-sm text-muted-foreground"
+            }
+        },
+        "pricing": {
+            "base": "rounded-xl border border-border bg-surface p-8",
+            "parts": {
+                "highlighted": "border-2 border-primary shadow-lg",
+                "plan": "mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground",
+                "price": "mb-1 text-5xl font-extrabold leading-none",
+                "period": "text-base font-normal text-muted-foreground",
+                "features": "mt-6 list-none p-0",
+                "feature": "flex items-center gap-2 border-b border-border py-2",
+                "featureMarker": "flex-none text-success",
+                "action": "mt-6 block w-full rounded-lg bg-primary px-6 py-3 text-center font-semibold text-primary-foreground no-underline transition-colors hover:bg-primary/90"
+            }
+        },
+        "cta": {
+            "base": "rounded-xl bg-primary px-8 py-12 text-center text-primary-foreground",
+            "parts": {
+                "heading": "m-0 mb-2 text-3xl font-bold text-primary-foreground",
+                "subheading": "m-0 mb-6 text-lg opacity-90",
+                "action": "inline-flex items-center justify-center rounded-lg bg-background px-6 py-3 font-semibold text-primary no-underline transition-opacity hover:opacity-90"
+            }
+        },
+        "stats": {
+            "base": "grid gap-6 text-center",
+            "props": [
+                {
+                    "prop": "items",
+                    "family": "grid-cols",
+                    "kind": "count",
+                    "min": 1,
+                    "max": 6
+                }
+            ],
+            "parts": {
+                "value": "mb-2 text-4xl font-extrabold leading-none",
+                "label": "text-sm text-muted-foreground"
+            }
+        },
+        "logo-cloud": {
+            "base": "flex flex-wrap items-center justify-center gap-8",
+            "parts": {
+                "heading": "mb-6 w-full text-center text-sm uppercase tracking-wide text-muted-foreground",
+                "logo": "h-8 opacity-60 grayscale",
+                "logoFallback": "flex h-8 min-w-20 items-center justify-center rounded bg-muted text-xs text-muted-foreground"
+            }
+        },
+        "carousel": {
+            "base": "flex snap-x snap-mandatory gap-4 overflow-x-auto"
+        },
+        "spacer": {
+            "base": "",
+            "props": [
+                {
+                    "prop": "height",
+                    "family": "h",
+                    "kind": "length",
+                    "default": "48px"
+                }
+            ]
+        },
+        "divider": {
+            "base": "border-0 border-t border-border"
+        },
+        "icon": {
+            "base": "inline-flex items-center justify-center",
+            "props": [
+                {
+                    "prop": "size",
+                    "family": "size",
+                    "kind": "length",
+                    "default": "24px"
+                },
+                {
+                    "prop": "color",
+                    "family": "text",
+                    "kind": "color",
+                    "default": "currentColor"
+                }
+            ]
+        },
+        "image": {
+            "base": "",
+            "props": [
+                {
+                    "prop": "fit",
+                    "default": "cover",
+                    "map": {
+                        "cover": "object-cover",
+                        "contain": "object-contain"
+                    }
+                }
+            ],
+            "parts": {
+                "placeholder": "block min-h-32 rounded-lg bg-muted"
+            }
+        },
+        "video": {
+            "base": "h-auto w-full"
+        },
+        "embed": {
+            "base": "relative w-full overflow-hidden rounded-lg",
+            "props": [
+                {
+                    "prop": "aspect_ratio",
+                    "default": "16:9",
+                    "map": {
+                        "16:9": "aspect-video",
+                        "4:3": "aspect-4/3",
+                        "1:1": "aspect-square",
+                        "21:9": "aspect-21/9"
+                    }
+                }
+            ],
+            "parts": {
+                "frame": "absolute inset-0 size-full border-0"
+            }
+        },
+        "heading": {
+            "base": ""
+        },
+        "text": {
+            "base": ""
+        },
+        "link": {
+            "base": "text-primary underline-offset-2 hover:underline"
+        },
+        "nav-menu": {
+            "_doc": "Sub-elements of the menu a nav element renders when it names one. The nav element itself is authored and styled like any other element, so this entry has no base classes of its own. `submenu` is the original always-open list (nav prop menu_submenu empty). The dropdown presentation uses item-dropdown, link-dropdown (the `peer` the panel listens to), chevron, dropdown (the wrapper that opens on peer hover/focus and bridges the gap to the link), submenu-dropdown and submenu-panel (its default look, replaced by menu_submenu_class); the inline presentation uses submenu-inline and submenu-indent (its default look, replaced by menu_submenu_class). `current` marks the current page's link only while the Component gives the links no classes of its own.",
+            "base": "",
+            "parts": {
+                "list": "contents",
+                "item": "relative",
+                "link": "",
+                "current": "text-primary",
+                "submenu": "absolute start-0 top-full z-10 mt-2 flex min-w-40 flex-col gap-1 rounded-md border border-border bg-surface p-2 shadow-lg",
+                "empty": "text-sm text-muted-foreground",
+                "item-dropdown": "flex",
+                "link-dropdown": "peer",
+                "chevron": "ms-1 inline-block size-3.5 shrink-0 align-middle opacity-60",
+                "dropdown": "absolute start-0 top-full z-50 size-0 overflow-hidden pt-2 opacity-0 transition-opacity duration-150 ease-out motion-reduce:transition-none peer-hover:size-auto peer-hover:overflow-visible peer-hover:opacity-100 peer-focus:size-auto peer-focus:overflow-visible peer-focus:opacity-100 hover:size-auto hover:overflow-visible hover:opacity-100 focus-within:size-auto focus-within:overflow-visible focus-within:opacity-100",
+                "submenu-dropdown": "flex w-max min-w-56 max-w-72 flex-col",
+                "submenu-panel": "gap-0.5 rounded-md border border-border bg-background p-2 shadow-lg",
+                "submenu-inline": "flex flex-col",
+                "submenu-indent": "ps-4"
+            }
+        },
+        "button": {
+            "base": "inline-flex items-center justify-center rounded-lg px-6 py-3 font-semibold leading-tight no-underline transition-colors",
+            "props": [
+                {
+                    "prop": "variant",
+                    "default": "primary",
+                    "map": {
+                        "primary": "bg-primary text-primary-foreground hover:bg-primary/90",
+                        "secondary": "bg-muted text-foreground hover:bg-muted/80",
+                        "ghost": "border border-border bg-transparent text-primary hover:bg-muted"
+                    }
+                }
+            ]
+        },
+        "list": {
+            "base": "",
+            "props": [
+                {
+                    "prop": "style",
+                    "default": "checkmark",
+                    "map": {
+                        "checkmark": "list-none p-0",
+                        "bullet": "list-disc ps-5",
+                        "numbered": "list-decimal ps-5",
+                        "none": "list-none p-0"
+                    }
+                }
+            ],
+            "parts": {
+                "item": "",
+                "checkItem": "flex items-start gap-2",
+                "checkMarker": "flex-none font-bold text-success"
+            }
+        },
+        "accordion": {
+            "base": "border-b border-border",
+            "parts": {
+                "summary": "flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium",
+                "chevron": "flex-none transition-transform duration-200 group-open:rotate-90",
+                "panel": "pb-4 text-muted-foreground"
+            }
+        },
+        "faq": {
+            "base": "border-b border-border",
+            "parts": {
+                "summary": "flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium",
+                "chevron": "flex-none transition-transform duration-200 group-open:rotate-90",
+                "panel": "pb-4 text-muted-foreground"
+            }
+        },
+        "tabs": {
+            "base": ""
+        }
+    },
+    "shared": {
+        "_doc": "Classes for sub-elements shared across component renderers.",
+        "srOnly": "sr-only"
+    }
+}
