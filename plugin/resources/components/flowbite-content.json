@@ -1,0 +1,190 @@
+{
+  "_doc": "Remaining Flowbite content families as built-in components: tables, timeline and the typography set.",
+
+  "source": {
+    "id": "flowbite",
+    "label": "Flowbite",
+    "description": "Open-source Tailwind component library, provided as built-in components.",
+    "version": "4.0.2"
+  },
+
+  "components": [
+    {
+      "identifier": "table",
+      "name": "Table",
+      "category": "Content",
+      "description": "Data table with a header and rows.",
+      "keywords": ["table", "data", "rows", "grid", "list"],
+      "node": ["div", { "class": "relative overflow-x-auto rounded-lg border border-border" }, [
+        ["table", { "class": "w-full text-left text-sm text-muted-foreground" }, [
+          ["thead", { "class": "bg-muted text-xs uppercase text-foreground", "name": "Header" }, [
+            ["tr", {}, [
+              ["th", { "text": "Product", "class": "px-6 py-3" }],
+              ["th", { "text": "Colour", "class": "px-6 py-3" }],
+              ["th", { "text": "Price", "class": "px-6 py-3" }]
+            ]]
+          ]],
+          ["tbody", { "name": "Rows" }, [
+            ["tr", { "class": "border-b border-border bg-surface" }, [
+              ["td", { "text": "Apple MacBook Pro", "class": "px-6 py-4 font-medium text-foreground" }],
+              ["td", { "text": "Silver", "class": "px-6 py-4" }],
+              ["td", { "text": "$2999", "class": "px-6 py-4" }]
+            ]],
+            ["tr", { "class": "border-b border-border bg-surface" }, [
+              ["td", { "text": "Magic Mouse 2", "class": "px-6 py-4 font-medium text-foreground" }],
+              ["td", { "text": "Black", "class": "px-6 py-4" }],
+              ["td", { "text": "$99", "class": "px-6 py-4" }]
+            ]],
+            ["tr", { "class": "bg-surface" }, [
+              ["td", { "text": "iPad Air", "class": "px-6 py-4 font-medium text-foreground" }],
+              ["td", { "text": "Blue", "class": "px-6 py-4" }],
+              ["td", { "text": "$599", "class": "px-6 py-4" }]
+            ]]
+          ]]
+        ]]
+      ]],
+      "variants": [
+        { "id": "default", "name": "Default", "node_overrides": {} },
+        { "id": "striped", "name": "Striped", "node_overrides": { "component_flowbite_table_r010": { "classes": "even:bg-muted" }, "component_flowbite_table_r011": { "classes": "even:bg-muted" }, "component_flowbite_table_r012": { "classes": "even:bg-muted" } } },
+        { "id": "compact", "name": "Compact", "node_overrides": { "component_flowbite_table_r0": { "classes": "text-xs" } } }
+      ]
+    },
+
+    {
+      "identifier": "timeline",
+      "name": "Timeline",
+      "category": "Content",
+      "description": "Chronological list of events.",
+      "keywords": ["timeline", "history", "events", "activity", "steps"],
+      "node": ["ol", { "class": "relative border-s border-border", "name": "Events" }, [
+        ["li", { "class": "mb-10 ms-4" }, [
+          ["div", { "class": "absolute -start-1.5 mt-1.5 size-3 rounded-full bg-primary" }],
+          ["time", { "text": "February 2026", "class": "mb-1 text-sm font-normal leading-none text-muted-foreground" }],
+          ["h3", { "text": "New workshop opened", "class": "text-lg font-semibold text-foreground" }],
+          ["p", { "text": "Tailwind becomes the canonical styling system across the Web module.", "class": "text-base font-normal text-muted-foreground" }]
+        ]],
+        ["li", { "class": "mb-10 ms-4" }, [
+          ["div", { "class": "absolute -start-1.5 mt-1.5 size-3 rounded-full bg-muted" }],
+          ["time", { "text": "January 2026", "class": "mb-1 text-sm font-normal leading-none text-muted-foreground" }],
+          ["h3", { "text": "Component Studio", "class": "text-lg font-semibold text-foreground" }],
+          ["p", { "text": "Reusable Components with props, slots and variants.", "class": "text-base font-normal text-muted-foreground" }]
+        ]],
+        ["li", { "class": "ms-4" }, [
+          ["div", { "class": "absolute -start-1.5 mt-1.5 size-3 rounded-full bg-muted" }],
+          ["time", { "text": "December 2025", "class": "mb-1 text-sm font-normal leading-none text-muted-foreground" }],
+          ["h3", { "text": "Document engine", "class": "text-lg font-semibold text-foreground" }],
+          ["p", { "text": "Hierarchical page documents replace the block model.", "class": "text-base font-normal text-muted-foreground" }]
+        ]]
+      ]],
+      "variants": [
+        { "id": "default", "name": "Vertical", "node_overrides": {} },
+        { "id": "horizontal", "name": "Horizontal", "node_overrides": { "component_flowbite_timeline_r": { "classes": "flex border-s-0 border-t gap-8" }, "component_flowbite_timeline_r0": { "classes": "ms-0 flex-1" }, "component_flowbite_timeline_r1": { "classes": "ms-0 flex-1" }, "component_flowbite_timeline_r2": { "classes": "ms-0 flex-1" } } }
+      ]
+    },
+
+    {
+      "identifier": "heading",
+      "name": "Heading",
+      "category": "Typography",
+      "description": "Section heading. Use variants for the level's visual weight.",
+      "keywords": ["heading", "title", "h1", "typography", "text"],
+      "node": ["h2", { "text": "A section heading", "class": "text-4xl font-extrabold tracking-tight text-foreground" }],
+      "public_props": [
+        { "name": "text", "label": "Text", "type": "string", "default": "A section heading", "targets": [{ "node_id": "component_flowbite_heading_r", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "Section (h2)", "node_overrides": {} },
+        { "id": "page", "name": "Page (h1)", "node_overrides": { "component_flowbite_heading_r": { "classes": "text-5xl", "props": { "tag": "h1" } } } },
+        { "id": "sub", "name": "Sub (h3)", "node_overrides": { "component_flowbite_heading_r": { "classes": "text-2xl font-bold", "props": { "tag": "h3" } } } },
+        { "id": "minor", "name": "Minor (h4)", "node_overrides": { "component_flowbite_heading_r": { "classes": "text-xl font-semibold", "props": { "tag": "h4" } } } }
+      ]
+    },
+
+    {
+      "identifier": "paragraph",
+      "name": "Paragraph",
+      "category": "Typography",
+      "description": "Body copy.",
+      "keywords": ["paragraph", "text", "body", "copy", "typography"],
+      "node": ["p", { "text": "We plan, design and build websites that are easy to look after.", "class": "text-base leading-relaxed text-muted-foreground" }],
+      "public_props": [
+        { "name": "text", "label": "Text", "type": "text", "default": "We plan, design and build websites that are easy to look after.", "targets": [{ "node_id": "component_flowbite_paragraph_r", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "Body", "node_overrides": {} },
+        { "id": "lead", "name": "Lead", "node_overrides": { "component_flowbite_paragraph_r": { "classes": "text-lg text-foreground md:text-xl" } } },
+        { "id": "small", "name": "Small", "node_overrides": { "component_flowbite_paragraph_r": { "classes": "text-sm" } } }
+      ]
+    },
+
+    {
+      "identifier": "blockquote",
+      "name": "Blockquote",
+      "category": "Typography",
+      "description": "Pull quote with optional attribution.",
+      "keywords": ["blockquote", "quote", "citation", "testimonial", "typography"],
+      "node": ["figure", { "class": "max-w-2xl" }, [
+        ["blockquote", { "class": "border-s-4 border-primary ps-4" }, [
+          ["p", { "text": "They listened first and built second.", "class": "text-xl font-medium italic text-foreground", "name": "Quote" }]
+        ]],
+        ["figcaption", { "text": "— Platform team", "class": "mt-3 text-sm text-muted-foreground", "name": "Attribution" }]
+      ]],
+      "public_props": [
+        { "name": "quote", "label": "Quote", "type": "text", "default": "They listened first and built second.", "targets": [{ "node_id": "component_flowbite_blockquote_r00", "prop": "text" }] },
+        { "name": "attribution", "label": "Attribution", "type": "string", "default": "— Platform team", "targets": [{ "node_id": "component_flowbite_blockquote_r1", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "Bordered", "node_overrides": {} },
+        { "id": "centered", "name": "Centred", "node_overrides": { "component_flowbite_blockquote_r0": { "classes": "border-s-0 ps-0 text-center" }, "component_flowbite_blockquote_r1": { "classes": "text-center" } } }
+      ]
+    },
+
+    {
+      "identifier": "list",
+      "name": "List",
+      "category": "Typography",
+      "description": "Bulleted, numbered or checked list.",
+      "keywords": ["list", "bullet", "ordered", "checklist", "typography"],
+      "node": ["ul", { "class": "list-disc space-y-1 ps-5 text-muted-foreground" }, [
+        ["li", { "text": "At least 10 characters" }],
+        ["li", { "text": "At least one lowercase character" }],
+        ["li", { "text": "Inclusion of at least one special character" }]
+      ]],
+      "variants": [
+        { "id": "default", "name": "Bulleted", "node_overrides": {} },
+        { "id": "numbered", "name": "Numbered", "node_overrides": { "component_flowbite_list_r": { "classes": "list-decimal", "props": { "tag": "ol" } } } },
+        { "id": "unstyled", "name": "Unstyled", "node_overrides": { "component_flowbite_list_r": { "classes": "list-none ps-0" } } }
+      ]
+    },
+
+    {
+      "identifier": "horizontal-rule",
+      "name": "Divider",
+      "category": "Typography",
+      "description": "Horizontal separator.",
+      "keywords": ["divider", "hr", "separator", "rule", "line"],
+      "node": ["hr", { "class": "my-8 border-0 border-t border-border" }],
+      "variants": [
+        { "id": "default", "name": "Line", "node_overrides": {} },
+        { "id": "thick", "name": "Thick", "node_overrides": { "component_flowbite_horizontal_rule_r": { "classes": "border-t-4" } } }
+      ]
+    },
+
+    {
+      "identifier": "figure",
+      "name": "Image with caption",
+      "category": "Typography",
+      "description": "Figure with a caption.",
+      "keywords": ["figure", "image", "caption", "photo", "typography"],
+      "node": ["figure", { "class": "max-w-lg" }, [
+        ["img", { "src": "", "alt": "", "class": "h-auto w-full rounded-lg", "name": "Image" }],
+        ["figcaption", { "text": "Image caption", "class": "mt-2 text-center text-sm text-muted-foreground", "name": "Caption" }]
+      ]],
+      "public_props": [
+        { "name": "image", "label": "Image", "type": "media", "targets": [{ "node_id": "component_flowbite_figure_r0", "prop": "attributes.src" }] },
+        { "name": "caption", "label": "Caption", "type": "string", "default": "Image caption", "targets": [{ "node_id": "component_flowbite_figure_r1", "prop": "text" }] }
+      ],
+      "variants": [{ "id": "default", "name": "Default", "node_overrides": {} }]
+    }
+  ]
+}

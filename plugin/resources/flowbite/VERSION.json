@@ -1,0 +1,7 @@
+{
+  "name": "flowbite",
+  "version": "4.0.2",
+  "license": "MIT",
+  "homepage": "https://flowbite.com",
+  "source": "node_modules/flowbite/dist/flowbite.min.js"
+}

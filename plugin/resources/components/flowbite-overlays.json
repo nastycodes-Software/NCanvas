@@ -1,0 +1,264 @@
+{
+  "_doc": "Flowbite overlay and disclosure families as built-in components. All wiring uses `{{uid}}`, so several instances of the same Component on one page never cross-wire.",
+
+  "source": {
+    "id": "flowbite",
+    "label": "Flowbite",
+    "description": "Open-source Tailwind component library, provided as built-in components.",
+    "version": "4.0.2"
+  },
+
+  "components": [
+    {
+      "identifier": "accordion",
+      "name": "Accordion",
+      "category": "Overlays",
+      "description": "Collapsible sections. Each panel body is a slot.",
+      "keywords": ["accordion", "collapse", "faq", "expand", "disclosure"],
+      "interactive": "accordion",
+      "node": ["div", { "id": "accordion-{{uid}}", "data-accordion": "collapse" }, [
+        ["h2", { "id": "accordion-h1-{{uid}}" }, [
+          ["button", { "type": "button", "class": "flex w-full items-center justify-between gap-3 border border-border p-5 text-left font-medium text-foreground hover:bg-muted", "data-accordion-target": "#accordion-b1-{{uid}}", "aria-expanded": "true", "aria-controls": "accordion-b1-{{uid}}" }, [
+            ["span", { "text": "What do you offer?", "name": "Question one" }],
+            ["span", { "text": "▾", "class": "shrink-0 transition-transform" }]
+          ]]
+        ]],
+        ["div", { "id": "accordion-b1-{{uid}}", "class": "hidden", "aria-labelledby": "accordion-h1-{{uid}}" }, [
+          ["div", { "class": "border border-t-0 border-border p-5", "name": "Panel one" }, [
+            ["p", { "text": "We plan, design and build websites.", "class": "text-muted-foreground" }]
+          ]]
+        ]],
+        ["h2", { "id": "accordion-h2-{{uid}}" }, [
+          ["button", { "type": "button", "class": "flex w-full items-center justify-between gap-3 border border-t-0 border-border p-5 text-left font-medium text-foreground hover:bg-muted", "data-accordion-target": "#accordion-b2-{{uid}}", "aria-expanded": "false", "aria-controls": "accordion-b2-{{uid}}" }, [
+            ["span", { "text": "Is it open source?", "name": "Question two" }],
+            ["span", { "text": "▾", "class": "shrink-0 transition-transform" }]
+          ]]
+        ]],
+        ["div", { "id": "accordion-b2-{{uid}}", "class": "hidden", "aria-labelledby": "accordion-h2-{{uid}}" }, [
+          ["div", { "class": "border border-t-0 border-border p-5", "name": "Panel two" }, [
+            ["p", { "text": "Yes. Write to us and we will find a solution together.", "class": "text-muted-foreground" }]
+          ]]
+        ]]
+      ]],
+      "public_props": [
+        { "name": "question_one", "label": "First question", "type": "string", "default": "What do you offer?", "targets": [{ "node_id": "component_flowbite_accordion_r000", "prop": "text" }] },
+        { "name": "question_two", "label": "Second question", "type": "string", "default": "Is it open source?", "targets": [{ "node_id": "component_flowbite_accordion_r200", "prop": "text" }] }
+      ],
+      "slots": [
+        { "id": "panel_one", "name": "Panel one", "target_node_id": "component_flowbite_accordion_r10" },
+        { "id": "panel_two", "name": "Panel two", "target_node_id": "component_flowbite_accordion_r30" }
+      ],
+      "variants": [
+        { "id": "default", "name": "Collapse", "node_overrides": {} },
+        { "id": "flush", "name": "Flush", "node_overrides": { "component_flowbite_accordion_r00": { "classes": "border-x-0 border-t-0" }, "component_flowbite_accordion_r20": { "classes": "border-x-0" } } }
+      ]
+    },
+
+    {
+      "identifier": "dropdown",
+      "name": "Dropdown",
+      "category": "Overlays",
+      "description": "Menu revealed by a trigger button.",
+      "keywords": ["dropdown", "menu", "popup", "select", "actions"],
+      "interactive": "dropdown",
+      "node": ["div", { "class": "relative inline-block" }, [
+        ["button", { "type": "button", "text": "Dropdown", "class": "inline-flex items-center rounded-lg bg-primary px-5 py-2.5 text-center text-sm font-medium text-primary-foreground hover:bg-primary/90", "data-dropdown-toggle": "dropdown-{{uid}}", "name": "Trigger" }],
+        ["div", { "class": "z-10 hidden w-44 divide-y divide-border rounded-lg bg-surface shadow-lg", "id": "dropdown-{{uid}}" }, [
+          ["ul", { "class": "py-2 text-sm text-foreground", "name": "Items" }, [
+            ["li", {}, [["a", { "href": "#", "text": "Dashboard", "class": "block px-4 py-2 hover:bg-muted" }]]],
+            ["li", {}, [["a", { "href": "#", "text": "Settings", "class": "block px-4 py-2 hover:bg-muted" }]]],
+            ["li", {}, [["a", { "href": "#", "text": "Sign out", "class": "block px-4 py-2 hover:bg-muted" }]]]
+          ]]
+        ]]
+      ]],
+      "public_props": [
+        { "name": "label", "label": "Trigger label", "type": "string", "default": "Dropdown", "targets": [{ "node_id": "component_flowbite_dropdown_r0", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "Default", "node_overrides": {} },
+        { "id": "ghost", "name": "Ghost trigger", "node_overrides": { "component_flowbite_dropdown_r0": { "classes": "border border-border bg-transparent text-foreground hover:bg-muted" } } }
+      ]
+    },
+
+    {
+      "identifier": "modal",
+      "name": "Modal",
+      "category": "Overlays",
+      "description": "Dialog opened from a trigger. The body is a slot.",
+      "keywords": ["modal", "dialog", "popup", "overlay", "confirm"],
+      "interactive": "modal",
+      "node": ["div", {}, [
+        ["button", { "type": "button", "text": "Open modal", "class": "rounded-lg bg-primary px-5 py-2.5 text-center text-sm font-medium text-primary-foreground hover:bg-primary/90", "data-modal-target": "modal-{{uid}}", "data-modal-toggle": "modal-{{uid}}", "name": "Trigger" }],
+        ["div", { "id": "modal-{{uid}}", "tabindex": "-1", "aria-hidden": "true", "class": "fixed inset-0 z-50 hidden size-full items-center justify-center overflow-y-auto overflow-x-hidden" }, [
+          ["div", { "class": "relative max-h-full w-full max-w-md p-4" }, [
+            ["div", { "class": "relative rounded-lg bg-surface shadow-xl" }, [
+              ["div", { "class": "flex items-center justify-between rounded-t border-b border-border p-4" }, [
+                ["h3", { "text": "Terms of service", "class": "text-xl font-semibold text-foreground", "name": "Title" }],
+                ["button", { "type": "button", "text": "✕", "class": "inline-flex size-8 items-center justify-center rounded-lg text-sm text-muted-foreground hover:bg-muted", "data-modal-hide": "modal-{{uid}}", "aria-label": "Close" }]
+              ]],
+              ["div", { "class": "space-y-4 p-4", "name": "Body" }, [
+                ["p", { "text": "With less than a month to go before the new consumer privacy laws take effect, companies are updating their terms.", "class": "text-base leading-relaxed text-muted-foreground" }]
+              ]],
+              ["div", { "class": "flex items-center gap-3 rounded-b border-t border-border p-4", "name": "Actions" }, [
+                ["button", { "type": "button", "text": "I accept", "class": "rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90", "data-modal-hide": "modal-{{uid}}" }],
+                ["button", { "type": "button", "text": "Decline", "class": "rounded-lg border border-border bg-surface px-5 py-2.5 text-sm font-medium text-foreground hover:bg-muted", "data-modal-hide": "modal-{{uid}}" }]
+              ]]
+            ]]
+          ]]
+        ]]
+      ]],
+      "public_props": [
+        { "name": "trigger_label", "label": "Trigger label", "type": "string", "default": "Open modal", "targets": [{ "node_id": "component_flowbite_modal_r0", "prop": "text" }] },
+        { "name": "title", "label": "Title", "type": "string", "default": "Terms of service", "targets": [{ "node_id": "component_flowbite_modal_r10000", "prop": "text" }] }
+      ],
+      "slots": [
+        { "id": "body", "name": "Body", "target_node_id": "component_flowbite_modal_r1001" }
+      ],
+      "variants": [
+        { "id": "default", "name": "Default", "node_overrides": {} },
+        { "id": "large", "name": "Large", "node_overrides": { "component_flowbite_modal_r10": { "classes": "max-w-2xl" } } },
+        { "id": "centered", "name": "Small", "node_overrides": { "component_flowbite_modal_r10": { "classes": "max-w-sm" } } }
+      ]
+    },
+
+    {
+      "identifier": "drawer",
+      "name": "Drawer",
+      "category": "Overlays",
+      "description": "Off-canvas panel. The body is a slot.",
+      "keywords": ["drawer", "offcanvas", "panel", "sidebar", "slide"],
+      "interactive": "drawer",
+      "node": ["div", {}, [
+        ["button", { "type": "button", "text": "Open drawer", "class": "rounded-lg bg-primary px-5 py-2.5 text-center text-sm font-medium text-primary-foreground hover:bg-primary/90", "data-drawer-target": "drawer-{{uid}}", "data-drawer-show": "drawer-{{uid}}", "aria-controls": "drawer-{{uid}}", "name": "Trigger" }],
+        ["div", { "id": "drawer-{{uid}}", "tabindex": "-1", "aria-labelledby": "drawer-label-{{uid}}", "class": "fixed left-0 top-0 z-40 h-screen w-80 -translate-x-full overflow-y-auto bg-surface p-4 transition-transform" }, [
+          ["h5", { "id": "drawer-label-{{uid}}", "text": "Menu", "class": "mb-4 text-base font-semibold uppercase text-muted-foreground", "name": "Title" }],
+          ["button", { "type": "button", "text": "✕", "class": "absolute end-2.5 top-2.5 inline-flex size-8 items-center justify-center rounded-lg text-sm text-muted-foreground hover:bg-muted", "data-drawer-hide": "drawer-{{uid}}", "aria-controls": "drawer-{{uid}}" }],
+          ["div", { "class": "text-sm text-muted-foreground", "name": "Body" }, [
+            ["p", { "text": "Drawer content goes here." }]
+          ]]
+        ]]
+      ]],
+      "public_props": [
+        { "name": "trigger_label", "label": "Trigger label", "type": "string", "default": "Open drawer", "targets": [{ "node_id": "component_flowbite_drawer_r0", "prop": "text" }] },
+        { "name": "title", "label": "Title", "type": "string", "default": "Menu", "targets": [{ "node_id": "component_flowbite_drawer_r10", "prop": "text" }] }
+      ],
+      "slots": [
+        { "id": "body", "name": "Body", "target_node_id": "component_flowbite_drawer_r12" }
+      ],
+      "variants": [
+        { "id": "default", "name": "Left", "node_overrides": {} },
+        { "id": "right", "name": "Right", "node_overrides": { "component_flowbite_drawer_r1": { "classes": "left-auto right-0 translate-x-full" } } },
+        { "id": "bottom", "name": "Bottom", "node_overrides": { "component_flowbite_drawer_r1": { "classes": "h-64 w-full translate-x-0 translate-y-full top-auto bottom-0" } } }
+      ]
+    },
+
+    {
+      "identifier": "tooltip",
+      "name": "Tooltip",
+      "category": "Overlays",
+      "description": "Short hint shown on hover or focus.",
+      "keywords": ["tooltip", "hint", "hover", "help", "label"],
+      "interactive": "tooltip",
+      "node": ["div", { "class": "inline-block" }, [
+        ["button", { "type": "button", "text": "Hover me", "class": "rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90", "data-tooltip-target": "tooltip-{{uid}}", "name": "Trigger" }],
+        ["div", { "id": "tooltip-{{uid}}", "role": "tooltip", "class": "invisible absolute z-10 inline-block rounded-lg bg-foreground px-3 py-2 text-sm font-medium text-background opacity-0 shadow-sm transition-opacity", "text": "Tooltip content", "name": "Content" }]
+      ]],
+      "public_props": [
+        { "name": "trigger_label", "label": "Trigger label", "type": "string", "default": "Hover me", "targets": [{ "node_id": "component_flowbite_tooltip_r0", "prop": "text" }] },
+        { "name": "content", "label": "Tooltip text", "type": "string", "default": "Tooltip content", "targets": [{ "node_id": "component_flowbite_tooltip_r1", "prop": "text" }] }
+      ],
+      "variants": [{ "id": "default", "name": "Default", "node_overrides": {} }]
+    },
+
+    {
+      "identifier": "popover",
+      "name": "Popover",
+      "category": "Overlays",
+      "description": "Richer hover panel with a title and body.",
+      "keywords": ["popover", "hint", "detail", "hover", "panel"],
+      "interactive": "popover",
+      "node": ["div", { "class": "inline-block" }, [
+        ["button", { "type": "button", "text": "Popover", "class": "rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90", "data-popover-target": "popover-{{uid}}", "name": "Trigger" }],
+        ["div", { "id": "popover-{{uid}}", "role": "tooltip", "class": "invisible absolute z-10 inline-block w-64 rounded-lg border border-border bg-surface text-sm text-muted-foreground opacity-0 shadow-md transition-opacity" }, [
+          ["div", { "class": "rounded-t-lg border-b border-border bg-muted px-3 py-2" }, [
+            ["h3", { "text": "Popover title", "class": "font-semibold text-foreground", "name": "Title" }]
+          ]],
+          ["div", { "class": "px-3 py-2", "name": "Body" }, [
+            ["p", { "text": "And here's some amazing content." }]
+          ]]
+        ]]
+      ]],
+      "public_props": [
+        { "name": "title", "label": "Title", "type": "string", "default": "Popover title", "targets": [{ "node_id": "component_flowbite_popover_r100", "prop": "text" }] }
+      ],
+      "slots": [
+        { "id": "body", "name": "Body", "target_node_id": "component_flowbite_popover_r11" }
+      ],
+      "variants": [{ "id": "default", "name": "Default", "node_overrides": {} }]
+    },
+
+    {
+      "identifier": "toast",
+      "name": "Toast",
+      "category": "Overlays",
+      "description": "Transient notification, dismissible.",
+      "keywords": ["toast", "notification", "snackbar", "message", "dismiss"],
+      "interactive": "dismiss",
+      "node": ["div", { "id": "toast-{{uid}}", "role": "alert", "class": "flex w-full max-w-xs items-center gap-3 rounded-lg border border-border bg-surface p-4 text-sm shadow-lg" }, [
+        ["div", { "class": "inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-success/10 text-success", "text": "✓", "name": "Icon" }],
+        ["div", { "class": "flex-1 font-normal text-foreground", "text": "Item moved successfully.", "name": "Message" }],
+        ["button", { "type": "button", "text": "✕", "class": "inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted", "data-dismiss-target": "#toast-{{uid}}", "aria-label": "Close" }]
+      ]],
+      "public_props": [
+        { "name": "message", "label": "Message", "type": "string", "default": "Item moved successfully.", "targets": [{ "node_id": "component_flowbite_toast_r1", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "Success", "node_overrides": {} },
+        { "id": "danger", "name": "Danger", "node_overrides": { "component_flowbite_toast_r0": { "classes": "bg-danger/10 text-danger", "props": { "text": "✕" } } } },
+        { "id": "warning", "name": "Warning", "node_overrides": { "component_flowbite_toast_r0": { "classes": "bg-warning/10 text-warning", "props": { "text": "⚠" } } } }
+      ]
+    },
+
+    {
+      "identifier": "carousel",
+      "name": "Carousel",
+      "category": "Overlays",
+      "description": "Sliding image gallery with controls.",
+      "keywords": ["carousel", "slider", "gallery", "slideshow", "images"],
+      "interactive": "carousel",
+      "node": ["div", { "id": "carousel-{{uid}}", "class": "relative w-full", "data-carousel": "slide" }, [
+        ["div", { "class": "relative h-56 overflow-hidden rounded-lg md:h-96", "name": "Slides" }, [
+          ["div", { "class": "hidden duration-700 ease-in-out", "data-carousel-item": "active" }, [
+            ["img", { "src": "", "alt": "", "class": "absolute left-1/2 top-1/2 block w-full -translate-x-1/2 -translate-y-1/2 object-cover" }]
+          ]],
+          ["div", { "class": "hidden duration-700 ease-in-out", "data-carousel-item": "true" }, [
+            ["img", { "src": "", "alt": "", "class": "absolute left-1/2 top-1/2 block w-full -translate-x-1/2 -translate-y-1/2 object-cover" }]
+          ]],
+          ["div", { "class": "hidden duration-700 ease-in-out", "data-carousel-item": "true" }, [
+            ["img", { "src": "", "alt": "", "class": "absolute left-1/2 top-1/2 block w-full -translate-x-1/2 -translate-y-1/2 object-cover" }]
+          ]]
+        ]],
+        ["button", { "type": "button", "text": "‹", "class": "group absolute start-0 top-0 z-30 flex h-full cursor-pointer items-center justify-center px-4 text-2xl text-background", "data-carousel-prev": "true" }],
+        ["button", { "type": "button", "text": "›", "class": "group absolute end-0 top-0 z-30 flex h-full cursor-pointer items-center justify-center px-4 text-2xl text-background", "data-carousel-next": "true" }]
+      ]],
+      "variants": [{ "id": "default", "name": "Slide", "node_overrides": {} }]
+    },
+
+    {
+      "identifier": "speed-dial",
+      "name": "Speed dial",
+      "category": "Overlays",
+      "description": "Floating action button revealing quick actions.",
+      "keywords": ["speed", "dial", "fab", "floating", "actions"],
+      "interactive": "dial",
+      "node": ["div", { "class": "fixed bottom-6 end-6 z-40 flex flex-col items-center", "data-dial-init": "true" }, [
+        ["div", { "id": "dial-{{uid}}", "class": "mb-4 hidden flex-col items-center gap-2", "name": "Actions" }, [
+          ["button", { "type": "button", "text": "Share", "class": "rounded-full border border-border bg-surface px-4 py-2 text-xs font-medium text-foreground shadow-sm hover:bg-muted" }],
+          ["button", { "type": "button", "text": "Print", "class": "rounded-full border border-border bg-surface px-4 py-2 text-xs font-medium text-foreground shadow-sm hover:bg-muted" }]
+        ]],
+        ["button", { "type": "button", "text": "＋", "class": "flex size-14 items-center justify-center rounded-full bg-primary text-2xl text-primary-foreground shadow-lg hover:bg-primary/90", "data-dial-toggle": "dial-{{uid}}", "aria-controls": "dial-{{uid}}", "aria-expanded": "false" }]
+      ]],
+      "variants": [{ "id": "default", "name": "Default", "node_overrides": {} }]
+    }
+  ]
+}

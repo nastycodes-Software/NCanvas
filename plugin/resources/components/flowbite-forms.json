@@ -1,0 +1,304 @@
+{
+  "_doc": "Flowbite `forms/*` families as built-in components.\n\nThese are presentation only. NCanvas Forms keep ownership of schema, fields, steps, validation, logic and submissions — a managed Form is placed with a `form` element, not with these. They exist for static markup and for composing a look, and they use the same theme tokens as everything else.",
+
+  "source": {
+    "id": "flowbite",
+    "label": "Flowbite",
+    "description": "Open-source Tailwind component library, provided as built-in components.",
+    "version": "4.0.2"
+  },
+
+  "components": [
+    {
+      "identifier": "input-field",
+      "name": "Text input",
+      "category": "Forms",
+      "description": "Labelled text input with optional helper text.",
+      "keywords": ["input", "text", "field", "email", "password"],
+      "node": ["div", { "class": "mb-5" }, [
+        ["label", { "for": "input-{{uid}}", "text": "Your email", "class": "mb-2 block text-sm font-medium text-foreground", "name": "Label" }],
+        ["input", { "type": "email", "id": "input-{{uid}}", "placeholder": "name@example.com", "class": "block w-full rounded-lg border border-border bg-surface p-2.5 text-sm text-foreground focus:border-primary focus:ring-primary", "name": "Input" }],
+        ["p", { "text": "We'll never share your details.", "class": "mt-2 text-sm text-muted-foreground", "name": "Helper" }]
+      ]],
+      "public_props": [
+        { "name": "label", "label": "Label", "type": "string", "default": "Your email", "targets": [{ "node_id": "component_flowbite_input_field_r0", "prop": "text" }] },
+        { "name": "placeholder", "label": "Placeholder", "type": "string", "default": "name@example.com", "targets": [{ "node_id": "component_flowbite_input_field_r1", "prop": "attributes.placeholder" }] },
+        { "name": "helper", "label": "Helper text", "type": "string", "default": "We'll never share your details.", "targets": [{ "node_id": "component_flowbite_input_field_r2", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "With helper", "node_overrides": {} },
+        { "id": "plain", "name": "Plain", "node_overrides": { "component_flowbite_input_field_r2": { "classes": "hidden" } } },
+        { "id": "success", "name": "Valid", "node_overrides": { "component_flowbite_input_field_r1": { "classes": "border-success text-success focus:border-success focus:ring-success" }, "component_flowbite_input_field_r2": { "classes": "text-success" } } },
+        { "id": "error", "name": "Invalid", "node_overrides": { "component_flowbite_input_field_r1": { "classes": "border-danger text-danger focus:border-danger focus:ring-danger" }, "component_flowbite_input_field_r2": { "classes": "text-danger" } } },
+        { "id": "disabled", "name": "Disabled", "node_overrides": { "component_flowbite_input_field_r1": { "classes": "cursor-not-allowed bg-muted opacity-60", "props": { "attributes": { "disabled": "disabled" } } } } }
+      ]
+    },
+
+    {
+      "identifier": "floating-label",
+      "name": "Floating label input",
+      "category": "Forms",
+      "description": "Input whose label floats above the value.",
+      "keywords": ["floating", "label", "input", "material", "field"],
+      "node": ["div", { "class": "relative z-0 mb-5 w-full" }, [
+        ["input", { "type": "text", "id": "floating-{{uid}}", "placeholder": " ", "class": "peer block w-full appearance-none border-0 border-b-2 border-border bg-transparent px-0 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-0", "name": "Input" }],
+        ["label", { "for": "floating-{{uid}}", "text": "Email address", "class": "absolute top-3 -z-10 origin-[0] -translate-y-6 scale-75 text-sm text-muted-foreground duration-300 peer-focus:start-0 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:text-primary peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100", "name": "Label" }]
+      ]],
+      "public_props": [
+        { "name": "label", "label": "Label", "type": "string", "default": "Email address", "targets": [{ "node_id": "component_flowbite_floating_label_r1", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "Standard", "node_overrides": {} },
+        { "id": "outlined", "name": "Outlined", "node_overrides": { "component_flowbite_floating_label_r0": { "classes": "rounded-lg border-2 border-border px-2.5 pb-2.5 pt-4" } } }
+      ]
+    },
+
+    {
+      "identifier": "textarea",
+      "name": "Textarea",
+      "category": "Forms",
+      "description": "Multi-line text input.",
+      "keywords": ["textarea", "message", "comment", "multiline", "field"],
+      "node": ["div", { "class": "mb-5" }, [
+        ["label", { "for": "textarea-{{uid}}", "text": "Your message", "class": "mb-2 block text-sm font-medium text-foreground", "name": "Label" }],
+        ["textarea", { "id": "textarea-{{uid}}", "rows": "4", "placeholder": "Write your thoughts here…", "class": "block w-full rounded-lg border border-border bg-surface p-2.5 text-sm text-foreground focus:border-primary focus:ring-primary", "name": "Textarea" }]
+      ]],
+      "public_props": [
+        { "name": "label", "label": "Label", "type": "string", "default": "Your message", "targets": [{ "node_id": "component_flowbite_textarea_r0", "prop": "text" }] },
+        { "name": "placeholder", "label": "Placeholder", "type": "string", "default": "Write your thoughts here…", "targets": [{ "node_id": "component_flowbite_textarea_r1", "prop": "attributes.placeholder" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "Default", "node_overrides": {} },
+        { "id": "comment", "name": "Comment box", "node_overrides": { "component_flowbite_textarea_r1": { "classes": "rounded-none rounded-t-lg border-0 bg-muted" } } }
+      ]
+    },
+
+    {
+      "identifier": "select",
+      "name": "Select",
+      "category": "Forms",
+      "description": "Single-choice dropdown field.",
+      "keywords": ["select", "dropdown", "choice", "option", "field"],
+      "node": ["div", { "class": "mb-5" }, [
+        ["label", { "for": "select-{{uid}}", "text": "Select an option", "class": "mb-2 block text-sm font-medium text-foreground", "name": "Label" }],
+        ["select", { "id": "select-{{uid}}", "class": "block w-full rounded-lg border border-border bg-surface p-2.5 text-sm text-foreground focus:border-primary focus:ring-primary", "name": "Select" }, [
+          ["option", { "text": "Choose an option", "selected": "selected" }],
+          ["option", { "text": "Option one", "value": "one" }],
+          ["option", { "text": "Option two", "value": "two" }]
+        ]]
+      ]],
+      "public_props": [
+        { "name": "label", "label": "Label", "type": "string", "default": "Select an option", "targets": [{ "node_id": "component_flowbite_select_r0", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "Default", "node_overrides": {} },
+        { "id": "disabled", "name": "Disabled", "node_overrides": { "component_flowbite_select_r1": { "classes": "cursor-not-allowed bg-muted opacity-60", "props": { "attributes": { "disabled": "disabled" } } } } }
+      ]
+    },
+
+    {
+      "identifier": "checkbox",
+      "name": "Checkbox",
+      "category": "Forms",
+      "description": "Boolean choice with a label.",
+      "keywords": ["checkbox", "check", "consent", "boolean", "field"],
+      "node": ["div", { "class": "mb-4 flex items-center" }, [
+        ["input", { "id": "checkbox-{{uid}}", "type": "checkbox", "class": "size-4 rounded border-border bg-surface text-primary focus:ring-2 focus:ring-ring", "name": "Checkbox" }],
+        ["label", { "for": "checkbox-{{uid}}", "text": "I agree to the terms", "class": "ms-2 text-sm font-medium text-foreground", "name": "Label" }]
+      ]],
+      "public_props": [
+        { "name": "label", "label": "Label", "type": "string", "default": "I agree to the terms", "targets": [{ "node_id": "component_flowbite_checkbox_r1", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "Default", "node_overrides": {} },
+        { "id": "disabled", "name": "Disabled", "node_overrides": { "component_flowbite_checkbox_r": { "classes": "opacity-60" }, "component_flowbite_checkbox_r0": { "props": { "attributes": { "disabled": "disabled" } } } } }
+      ]
+    },
+
+    {
+      "identifier": "radio",
+      "name": "Radio",
+      "category": "Forms",
+      "description": "One-of-many choice with a label.",
+      "keywords": ["radio", "choice", "option", "select", "field"],
+      "node": ["div", { "class": "mb-4 flex items-center" }, [
+        ["input", { "id": "radio-{{uid}}", "type": "radio", "name": "radio-group-{{uid}}", "class": "size-4 border-border bg-surface text-primary focus:ring-2 focus:ring-ring" }],
+        ["label", { "for": "radio-{{uid}}", "text": "Default option", "class": "ms-2 text-sm font-medium text-foreground", "name": "Label" }]
+      ]],
+      "public_props": [
+        { "name": "label", "label": "Label", "type": "string", "default": "Default option", "targets": [{ "node_id": "component_flowbite_radio_r1", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "Default", "node_overrides": {} },
+        { "id": "inline", "name": "Inline", "node_overrides": { "component_flowbite_radio_r": { "classes": "mb-0 me-4 inline-flex" } } }
+      ]
+    },
+
+    {
+      "identifier": "toggle",
+      "name": "Toggle switch",
+      "category": "Forms",
+      "description": "On/off switch with a label.",
+      "keywords": ["toggle", "switch", "boolean", "on", "off"],
+      "node": ["div", { "class": "inline-flex items-center gap-3" }, [
+        ["input", { "type": "checkbox", "id": "toggle-{{uid}}", "class": "peer sr-only" }],
+        ["label", { "for": "toggle-{{uid}}", "class": "relative inline-block h-6 w-11 cursor-pointer rounded-full bg-muted after:absolute after:start-[2px] after:top-[2px] after:size-5 after:rounded-full after:bg-background after:transition-all after:content-[''] peer-checked:bg-primary peer-checked:after:translate-x-full", "name": "Track" }],
+        ["label", { "for": "toggle-{{uid}}", "text": "Enable notifications", "class": "cursor-pointer text-sm font-medium text-foreground", "name": "Label" }]
+      ]],
+      "public_props": [
+        { "name": "label", "label": "Label", "type": "string", "default": "Enable notifications", "targets": [{ "node_id": "component_flowbite_toggle_r2", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "Default", "node_overrides": {} },
+        { "id": "small", "name": "Small", "node_overrides": { "component_flowbite_toggle_r1": { "classes": "h-5 w-9 after:size-4" } } }
+      ]
+    },
+
+    {
+      "identifier": "range",
+      "name": "Range slider",
+      "category": "Forms",
+      "description": "Numeric range input.",
+      "keywords": ["range", "slider", "number", "scale", "field"],
+      "node": ["div", { "class": "mb-5" }, [
+        ["label", { "for": "range-{{uid}}", "text": "Volume", "class": "mb-2 block text-sm font-medium text-foreground", "name": "Label" }],
+        ["input", { "id": "range-{{uid}}", "type": "range", "class": "h-2 w-full cursor-pointer appearance-none rounded-lg bg-muted accent-primary", "name": "Range" }]
+      ]],
+      "public_props": [
+        { "name": "label", "label": "Label", "type": "string", "default": "Volume", "targets": [{ "node_id": "component_flowbite_range_r0", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "Default", "node_overrides": {} },
+        { "id": "large", "name": "Large", "node_overrides": { "component_flowbite_range_r1": { "classes": "h-3" } } }
+      ]
+    },
+
+    {
+      "identifier": "file-input",
+      "name": "File input",
+      "category": "Forms",
+      "description": "File picker with helper text.",
+      "keywords": ["file", "upload", "input", "attachment", "field"],
+      "node": ["div", { "class": "mb-5" }, [
+        ["label", { "for": "file-{{uid}}", "text": "Upload file", "class": "mb-2 block text-sm font-medium text-foreground", "name": "Label" }],
+        ["input", { "id": "file-{{uid}}", "type": "file", "class": "block w-full cursor-pointer rounded-lg border border-border bg-surface text-sm text-foreground file:mr-4 file:border-0 file:bg-muted file:px-4 file:py-2.5 file:text-sm file:font-medium file:text-foreground", "name": "Input" }],
+        ["p", { "text": "SVG, PNG, JPG or GIF (max. 800×400px).", "class": "mt-1 text-sm text-muted-foreground", "name": "Helper" }]
+      ]],
+      "public_props": [
+        { "name": "label", "label": "Label", "type": "string", "default": "Upload file", "targets": [{ "node_id": "component_flowbite_file_input_r0", "prop": "text" }] },
+        { "name": "helper", "label": "Helper text", "type": "string", "default": "SVG, PNG, JPG or GIF (max. 800×400px).", "targets": [{ "node_id": "component_flowbite_file_input_r2", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "Default", "node_overrides": {} },
+        { "id": "dropzone", "name": "Dropzone", "node_overrides": { "component_flowbite_file_input_r1": { "classes": "h-32 rounded-lg border-2 border-dashed p-6" } } }
+      ]
+    },
+
+    {
+      "identifier": "search-input",
+      "name": "Search input",
+      "category": "Forms",
+      "description": "Search field with a leading icon.",
+      "keywords": ["search", "find", "filter", "query", "input"],
+      "node": ["div", { "class": "relative w-full" }, [
+        ["span", { "text": "⌕", "class": "pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3 text-muted-foreground" }],
+        ["input", { "type": "search", "placeholder": "Search…", "class": "block w-full rounded-lg border border-border bg-surface p-2.5 ps-10 text-sm text-foreground focus:border-primary focus:ring-primary", "name": "Input" }]
+      ]],
+      "public_props": [
+        { "name": "placeholder", "label": "Placeholder", "type": "string", "default": "Search…", "targets": [{ "node_id": "component_flowbite_search_input_r1", "prop": "attributes.placeholder" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "Default", "node_overrides": {} },
+        { "id": "with-button", "name": "With button", "node_overrides": { "component_flowbite_search_input_r1": { "classes": "pe-24" } } }
+      ]
+    },
+
+    {
+      "identifier": "number-input",
+      "name": "Number input",
+      "category": "Forms",
+      "description": "Quantity input with increment and decrement controls.",
+      "keywords": ["number", "quantity", "counter", "stepper", "input"],
+      "interactive": "input-counter",
+      "node": ["div", { "class": "flex max-w-[8rem] items-center" }, [
+        ["button", { "type": "button", "text": "−", "class": "rounded-s-lg border border-border bg-muted p-3 text-foreground hover:bg-border", "data-input-counter-decrement": "counter-{{uid}}" }],
+        ["input", { "type": "text", "id": "counter-{{uid}}", "value": "1", "class": "block w-full border-y border-border bg-surface py-2.5 text-center text-sm text-foreground", "data-input-counter": "true", "name": "Input" }],
+        ["button", { "type": "button", "text": "＋", "class": "rounded-e-lg border border-border bg-muted p-3 text-foreground hover:bg-border", "data-input-counter-increment": "counter-{{uid}}" }]
+      ]],
+      "variants": [{ "id": "default", "name": "Default", "node_overrides": {} }]
+    },
+
+    {
+      "identifier": "phone-input",
+      "name": "Phone input",
+      "category": "Forms",
+      "description": "Phone number field with a country prefix.",
+      "keywords": ["phone", "telephone", "number", "country", "input"],
+      "node": ["div", { "class": "flex w-full" }, [
+        ["span", { "text": "+49", "class": "inline-flex items-center rounded-s-lg border border-e-0 border-border bg-muted px-3 text-sm text-muted-foreground", "name": "Prefix" }],
+        ["input", { "type": "tel", "placeholder": "123-456-7890", "class": "block w-full rounded-e-lg border border-border bg-surface p-2.5 text-sm text-foreground focus:border-primary focus:ring-primary", "name": "Input" }]
+      ]],
+      "public_props": [
+        { "name": "prefix", "label": "Country prefix", "type": "string", "default": "+49", "targets": [{ "node_id": "component_flowbite_phone_input_r0", "prop": "text" }] }
+      ],
+      "variants": [{ "id": "default", "name": "Default", "node_overrides": {} }]
+    },
+
+    {
+      "identifier": "datepicker",
+      "name": "Datepicker",
+      "category": "Forms",
+      "description": "Date field backed by Flowbite's datepicker behaviour.",
+      "keywords": ["date", "datepicker", "calendar", "day", "input"],
+      "interactive": "datepicker",
+      "node": ["div", { "class": "relative max-w-sm" }, [
+        ["span", { "text": "🗓", "class": "pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3 text-muted-foreground" }],
+        ["input", { "type": "text", "datepicker": "true", "placeholder": "Select date", "class": "block w-full rounded-lg border border-border bg-surface p-2.5 ps-10 text-sm text-foreground focus:border-primary focus:ring-primary", "name": "Input" }]
+      ]],
+      "variants": [
+        { "id": "default", "name": "Default", "node_overrides": {} },
+        { "id": "inline", "name": "Autohide", "node_overrides": { "component_flowbite_datepicker_r1": { "props": { "attributes": { "datepicker-autohide": "true" } } } } }
+      ]
+    },
+
+    {
+      "identifier": "timepicker",
+      "name": "Timepicker",
+      "category": "Forms",
+      "description": "Time-of-day field.",
+      "keywords": ["time", "timepicker", "clock", "hour", "input"],
+      "node": ["div", { "class": "relative max-w-[10rem]" }, [
+        ["span", { "text": "🕐", "class": "pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3 text-muted-foreground" }],
+        ["input", { "type": "time", "value": "09:00", "class": "block w-full rounded-lg border border-border bg-surface p-2.5 ps-10 text-sm text-foreground focus:border-primary focus:ring-primary", "name": "Input" }]
+      ]],
+      "variants": [
+        { "id": "default", "name": "Default", "node_overrides": {} },
+        { "id": "range", "name": "Range", "node_overrides": { "component_flowbite_timepicker_r": { "classes": "max-w-full" } } }
+      ]
+    },
+
+    {
+      "identifier": "form-layout",
+      "name": "Form layout",
+      "category": "Forms",
+      "description": "Card-framed form scaffold. Put fields in the slot, or place a NCanvas form instead.",
+      "keywords": ["form", "layout", "login", "signup", "fields"],
+      "node": ["form", { "class": "w-full max-w-sm rounded-lg border border-border bg-surface p-6 shadow-md" }, [
+        ["h5", { "text": "Sign in to your account", "class": "mb-5 text-xl font-medium text-foreground", "name": "Title" }],
+        ["div", { "class": "space-y-5 empty:hidden", "name": "Fields" }],
+        ["button", { "type": "submit", "text": "Sign in", "class": "mt-5 w-full rounded-lg bg-primary px-5 py-2.5 text-center text-sm font-medium text-primary-foreground hover:bg-primary/90 focus:ring-4 focus:ring-ring/30", "name": "Submit" }]
+      ]],
+      "public_props": [
+        { "name": "title", "label": "Title", "type": "string", "default": "Sign in to your account", "targets": [{ "node_id": "component_flowbite_form_layout_r0", "prop": "text" }] },
+        { "name": "submit_label", "label": "Submit label", "type": "string", "default": "Sign in", "targets": [{ "node_id": "component_flowbite_form_layout_r2", "prop": "text" }] }
+      ],
+      "slots": [
+        { "id": "fields", "name": "Fields", "target_node_id": "component_flowbite_form_layout_r1" }
+      ],
+      "variants": [
+        { "id": "default", "name": "Card", "node_overrides": {} },
+        { "id": "plain", "name": "Plain", "node_overrides": { "component_flowbite_form_layout_r": { "classes": "max-w-full border-0 p-0 shadow-none" } } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1396 @@
+{
+    "_doc": "Flowbite navigation families as built-in components. See flowbite-core.json for the node-id convention.",
+    "source": {
+        "id": "flowbite",
+        "label": "Flowbite",
+        "description": "Open-source Tailwind component library, provided as built-in components.",
+        "version": "4.0.2"
+    },
+    "components": [
+        {
+            "identifier": "navbar",
+            "name": "Navbar",
+            "category": "Navigation",
+            "description": "Responsive site header. Collapses to a menu button below the tablet breakpoint.",
+            "keywords": [
+                "navbar",
+                "header",
+                "menu",
+                "navigation",
+                "responsive"
+            ],
+            "interactive": "collapse",
+            "node": [
+                "nav",
+                {
+                    "class": "border-b border-border bg-surface"
+                },
+                [
+                    [
+                        "div",
+                        {
+                            "class": "mx-auto flex max-w-(--container-7xl) flex-wrap items-center justify-between p-4"
+                        },
+                        [
+                            [
+                                "a",
+                                {
+                                    "href": "#",
+                                    "class": "flex items-center gap-3"
+                                },
+                                [
+                                    [
+                                        "span",
+                                        {
+                                            "text": "Your brand",
+                                            "class": "self-center whitespace-nowrap text-2xl font-semibold text-foreground",
+                                            "name": "Brand",
+                                            "when": {
+                                                "prop": "brand_mode",
+                                                "equals": "text"
+                                            }
+                                        }
+                                    ],
+                                    [
+                                        "img",
+                                        {
+                                            "src": "",
+                                            "alt": "",
+                                            "class": "w-auto self-center h-8",
+                                            "name": "Logo",
+                                            "when": {
+                                                "prop": "brand_mode",
+                                                "equals": "logo"
+                                            }
+                                        }
+                                    ]
+                                ]
+                            ],
+                            [
+                                "button",
+                                {
+                                    "type": "button",
+                                    "text": "☰",
+                                    "class": "inline-flex size-10 items-center justify-center rounded-lg p-2 text-sm text-muted-foreground hover:bg-muted focus:ring-2 focus:ring-ring md:hidden",
+                                    "data-collapse-toggle": "navbar-{{uid}}",
+                                    "aria-controls": "navbar-{{uid}}",
+                                    "aria-expanded": "false"
+                                }
+                            ],
+                            [
+                                "div",
+                                {
+                                    "class": "hidden w-full md:block md:w-auto",
+                                    "id": "navbar-{{uid}}"
+                                },
+                                [
+                                    [
+                                        "nav",
+                                        {
+                                            "menu": "main",
+                                            "name": "Menu",
+                                            "class": "mt-4 flex flex-col gap-1 rounded-lg border border-border p-4 md:mt-0 md:flex-row md:gap-8 md:border-0 md:p-0",
+                                            "aria-label": "Main"
+                                        }
+                                    ],
+                                    [
+                                        "div",
+                                        {
+                                            "class": "empty:hidden mt-4 md:ml-8 md:mt-0",
+                                            "name": "Actions"
+                                        }
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ]
+                ]
+            ],
+            "public_props": [
+                {
+                    "name": "brand_mode",
+                    "label": "Branding",
+                    "type": "enum",
+                    "options": [
+                        "text",
+                        "logo"
+                    ],
+                    "default": "text",
+                    "targets": []
+                },
+                {
+                    "name": "brand",
+                    "label": "Brand name",
+                    "type": "string",
+                    "default": "Your brand",
+                    "targets": [
+                        {
+                            "node_id": "component_flowbite_navbar_r000",
+                            "prop": "text"
+                        }
+                    ]
+                },
+                {
+                    "name": "brand_logo",
+                    "label": "Logo",
+                    "type": "media",
+                    "default": "",
+                    "targets": [
+                        {
+                            "node_id": "component_flowbite_navbar_r001",
+                            "prop": "attributes.src"
+                        }
+                    ]
+                },
+                {
+                    "name": "brand_logo_alt",
+                    "label": "Logo alt text",
+                    "type": "string",
+                    "default": "",
+                    "targets": [
+                        {
+                            "node_id": "component_flowbite_navbar_r001",
+                            "prop": "attributes.alt"
+                        }
+                    ]
+                }
+            ],
+            "slots": [
+                {
+                    "id": "actions",
+                    "name": "Actions",
+                    "target_node_id": "component_flowbite_navbar_r021"
+                }
+            ],
+            "variants": [
+                {
+                    "id": "default",
+                    "name": "Default",
+                    "node_overrides": []
+                },
+                {
+                    "id": "sticky",
+                    "name": "Sticky",
+                    "node_overrides": {
+                        "component_flowbite_navbar_r": {
+                            "classes": "sticky top-0 z-40"
+                        }
+                    }
+                },
+                {
+                    "id": "transparent",
+                    "name": "Transparent",
+                    "node_overrides": {
+                        "component_flowbite_navbar_r": {
+                            "classes": "border-transparent bg-transparent"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "identifier": "mega-menu",
+            "name": "Mega menu",
+            "category": "Navigation",
+            "description": "Wide dropdown panel of grouped links.",
+            "keywords": [
+                "mega",
+                "menu",
+                "navigation",
+                "dropdown",
+                "panel"
+            ],
+            "interactive": "dropdown",
+            "node": [
+                "div",
+                {
+                    "class": "relative"
+                },
+                [
+                    [
+                        "button",
+                        {
+                            "type": "button",
+                            "text": "Products ▾",
+                            "class": "inline-flex items-center rounded-lg px-4 py-2 text-sm font-medium text-foreground hover:bg-muted",
+                            "data-dropdown-toggle": "mega-{{uid}}"
+                        }
+                    ],
+                    [
+                        "div",
+                        {
+                            "id": "mega-{{uid}}",
+                            "class": "z-10 hidden w-full rounded-lg border border-border bg-surface shadow-lg md:w-[36rem]"
+                        },
+                        [
+                            [
+                                "div",
+                                {
+                                    "class": "grid gap-6 p-6 md:grid-cols-3"
+                                },
+                                [
+                                    [
+                                        "div",
+                                        [],
+                                        [
+                                            [
+                                                "h3",
+                                                {
+                                                    "text": "Platform",
+                                                    "class": "mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+                                                }
+                                            ],
+                                            [
+                                                "ul",
+                                                {
+                                                    "class": "space-y-2 text-sm"
+                                                },
+                                                [
+                                                    [
+                                                        "li",
+                                                        [],
+                                                        [
+                                                            [
+                                                                "a",
+                                                                {
+                                                                    "href": "#",
+                                                                    "text": "Overview",
+                                                                    "class": "text-foreground hover:text-primary"
+                                                                }
+                                                            ]
+                                                        ]
+                                                    ],
+                                                    [
+                                                        "li",
+                                                        [],
+                                                        [
+                                                            [
+                                                                "a",
+                                                                {
+                                                                    "href": "#",
+                                                                    "text": "Modules",
+                                                                    "class": "text-foreground hover:text-primary"
+                                                                }
+                                                            ]
+                                                        ]
+                                                    ]
+                                                ]
+                                            ]
+                                        ]
+                                    ],
+                                    [
+                                        "div",
+                                        [],
+                                        [
+                                            [
+                                                "h3",
+                                                {
+                                                    "text": "Resources",
+                                                    "class": "mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+                                                }
+                                            ],
+                                            [
+                                                "ul",
+                                                {
+                                                    "class": "space-y-2 text-sm"
+                                                },
+                                                [
+                                                    [
+                                                        "li",
+                                                        [],
+                                                        [
+                                                            [
+                                                                "a",
+                                                                {
+                                                                    "href": "#",
+                                                                    "text": "Documentation",
+                                                                    "class": "text-foreground hover:text-primary"
+                                                                }
+                                                            ]
+                                                        ]
+                                                    ],
+                                                    [
+                                                        "li",
+                                                        [],
+                                                        [
+                                                            [
+                                                                "a",
+                                                                {
+                                                                    "href": "#",
+                                                                    "text": "Changelog",
+                                                                    "class": "text-foreground hover:text-primary"
+                                                                }
+                                                            ]
+                                                        ]
+                                                    ]
+                                                ]
+                                            ]
+                                        ]
+                                    ],
+                                    [
+                                        "div",
+                                        [],
+                                        [
+                                            [
+                                                "h3",
+                                                {
+                                                    "text": "Company",
+                                                    "class": "mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+                                                }
+                                            ],
+                                            [
+                                                "ul",
+                                                {
+                                                    "class": "space-y-2 text-sm"
+                                                },
+                                                [
+                                                    [
+                                                        "li",
+                                                        [],
+                                                        [
+                                                            [
+                                                                "a",
+                                                                {
+                                                                    "href": "#",
+                                                                    "text": "About",
+                                                                    "class": "text-foreground hover:text-primary"
+                                                                }
+                                                            ]
+                                                        ]
+                                                    ],
+                                                    [
+                                                        "li",
+                                                        [],
+                                                        [
+                                                            [
+                                                                "a",
+                                                                {
+                                                                    "href": "#",
+                                                                    "text": "Contact",
+                                                                    "class": "text-foreground hover:text-primary"
+                                                                }
+                                                            ]
+                                                        ]
+                                                    ]
+                                                ]
+                                            ]
+                                        ]
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ]
+                ]
+            ],
+            "variants": [
+                {
+                    "id": "default",
+                    "name": "Default",
+                    "node_overrides": []
+                }
+            ]
+        },
+        {
+            "identifier": "sidebar",
+            "name": "Sidebar",
+            "category": "Navigation",
+            "description": "Vertical navigation panel.",
+            "keywords": [
+                "sidebar",
+                "navigation",
+                "menu",
+                "aside",
+                "panel"
+            ],
+            "node": [
+                "aside",
+                {
+                    "class": "w-64",
+                    "aria-label": "Sidebar"
+                },
+                [
+                    [
+                        "div",
+                        {
+                            "class": "h-full overflow-y-auto rounded-lg border border-border bg-surface px-3 py-4"
+                        },
+                        [
+                            [
+                                "nav",
+                                {
+                                    "menu": "main",
+                                    "name": "Menu",
+                                    "class": "flex flex-col gap-1",
+                                    "aria-label": "Main"
+                                }
+                            ]
+                        ]
+                    ]
+                ]
+            ],
+            "variants": [
+                {
+                    "id": "default",
+                    "name": "Default",
+                    "node_overrides": []
+                },
+                {
+                    "id": "full-height",
+                    "name": "Full height",
+                    "node_overrides": {
+                        "component_flowbite_sidebar_r": {
+                            "classes": "h-screen"
+                        },
+                        "component_flowbite_sidebar_r0": {
+                            "classes": "rounded-none border-y-0 border-l-0"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "identifier": "bottom-navigation",
+            "name": "Bottom navigation",
+            "category": "Navigation",
+            "description": "Fixed mobile navigation bar.",
+            "keywords": [
+                "bottom",
+                "navigation",
+                "mobile",
+                "tabbar",
+                "fixed"
+            ],
+            "node": [
+                "div",
+                {
+                    "class": "fixed bottom-0 left-0 z-40 h-16 w-full border-t border-border bg-surface"
+                },
+                [
+                    [
+                        "div",
+                        {
+                            "class": "mx-auto grid h-full max-w-lg grid-cols-4",
+                            "name": "Items"
+                        },
+                        [
+                            [
+                                "button",
+                                {
+                                    "type": "button",
+                                    "class": "group inline-flex flex-col items-center justify-center px-5 hover:bg-muted"
+                                },
+                                [
+                                    [
+                                        "span",
+                                        {
+                                            "text": "⌂",
+                                            "class": "text-lg"
+                                        }
+                                    ],
+                                    [
+                                        "span",
+                                        {
+                                            "text": "Home",
+                                            "class": "text-xs text-muted-foreground"
+                                        }
+                                    ]
+                                ]
+                            ],
+                            [
+                                "button",
+                                {
+                                    "type": "button",
+                                    "class": "group inline-flex flex-col items-center justify-center px-5 hover:bg-muted"
+                                },
+                                [
+                                    [
+                                        "span",
+                                        {
+                                            "text": "☰",
+                                            "class": "text-lg"
+                                        }
+                                    ],
+                                    [
+                                        "span",
+                                        {
+                                            "text": "Feed",
+                                            "class": "text-xs text-muted-foreground"
+                                        }
+                                    ]
+                                ]
+                            ],
+                            [
+                                "button",
+                                {
+                                    "type": "button",
+                                    "class": "group inline-flex flex-col items-center justify-center px-5 hover:bg-muted"
+                                },
+                                [
+                                    [
+                                        "span",
+                                        {
+                                            "text": "✚",
+                                            "class": "text-lg"
+                                        }
+                                    ],
+                                    [
+                                        "span",
+                                        {
+                                            "text": "New",
+                                            "class": "text-xs text-muted-foreground"
+                                        }
+                                    ]
+                                ]
+                            ],
+                            [
+                                "button",
+                                {
+                                    "type": "button",
+                                    "class": "group inline-flex flex-col items-center justify-center px-5 hover:bg-muted"
+                                },
+                                [
+                                    [
+                                        "span",
+                                        {
+                                            "text": "☺",
+                                            "class": "text-lg"
+                                        }
+                                    ],
+                                    [
+                                        "span",
+                                        {
+                                            "text": "Profile",
+                                            "class": "text-xs text-muted-foreground"
+                                        }
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ]
+                ]
+            ],
+            "variants": [
+                {
+                    "id": "default",
+                    "name": "Default",
+                    "node_overrides": []
+                }
+            ]
+        },
+        {
+            "identifier": "breadcrumb",
+            "name": "Breadcrumb",
+            "category": "Navigation",
+            "description": "Path back through the page hierarchy.",
+            "keywords": [
+                "breadcrumb",
+                "path",
+                "trail",
+                "hierarchy",
+                "navigation"
+            ],
+            "node": [
+                "nav",
+                {
+                    "class": "flex",
+                    "aria-label": "Breadcrumb"
+                },
+                [
+                    [
+                        "ol",
+                        {
+                            "class": "inline-flex items-center gap-1 text-sm",
+                            "name": "Trail"
+                        },
+                        [
+                            [
+                                "li",
+                                {
+                                    "class": "inline-flex items-center"
+                                },
+                                [
+                                    [
+                                        "a",
+                                        {
+                                            "href": "#",
+                                            "text": "Home",
+                                            "class": "inline-flex items-center font-medium text-muted-foreground hover:text-primary"
+                                        }
+                                    ]
+                                ]
+                            ],
+                            [
+                                "li",
+                                {
+                                    "class": "inline-flex items-center gap-1"
+                                },
+                                [
+                                    [
+                                        "span",
+                                        {
+                                            "text": "/",
+                                            "class": "text-muted-foreground"
+                                        }
+                                    ],
+                                    [
+                                        "a",
+                                        {
+                                            "href": "#",
+                                            "text": "Projects",
+                                            "class": "font-medium text-muted-foreground hover:text-primary"
+                                        }
+                                    ]
+                                ]
+                            ],
+                            [
+                                "li",
+                                {
+                                    "class": "inline-flex items-center gap-1",
+                                    "aria-current": "page"
+                                },
+                                [
+                                    [
+                                        "span",
+                                        {
+                                            "text": "/",
+                                            "class": "text-muted-foreground"
+                                        }
+                                    ],
+                                    [
+                                        "span",
+                                        {
+                                            "text": "Current",
+                                            "class": "font-medium text-foreground"
+                                        }
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ]
+                ]
+            ],
+            "variants": [
+                {
+                    "id": "default",
+                    "name": "Default",
+                    "node_overrides": []
+                },
+                {
+                    "id": "solid",
+                    "name": "Solid",
+                    "node_overrides": {
+                        "component_flowbite_breadcrumb_r0": {
+                            "classes": "rounded-lg border border-border bg-muted px-5 py-3"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "identifier": "pagination",
+            "name": "Pagination",
+            "category": "Navigation",
+            "description": "Page-by-page navigation.",
+            "keywords": [
+                "pagination",
+                "pages",
+                "paging",
+                "next",
+                "previous"
+            ],
+            "node": [
+                "nav",
+                {
+                    "aria-label": "Page navigation"
+                },
+                [
+                    [
+                        "ul",
+                        {
+                            "class": "inline-flex -space-x-px text-sm",
+                            "name": "Pages"
+                        },
+                        [
+                            [
+                                "li",
+                                [],
+                                [
+                                    [
+                                        "a",
+                                        {
+                                            "href": "#",
+                                            "text": "Previous",
+                                            "class": "flex h-9 items-center rounded-s-lg border border-border bg-surface px-3 text-muted-foreground hover:bg-muted"
+                                        }
+                                    ]
+                                ]
+                            ],
+                            [
+                                "li",
+                                [],
+                                [
+                                    [
+                                        "a",
+                                        {
+                                            "href": "#",
+                                            "text": "1",
+                                            "class": "flex h-9 items-center border border-border bg-surface px-3 text-muted-foreground hover:bg-muted"
+                                        }
+                                    ]
+                                ]
+                            ],
+                            [
+                                "li",
+                                [],
+                                [
+                                    [
+                                        "a",
+                                        {
+                                            "href": "#",
+                                            "text": "2",
+                                            "class": "flex h-9 items-center border border-border bg-primary px-3 text-primary-foreground",
+                                            "aria-current": "page"
+                                        }
+                                    ]
+                                ]
+                            ],
+                            [
+                                "li",
+                                [],
+                                [
+                                    [
+                                        "a",
+                                        {
+                                            "href": "#",
+                                            "text": "3",
+                                            "class": "flex h-9 items-center border border-border bg-surface px-3 text-muted-foreground hover:bg-muted"
+                                        }
+                                    ]
+                                ]
+                            ],
+                            [
+                                "li",
+                                [],
+                                [
+                                    [
+                                        "a",
+                                        {
+                                            "href": "#",
+                                            "text": "Next",
+                                            "class": "flex h-9 items-center rounded-e-lg border border-border bg-surface px-3 text-muted-foreground hover:bg-muted"
+                                        }
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ]
+                ]
+            ],
+            "variants": [
+                {
+                    "id": "default",
+                    "name": "Default",
+                    "node_overrides": []
+                },
+                {
+                    "id": "rounded",
+                    "name": "Rounded",
+                    "node_overrides": {
+                        "component_flowbite_pagination_r0": {
+                            "classes": "gap-1 space-x-0"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "identifier": "tabs",
+            "name": "Tabs",
+            "category": "Navigation",
+            "description": "Switch between panels. Panel bodies are slots.",
+            "keywords": [
+                "tabs",
+                "panels",
+                "switcher",
+                "sections",
+                "views"
+            ],
+            "interactive": "tabs",
+            "node": [
+                "div",
+                [],
+                [
+                    [
+                        "div",
+                        {
+                            "class": "border-b border-border"
+                        },
+                        [
+                            [
+                                "ul",
+                                {
+                                    "class": "-mb-px flex flex-wrap text-center text-sm font-medium",
+                                    "id": "tabs-{{uid}}",
+                                    "data-tabs-toggle": "#tabs-content-{{uid}}",
+                                    "role": "tablist",
+                                    "name": "Tab list"
+                                },
+                                [
+                                    [
+                                        "li",
+                                        {
+                                            "class": "me-2",
+                                            "role": "presentation"
+                                        },
+                                        [
+                                            [
+                                                "button",
+                                                {
+                                                    "type": "button",
+                                                    "text": "Profile",
+                                                    "class": "inline-block rounded-t-lg border-b-2 border-transparent p-4 hover:border-border hover:text-foreground",
+                                                    "id": "tab-a-{{uid}}",
+                                                    "data-tabs-target": "#panel-a-{{uid}}",
+                                                    "role": "tab",
+                                                    "aria-controls": "panel-a-{{uid}}",
+                                                    "aria-selected": "false"
+                                                }
+                                            ]
+                                        ]
+                                    ],
+                                    [
+                                        "li",
+                                        {
+                                            "class": "me-2",
+                                            "role": "presentation"
+                                        },
+                                        [
+                                            [
+                                                "button",
+                                                {
+                                                    "type": "button",
+                                                    "text": "Settings",
+                                                    "class": "inline-block rounded-t-lg border-b-2 border-transparent p-4 hover:border-border hover:text-foreground",
+                                                    "id": "tab-b-{{uid}}",
+                                                    "data-tabs-target": "#panel-b-{{uid}}",
+                                                    "role": "tab",
+                                                    "aria-controls": "panel-b-{{uid}}",
+                                                    "aria-selected": "false"
+                                                }
+                                            ]
+                                        ]
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ],
+                    [
+                        "div",
+                        {
+                            "id": "tabs-content-{{uid}}"
+                        },
+                        [
+                            [
+                                "div",
+                                {
+                                    "class": "hidden rounded-lg bg-muted p-4",
+                                    "id": "panel-a-{{uid}}",
+                                    "role": "tabpanel",
+                                    "aria-labelledby": "tab-a-{{uid}}",
+                                    "name": "Panel one"
+                                },
+                                [
+                                    [
+                                        "p",
+                                        {
+                                            "text": "This is the first tab's content.",
+                                            "class": "text-sm text-muted-foreground"
+                                        }
+                                    ]
+                                ]
+                            ],
+                            [
+                                "div",
+                                {
+                                    "class": "hidden rounded-lg bg-muted p-4",
+                                    "id": "panel-b-{{uid}}",
+                                    "role": "tabpanel",
+                                    "aria-labelledby": "tab-b-{{uid}}",
+                                    "name": "Panel two"
+                                },
+                                [
+                                    [
+                                        "p",
+                                        {
+                                            "text": "This is the second tab's content.",
+                                            "class": "text-sm text-muted-foreground"
+                                        }
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ]
+                ]
+            ],
+            "slots": [
+                {
+                    "id": "panel_one",
+                    "name": "Panel one",
+                    "target_node_id": "component_flowbite_tabs_r10"
+                },
+                {
+                    "id": "panel_two",
+                    "name": "Panel two",
+                    "target_node_id": "component_flowbite_tabs_r11"
+                }
+            ],
+            "variants": [
+                {
+                    "id": "default",
+                    "name": "Underline",
+                    "node_overrides": []
+                },
+                {
+                    "id": "pills",
+                    "name": "Pills",
+                    "node_overrides": {
+                        "component_flowbite_tabs_r0": {
+                            "classes": "border-b-0"
+                        },
+                        "component_flowbite_tabs_r00": {
+                            "classes": "mb-0 gap-2"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "identifier": "stepper",
+            "name": "Stepper",
+            "category": "Navigation",
+            "description": "Progress through an ordered sequence of steps.",
+            "keywords": [
+                "stepper",
+                "steps",
+                "wizard",
+                "progress",
+                "flow"
+            ],
+            "node": [
+                "ol",
+                {
+                    "class": "flex w-full items-center text-sm font-medium text-muted-foreground",
+                    "name": "Steps"
+                },
+                [
+                    [
+                        "li",
+                        {
+                            "class": "flex items-center gap-2 text-primary after:mx-4 after:h-px after:flex-1 after:bg-border after:content-['']"
+                        },
+                        [
+                            [
+                                "span",
+                                {
+                                    "class": "flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground",
+                                    "text": "1"
+                                }
+                            ],
+                            [
+                                "span",
+                                {
+                                    "text": "Account"
+                                }
+                            ]
+                        ]
+                    ],
+                    [
+                        "li",
+                        {
+                            "class": "flex items-center gap-2 after:mx-4 after:h-px after:flex-1 after:bg-border after:content-['']"
+                        },
+                        [
+                            [
+                                "span",
+                                {
+                                    "class": "flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-xs",
+                                    "text": "2"
+                                }
+                            ],
+                            [
+                                "span",
+                                {
+                                    "text": "Details"
+                                }
+                            ]
+                        ]
+                    ],
+                    [
+                        "li",
+                        {
+                            "class": "flex items-center gap-2"
+                        },
+                        [
+                            [
+                                "span",
+                                {
+                                    "class": "flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-xs",
+                                    "text": "3"
+                                }
+                            ],
+                            [
+                                "span",
+                                {
+                                    "text": "Review"
+                                }
+                            ]
+                        ]
+                    ]
+                ]
+            ],
+            "variants": [
+                {
+                    "id": "default",
+                    "name": "Horizontal",
+                    "node_overrides": []
+                },
+                {
+                    "id": "vertical",
+                    "name": "Vertical",
+                    "node_overrides": {
+                        "component_flowbite_stepper_r": {
+                            "classes": "flex-col items-start gap-4"
+                        },
+                        "component_flowbite_stepper_r0": {
+                            "classes": "after:hidden"
+                        },
+                        "component_flowbite_stepper_r1": {
+                            "classes": "after:hidden"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "identifier": "footer",
+            "name": "Footer",
+            "category": "Navigation",
+            "description": "Site footer with grouped links.",
+            "keywords": [
+                "footer",
+                "links",
+                "sitemap",
+                "bottom",
+                "legal"
+            ],
+            "node": [
+                "footer",
+                {
+                    "class": "border-t border-border bg-surface"
+                },
+                [
+                    [
+                        "div",
+                        {
+                            "class": "mx-auto max-w-(--container-7xl) px-4 py-8"
+                        },
+                        [
+                            [
+                                "div",
+                                {
+                                    "class": "gap-8 md:flex md:justify-between"
+                                },
+                                [
+                                    [
+                                        "div",
+                                        {
+                                            "class": "mb-6 flex items-center md:mb-0",
+                                            "name": "Branding"
+                                        },
+                                        [
+                                            [
+                                                "span",
+                                                {
+                                                    "text": "Your brand",
+                                                    "class": "self-center whitespace-nowrap text-2xl font-semibold text-foreground",
+                                                    "name": "Brand",
+                                                    "when": {
+                                                        "prop": "brand_mode",
+                                                        "equals": "text"
+                                                    }
+                                                }
+                                            ],
+                                            [
+                                                "img",
+                                                {
+                                                    "src": "",
+                                                    "alt": "",
+                                                    "class": "w-auto self-center h-8",
+                                                    "name": "Logo",
+                                                    "when": {
+                                                        "prop": "brand_mode",
+                                                        "equals": "logo"
+                                                    }
+                                                }
+                                            ]
+                                        ]
+                                    ],
+                                    [
+                                        "div",
+                                        {
+                                            "class": "grid grid-cols-2 gap-8 sm:grid-cols-3",
+                                            "name": "Link groups"
+                                        },
+                                        [
+                                            [
+                                                "div",
+                                                [],
+                                                [
+                                                    [
+                                                        "h2",
+                                                        {
+                                                            "text": "Resources",
+                                                            "class": "mb-4 text-sm font-semibold uppercase text-foreground"
+                                                        }
+                                                    ],
+                                                    [
+                                                        "ul",
+                                                        {
+                                                            "class": "space-y-3 text-sm text-muted-foreground"
+                                                        },
+                                                        [
+                                                            [
+                                                                "li",
+                                                                [],
+                                                                [
+                                                                    [
+                                                                        "a",
+                                                                        {
+                                                                            "href": "#",
+                                                                            "text": "Documentation",
+                                                                            "class": "hover:underline"
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                            ],
+                                                            [
+                                                                "li",
+                                                                [],
+                                                                [
+                                                                    [
+                                                                        "a",
+                                                                        {
+                                                                            "href": "#",
+                                                                            "text": "Changelog",
+                                                                            "class": "hover:underline"
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                            ]
+                                                        ]
+                                                    ]
+                                                ]
+                                            ],
+                                            [
+                                                "div",
+                                                [],
+                                                [
+                                                    [
+                                                        "h2",
+                                                        {
+                                                            "text": "Follow us",
+                                                            "class": "mb-4 text-sm font-semibold uppercase text-foreground"
+                                                        }
+                                                    ],
+                                                    [
+                                                        "ul",
+                                                        {
+                                                            "class": "space-y-3 text-sm text-muted-foreground"
+                                                        },
+                                                        [
+                                                            [
+                                                                "li",
+                                                                [],
+                                                                [
+                                                                    [
+                                                                        "a",
+                                                                        {
+                                                                            "href": "#",
+                                                                            "text": "GitLab",
+                                                                            "class": "hover:underline"
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                            ],
+                                                            [
+                                                                "li",
+                                                                [],
+                                                                [
+                                                                    [
+                                                                        "a",
+                                                                        {
+                                                                            "href": "#",
+                                                                            "text": "Discord",
+                                                                            "class": "hover:underline"
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                            ]
+                                                        ]
+                                                    ]
+                                                ]
+                                            ],
+                                            [
+                                                "div",
+                                                [],
+                                                [
+                                                    [
+                                                        "h2",
+                                                        {
+                                                            "text": "Legal",
+                                                            "class": "mb-4 text-sm font-semibold uppercase text-foreground"
+                                                        }
+                                                    ],
+                                                    [
+                                                        "ul",
+                                                        {
+                                                            "class": "space-y-3 text-sm text-muted-foreground"
+                                                        },
+                                                        [
+                                                            [
+                                                                "li",
+                                                                [],
+                                                                [
+                                                                    [
+                                                                        "a",
+                                                                        {
+                                                                            "href": "#",
+                                                                            "text": "Privacy policy",
+                                                                            "class": "hover:underline"
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                            ],
+                                                            [
+                                                                "li",
+                                                                [],
+                                                                [
+                                                                    [
+                                                                        "a",
+                                                                        {
+                                                                            "href": "#",
+                                                                            "text": "Terms",
+                                                                            "class": "hover:underline"
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                            ]
+                                                        ]
+                                                    ]
+                                                ]
+                                            ]
+                                        ]
+                                    ]
+                                ]
+                            ],
+                            [
+                                "hr",
+                                {
+                                    "class": "my-6 border-border"
+                                }
+                            ],
+                            [
+                                "span",
+                                {
+                                    "text": "© Your brand. All rights reserved.",
+                                    "class": "block text-sm text-muted-foreground sm:text-center",
+                                    "name": "Copyright"
+                                }
+                            ]
+                        ]
+                    ]
+                ]
+            ],
+            "public_props": [
+                {
+                    "name": "brand_mode",
+                    "label": "Branding",
+                    "type": "enum",
+                    "options": [
+                        "text",
+                        "logo"
+                    ],
+                    "default": "text",
+                    "targets": []
+                },
+                {
+                    "name": "brand",
+                    "label": "Brand name",
+                    "type": "string",
+                    "default": "Your brand",
+                    "targets": [
+                        {
+                            "node_id": "component_flowbite_footer_r0000",
+                            "prop": "text"
+                        }
+                    ]
+                },
+                {
+                    "name": "brand_logo",
+                    "label": "Logo",
+                    "type": "media",
+                    "default": "",
+                    "targets": [
+                        {
+                            "node_id": "component_flowbite_footer_r0001",
+                            "prop": "attributes.src"
+                        }
+                    ]
+                },
+                {
+                    "name": "brand_logo_alt",
+                    "label": "Logo alt text",
+                    "type": "string",
+                    "default": "",
+                    "targets": [
+                        {
+                            "node_id": "component_flowbite_footer_r0001",
+                            "prop": "attributes.alt"
+                        }
+                    ]
+                },
+                {
+                    "name": "copyright",
+                    "label": "Copyright",
+                    "type": "string",
+                    "default": "© Your brand. All rights reserved.",
+                    "targets": [
+                        {
+                            "node_id": "component_flowbite_footer_r02",
+                            "prop": "text"
+                        }
+                    ]
+                }
+            ],
+            "variants": [
+                {
+                    "id": "default",
+                    "name": "Sitemap",
+                    "node_overrides": []
+                },
+                {
+                    "id": "simple",
+                    "name": "Simple",
+                    "node_overrides": {
+                        "component_flowbite_footer_r001": {
+                            "classes": "hidden"
+                        },
+                        "component_flowbite_footer_r00": {
+                            "classes": "md:justify-center"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

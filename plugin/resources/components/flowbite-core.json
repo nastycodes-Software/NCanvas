@@ -1,0 +1,454 @@
+{
+  "_doc": "Flowbite OSS components as native NCanvas Components.\n\nEach entry becomes an ordinary WebComponent: a document of DocumentNodes with Tailwind classes, plus public props, variants and slots. Nothing here is Flowbite-specific at runtime — the normal resolver expands them and the normal renderer draws them.\n\nNode ids are derived from the tree path: the root is `<id>_r`, its first child `<id>_r0`, that child's second child `<id>_r01`, and so on. Props, slots and variants target those ids.\n\n`{{uid}}` in an attribute is replaced per instance by WebComponentResolver::INSTANCE_UID, which is what keeps two copies of an interactive component from cross-wiring.",
+
+  "source": {
+    "id": "flowbite",
+    "label": "Flowbite",
+    "description": "Open-source Tailwind component library, provided as built-in components.",
+    "version": "4.0.2"
+  },
+
+  "components": [
+    {
+      "identifier": "button",
+      "name": "Button",
+      "category": "Buttons",
+      "description": "Action button. Use variants for the visual style.",
+      "keywords": ["button", "cta", "action", "link", "submit"],
+      "node": ["button", { "type": "button", "text": "Get started", "class": "rounded-lg px-5 py-2.5 text-sm font-medium transition-colors focus:ring-4 focus:ring-ring/30 bg-primary text-primary-foreground hover:bg-primary/90" }],
+      "public_props": [
+        { "name": "label", "label": "Label", "type": "string", "default": "Get started", "targets": [{ "node_id": "component_flowbite_button_r", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "Primary", "node_overrides": {} },
+        { "id": "alternative", "name": "Alternative", "node_overrides": { "component_flowbite_button_r": { "classes": "border border-border bg-surface text-foreground hover:bg-muted" } } },
+        { "id": "outline", "name": "Outline", "node_overrides": { "component_flowbite_button_r": { "classes": "border-2 border-primary bg-transparent text-primary hover:bg-primary hover:text-primary-foreground" } } },
+        { "id": "pill", "name": "Pill", "node_overrides": { "component_flowbite_button_r": { "classes": "rounded-full" } } },
+        { "id": "soft", "name": "Soft", "node_overrides": { "component_flowbite_button_r": { "classes": "bg-primary/10 text-primary hover:bg-primary/20" } } },
+        { "id": "danger", "name": "Danger", "node_overrides": { "component_flowbite_button_r": { "classes": "bg-danger text-danger-foreground hover:bg-danger/90" } } }
+      ]
+    },
+
+    {
+      "identifier": "button-group",
+      "name": "Button group",
+      "category": "Buttons",
+      "description": "Segmented set of related actions.",
+      "keywords": ["button", "group", "segmented", "toolbar"],
+      "node": ["div", { "class": "inline-flex rounded-lg shadow-sm", "role": "group" }, [
+        ["button", { "type": "button", "text": "Profile", "class": "rounded-s-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground hover:bg-muted" }],
+        ["button", { "type": "button", "text": "Settings", "class": "border-y border-border bg-surface px-4 py-2 text-sm font-medium text-foreground hover:bg-muted" }],
+        ["button", { "type": "button", "text": "Downloads", "class": "rounded-e-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground hover:bg-muted" }]
+      ]],
+      "variants": [{ "id": "default", "name": "Default", "node_overrides": {} }]
+    },
+
+    {
+      "identifier": "badge",
+      "name": "Badge",
+      "category": "Content",
+      "description": "Small status or category label.",
+      "keywords": ["badge", "tag", "label", "chip", "pill"],
+      "node": ["span", { "text": "Default", "class": "me-2 rounded px-2.5 py-0.5 text-xs font-medium bg-primary/10 text-primary" }],
+      "public_props": [
+        { "name": "label", "label": "Label", "type": "string", "default": "Default", "targets": [{ "node_id": "component_flowbite_badge_r", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "Default", "node_overrides": {} },
+        { "id": "success", "name": "Success", "node_overrides": { "component_flowbite_badge_r": { "classes": "bg-success/10 text-success" } } },
+        { "id": "warning", "name": "Warning", "node_overrides": { "component_flowbite_badge_r": { "classes": "bg-warning/10 text-warning" } } },
+        { "id": "danger", "name": "Danger", "node_overrides": { "component_flowbite_badge_r": { "classes": "bg-danger/10 text-danger" } } },
+        { "id": "pill", "name": "Pill", "node_overrides": { "component_flowbite_badge_r": { "classes": "rounded-full" } } }
+      ]
+    },
+
+    {
+      "identifier": "alert",
+      "name": "Alert",
+      "category": "Content",
+      "description": "Inline message. Dismissible through Flowbite's dismiss behaviour.",
+      "keywords": ["alert", "notice", "message", "callout", "dismiss"],
+      "interactive": "dismiss",
+      "node": ["div", { "id": "alert-{{uid}}", "role": "alert", "class": "flex items-center gap-3 rounded-lg border p-4 text-sm border-border bg-muted text-foreground" }, [
+        ["span", { "text": "ⓘ", "class": "shrink-0 text-primary" }],
+        ["div", { "class": "flex-1", "text": "A simple informational alert.", "name": "Message" }],
+        ["button", { "type": "button", "text": "✕", "class": "inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-surface", "data-dismiss-target": "#alert-{{uid}}", "aria-label": "Close" }]
+      ]],
+      "public_props": [
+        { "name": "message", "label": "Message", "type": "string", "default": "A simple informational alert.", "targets": [{ "node_id": "component_flowbite_alert_r1", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "Info", "node_overrides": {} },
+        { "id": "success", "name": "Success", "node_overrides": { "component_flowbite_alert_r": { "classes": "border-success/30 bg-success/10 text-success" }, "component_flowbite_alert_r0": { "classes": "text-success", "props": { "text": "✓" } } } },
+        { "id": "warning", "name": "Warning", "node_overrides": { "component_flowbite_alert_r": { "classes": "border-warning/30 bg-warning/10 text-warning" }, "component_flowbite_alert_r0": { "classes": "text-warning", "props": { "text": "⚠" } } } },
+        { "id": "danger", "name": "Danger", "node_overrides": { "component_flowbite_alert_r": { "classes": "border-danger/30 bg-danger/10 text-danger" }, "component_flowbite_alert_r0": { "classes": "text-danger", "props": { "text": "✕" } } } }
+      ]
+    },
+
+    {
+      "identifier": "banner",
+      "name": "Banner",
+      "category": "Content",
+      "description": "Full-width announcement bar, dismissible.",
+      "keywords": ["banner", "announcement", "notification", "bar", "sticky"],
+      "interactive": "dismiss",
+      "node": ["div", { "id": "banner-{{uid}}", "tabindex": "-1", "class": "flex w-full items-center justify-between gap-4 border-b border-border bg-surface px-4 py-3" }, [
+        ["p", { "text": "New: appointments can now be booked online.", "class": "text-sm text-foreground", "name": "Message" }],
+        ["button", { "type": "button", "text": "✕", "class": "inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted", "data-dismiss-target": "#banner-{{uid}}", "aria-label": "Close banner" }]
+      ]],
+      "public_props": [
+        { "name": "message", "label": "Message", "type": "string", "default": "New: appointments can now be booked online.", "targets": [{ "node_id": "component_flowbite_banner_r0", "prop": "text" }] }
+      ],
+      "variants": [{ "id": "default", "name": "Default", "node_overrides": {} }]
+    },
+
+    {
+      "identifier": "avatar",
+      "name": "Avatar",
+      "category": "Content",
+      "description": "User avatar with optional name and caption.",
+      "keywords": ["avatar", "profile", "user", "person", "identity"],
+      "node": ["div", { "class": "flex items-center gap-4" }, [
+        ["div", { "class": "flex size-10 items-center justify-center rounded-full bg-muted font-medium text-muted-foreground", "text": "JL", "name": "Initials" }],
+        ["div", { "class": "font-medium text-foreground" }, [
+          ["div", { "text": "Jese Leos", "name": "Name" }],
+          ["div", { "text": "Joined in August 2025", "class": "text-sm text-muted-foreground", "name": "Caption" }]
+        ]]
+      ]],
+      "public_props": [
+        { "name": "initials", "label": "Initials", "type": "string", "default": "JL", "targets": [{ "node_id": "component_flowbite_avatar_r0", "prop": "text" }] },
+        { "name": "name", "label": "Name", "type": "string", "default": "Jese Leos", "targets": [{ "node_id": "component_flowbite_avatar_r10", "prop": "text" }] },
+        { "name": "caption", "label": "Caption", "type": "string", "default": "Joined in August 2025", "targets": [{ "node_id": "component_flowbite_avatar_r11", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "With text", "node_overrides": {} },
+        { "id": "rounded", "name": "Square", "node_overrides": { "component_flowbite_avatar_r0": { "classes": "rounded-lg" } } },
+        { "id": "large", "name": "Large", "node_overrides": { "component_flowbite_avatar_r0": { "classes": "size-16 text-lg" } } }
+      ]
+    },
+
+    {
+      "identifier": "card",
+      "name": "Card",
+      "category": "Content",
+      "description": "Content container. The body is a slot, so anything can go inside.",
+      "keywords": ["card", "panel", "tile", "container", "box"],
+      "node": ["div", { "class": "max-w-sm rounded-lg border border-border bg-surface p-6 shadow-sm" }, [
+        ["h5", { "text": "Noteworthy technology acquisitions", "class": "mb-2 text-2xl font-bold tracking-tight text-foreground", "name": "Title" }],
+        ["p", { "text": "Here are the biggest enterprise technology acquisitions of the year so far.", "class": "mb-3 text-muted-foreground", "name": "Body" }],
+        ["div", { "class": "empty:hidden", "name": "Content" }]
+      ]],
+      "public_props": [
+        { "name": "title", "label": "Title", "type": "string", "default": "Noteworthy technology acquisitions", "targets": [{ "node_id": "component_flowbite_card_r0", "prop": "text" }] },
+        { "name": "body", "label": "Body", "type": "text", "default": "Here are the biggest enterprise technology acquisitions of the year so far.", "targets": [{ "node_id": "component_flowbite_card_r1", "prop": "text" }] }
+      ],
+      "slots": [
+        { "id": "content", "name": "Content", "target_node_id": "component_flowbite_card_r2" }
+      ],
+      "variants": [
+        { "id": "default", "name": "Default", "node_overrides": {} },
+        { "id": "flat", "name": "Flat", "node_overrides": { "component_flowbite_card_r": { "classes": "shadow-none" } } },
+        { "id": "elevated", "name": "Elevated", "node_overrides": { "component_flowbite_card_r": { "classes": "border-transparent shadow-lg" } } },
+        { "id": "wide", "name": "Wide", "node_overrides": { "component_flowbite_card_r": { "classes": "max-w-full" } } }
+      ]
+    },
+
+    {
+      "identifier": "card-image",
+      "name": "Image card",
+      "category": "Content",
+      "description": "Card led by a media image.",
+      "keywords": ["card", "image", "media", "thumbnail", "cover"],
+      "node": ["div", { "class": "max-w-sm overflow-hidden rounded-lg border border-border bg-surface shadow-sm" }, [
+        ["img", { "src": "", "alt": "", "class": "h-48 w-full object-cover", "name": "Image" }],
+        ["div", { "class": "p-5" }, [
+          ["h5", { "text": "Noteworthy technology", "class": "mb-2 text-2xl font-bold tracking-tight text-foreground", "name": "Title" }],
+          ["p", { "text": "Here are the biggest enterprise technology acquisitions of the year.", "class": "mb-3 text-muted-foreground", "name": "Body" }],
+          ["div", { "class": "empty:hidden", "name": "Content" }]
+        ]]
+      ]],
+      "public_props": [
+        { "name": "image", "label": "Image", "type": "media", "targets": [{ "node_id": "component_flowbite_card_image_r0", "prop": "attributes.src" }] },
+        { "name": "alt", "label": "Image alt text", "type": "string", "default": "", "targets": [{ "node_id": "component_flowbite_card_image_r0", "prop": "attributes.alt" }] },
+        { "name": "title", "label": "Title", "type": "string", "default": "Noteworthy technology", "targets": [{ "node_id": "component_flowbite_card_image_r10", "prop": "text" }] },
+        { "name": "body", "label": "Body", "type": "text", "default": "Here are the biggest enterprise technology acquisitions of the year.", "targets": [{ "node_id": "component_flowbite_card_image_r11", "prop": "text" }] }
+      ],
+      "slots": [
+        { "id": "content", "name": "Content", "target_node_id": "component_flowbite_card_image_r12" }
+      ],
+      "variants": [
+        { "id": "default", "name": "Vertical", "node_overrides": {} },
+        { "id": "horizontal", "name": "Horizontal", "node_overrides": { "component_flowbite_card_image_r": { "classes": "flex max-w-2xl flex-col md:flex-row" }, "component_flowbite_card_image_r0": { "classes": "h-auto md:w-48" } } }
+      ]
+    },
+
+    {
+      "identifier": "indicator",
+      "name": "Indicator",
+      "category": "Content",
+      "description": "Status dot or count badge.",
+      "keywords": ["indicator", "dot", "status", "count", "notification"],
+      "node": ["span", { "class": "inline-flex items-center gap-2 text-sm text-foreground" }, [
+        ["span", { "class": "size-3 rounded-full bg-success", "name": "Dot" }],
+        ["span", { "text": "Online", "name": "Label" }]
+      ]],
+      "public_props": [
+        { "name": "label", "label": "Label", "type": "string", "default": "Online", "targets": [{ "node_id": "component_flowbite_indicator_r1", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "Online", "node_overrides": {} },
+        { "id": "busy", "name": "Busy", "node_overrides": { "component_flowbite_indicator_r0": { "classes": "bg-danger" }, "component_flowbite_indicator_r1": { "props": { "text": "Busy" } } } },
+        { "id": "away", "name": "Away", "node_overrides": { "component_flowbite_indicator_r0": { "classes": "bg-warning" }, "component_flowbite_indicator_r1": { "props": { "text": "Away" } } } },
+        { "id": "offline", "name": "Offline", "node_overrides": { "component_flowbite_indicator_r0": { "classes": "bg-muted-foreground" }, "component_flowbite_indicator_r1": { "props": { "text": "Offline" } } } }
+      ]
+    },
+
+    {
+      "identifier": "kbd",
+      "name": "Keyboard key",
+      "category": "Content",
+      "description": "Keyboard shortcut key.",
+      "keywords": ["kbd", "keyboard", "shortcut", "key", "hotkey"],
+      "node": ["kbd", { "text": "Ctrl", "class": "rounded-lg border border-border bg-muted px-2 py-1.5 font-mono text-xs font-semibold text-foreground" }],
+      "public_props": [
+        { "name": "key", "label": "Key", "type": "string", "default": "Ctrl", "targets": [{ "node_id": "component_flowbite_kbd_r", "prop": "text" }] }
+      ],
+      "variants": [{ "id": "default", "name": "Default", "node_overrides": {} }]
+    },
+
+    {
+      "identifier": "progress",
+      "name": "Progress bar",
+      "category": "Content",
+      "description": "Determinate progress indicator.",
+      "keywords": ["progress", "bar", "meter", "percentage", "loading"],
+      "node": ["div", {}, [
+        ["div", { "class": "mb-1 flex justify-between text-sm font-medium text-foreground" }, [
+          ["span", { "text": "Progress", "name": "Label" }],
+          ["span", { "text": "45%", "name": "Value" }]
+        ]],
+        ["div", { "class": "h-2.5 w-full rounded-full bg-muted" }, [
+          ["div", { "class": "h-2.5 rounded-full bg-primary w-[45%]", "name": "Fill" }]
+        ]]
+      ]],
+      "public_props": [
+        { "name": "label", "label": "Label", "type": "string", "default": "Progress", "targets": [{ "node_id": "component_flowbite_progress_r00", "prop": "text" }] },
+        { "name": "value", "label": "Value", "type": "string", "default": "45%", "targets": [{ "node_id": "component_flowbite_progress_r01", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "With label", "node_overrides": {} },
+        { "id": "bare", "name": "Bar only", "node_overrides": { "component_flowbite_progress_r0": { "classes": "hidden" } } },
+        { "id": "large", "name": "Large", "node_overrides": { "component_flowbite_progress_r1": { "classes": "h-4" }, "component_flowbite_progress_r10": { "classes": "h-4" } } },
+        { "id": "success", "name": "Success", "node_overrides": { "component_flowbite_progress_r10": { "classes": "bg-success" } } }
+      ]
+    },
+
+    {
+      "identifier": "spinner",
+      "name": "Spinner",
+      "category": "Content",
+      "description": "Indeterminate loading indicator.",
+      "keywords": ["spinner", "loading", "busy", "wait", "progress"],
+      "node": ["div", { "role": "status", "class": "inline-flex items-center gap-2" }, [
+        ["div", { "class": "animate-spin rounded-full border-2 border-muted border-t-primary size-6", "name": "Spinner" }],
+        ["span", { "text": "Loading…", "class": "text-sm text-muted-foreground", "name": "Label" }]
+      ]],
+      "public_props": [
+        { "name": "label", "label": "Label", "type": "string", "default": "Loading…", "targets": [{ "node_id": "component_flowbite_spinner_r1", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "With label", "node_overrides": {} },
+        { "id": "bare", "name": "Icon only", "node_overrides": { "component_flowbite_spinner_r1": { "classes": "sr-only" } } },
+        { "id": "large", "name": "Large", "node_overrides": { "component_flowbite_spinner_r0": { "classes": "size-10 border-4" } } }
+      ]
+    },
+
+    {
+      "identifier": "rating",
+      "name": "Rating",
+      "category": "Content",
+      "description": "Star rating with optional score text.",
+      "keywords": ["rating", "stars", "review", "score", "feedback"],
+      "node": ["div", { "class": "flex items-center gap-2" }, [
+        ["div", { "class": "flex items-center text-warning" }, [
+          ["span", { "text": "★" }], ["span", { "text": "★" }], ["span", { "text": "★" }], ["span", { "text": "★" }],
+          ["span", { "text": "★", "class": "text-muted" }]
+        ]],
+        ["p", { "text": "4.0 out of 5", "class": "text-sm text-muted-foreground", "name": "Score" }]
+      ]],
+      "public_props": [
+        { "name": "score", "label": "Score text", "type": "string", "default": "4.0 out of 5", "targets": [{ "node_id": "component_flowbite_rating_r1", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "With score", "node_overrides": {} },
+        { "id": "stars", "name": "Stars only", "node_overrides": { "component_flowbite_rating_r1": { "classes": "hidden" } } }
+      ]
+    },
+
+    {
+      "identifier": "skeleton",
+      "name": "Skeleton",
+      "category": "Content",
+      "description": "Loading placeholder.",
+      "keywords": ["skeleton", "placeholder", "loading", "shimmer", "ghost"],
+      "node": ["div", { "role": "status", "class": "max-w-sm animate-pulse space-y-3" }, [
+        ["div", { "class": "h-2.5 w-3/4 rounded-full bg-muted" }],
+        ["div", { "class": "h-2 w-full rounded-full bg-muted" }],
+        ["div", { "class": "h-2 w-full rounded-full bg-muted" }],
+        ["div", { "class": "h-2 w-2/3 rounded-full bg-muted" }]
+      ]],
+      "variants": [
+        { "id": "default", "name": "Text", "node_overrides": {} },
+        { "id": "image", "name": "Image", "node_overrides": { "component_flowbite_skeleton_r0": { "classes": "h-48 w-full rounded-lg" }, "component_flowbite_skeleton_r1": { "classes": "hidden" }, "component_flowbite_skeleton_r2": { "classes": "hidden" }, "component_flowbite_skeleton_r3": { "classes": "hidden" } } }
+      ]
+    },
+
+    {
+      "identifier": "clipboard",
+      "name": "Copy to clipboard",
+      "category": "Content",
+      "description": "Copy a value using Flowbite's clipboard behaviour.",
+      "keywords": ["clipboard", "copy", "snippet", "code", "share"],
+      "interactive": "clipboard",
+      "node": ["div", { "class": "flex w-full max-w-sm items-center gap-2" }, [
+        ["input", { "id": "clipboard-{{uid}}", "type": "text", "value": "npm install flowbite", "readonly": "readonly", "class": "w-full rounded-lg border border-border bg-muted p-2.5 font-mono text-sm text-foreground", "name": "Value" }],
+        ["button", { "type": "button", "text": "Copy", "class": "shrink-0 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90", "data-copy-to-clipboard-target": "clipboard-{{uid}}" }]
+      ]],
+      "public_props": [
+        { "name": "value", "label": "Value", "type": "string", "default": "npm install flowbite", "targets": [{ "node_id": "component_flowbite_clipboard_r0", "prop": "attributes.value" }] }
+      ],
+      "variants": [{ "id": "default", "name": "Default", "node_overrides": {} }]
+    },
+
+    {
+      "identifier": "chat-bubble",
+      "name": "Chat bubble",
+      "category": "Content",
+      "description": "Single message in a conversation.",
+      "keywords": ["chat", "bubble", "message", "conversation", "comment"],
+      "node": ["div", { "class": "flex items-start gap-2.5" }, [
+        ["div", { "class": "flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium text-muted-foreground", "text": "JL" }],
+        ["div", { "class": "flex w-full max-w-md flex-col gap-1 rounded-e-xl rounded-es-xl border border-border bg-muted p-4" }, [
+          ["div", { "class": "flex items-center justify-between gap-4" }, [
+            ["span", { "text": "Jese Leos", "class": "text-sm font-semibold text-foreground", "name": "Author" }],
+            ["span", { "text": "11:46", "class": "text-xs text-muted-foreground", "name": "Time" }]
+          ]],
+          ["p", { "text": "That's awesome. I think our users will really appreciate the improvements.", "class": "text-sm text-foreground", "name": "Message" }]
+        ]]
+      ]],
+      "public_props": [
+        { "name": "author", "label": "Author", "type": "string", "default": "Jese Leos", "targets": [{ "node_id": "component_flowbite_chat_bubble_r100", "prop": "text" }] },
+        { "name": "time", "label": "Time", "type": "string", "default": "11:46", "targets": [{ "node_id": "component_flowbite_chat_bubble_r101", "prop": "text" }] },
+        { "name": "message", "label": "Message", "type": "text", "default": "That's awesome. I think our users will really appreciate the improvements.", "targets": [{ "node_id": "component_flowbite_chat_bubble_r11", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "Incoming", "node_overrides": {} },
+        { "id": "outgoing", "name": "Outgoing", "node_overrides": { "component_flowbite_chat_bubble_r": { "classes": "flex-row-reverse" }, "component_flowbite_chat_bubble_r1": { "classes": "rounded-s-xl rounded-ee-xl rounded-e-none border-primary/30 bg-primary/10" } } }
+      ]
+    },
+
+    {
+      "identifier": "device-mockup",
+      "name": "Device mockup",
+      "category": "Content",
+      "description": "Frame a screenshot in a device shell.",
+      "keywords": ["mockup", "device", "phone", "laptop", "screenshot"],
+      "node": ["div", { "class": "relative mx-auto rounded-[2.5rem] border-[14px] border-foreground bg-foreground h-[600px] w-[300px]" }, [
+        ["div", { "class": "absolute left-1/2 top-0 h-[18px] w-[148px] -translate-x-1/2 rounded-b-[1rem] bg-foreground" }],
+        ["div", { "class": "size-full overflow-hidden rounded-[2rem] bg-surface" }, [
+          ["img", { "src": "", "alt": "", "class": "size-full object-cover", "name": "Screenshot" }]
+        ]]
+      ]],
+      "public_props": [
+        { "name": "screenshot", "label": "Screenshot", "type": "media", "targets": [{ "node_id": "component_flowbite_device_mockup_r10", "prop": "attributes.src" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "Phone", "node_overrides": {} },
+        { "id": "tablet", "name": "Tablet", "node_overrides": { "component_flowbite_device_mockup_r": { "classes": "h-[550px] w-[420px] rounded-[1.5rem]" }, "component_flowbite_device_mockup_r0": { "classes": "hidden" } } },
+        { "id": "laptop", "name": "Laptop", "node_overrides": { "component_flowbite_device_mockup_r": { "classes": "h-[320px] w-[560px] rounded-lg border-[10px]" }, "component_flowbite_device_mockup_r0": { "classes": "hidden" }, "component_flowbite_device_mockup_r1": { "classes": "rounded-none" } } }
+      ]
+    },
+
+    {
+      "identifier": "video",
+      "name": "Video",
+      "category": "Media",
+      "description": "Embedded video with an optional caption.",
+      "keywords": ["video", "media", "player", "embed", "mp4"],
+      "node": ["figure", { "class": "w-full" }, [
+        ["video", { "class": "h-auto w-full rounded-lg", "controls": "controls", "name": "Video" }],
+        ["figcaption", { "text": "Video caption", "class": "mt-2 text-sm text-muted-foreground", "name": "Caption" }]
+      ]],
+      "public_props": [
+        { "name": "caption", "label": "Caption", "type": "string", "default": "Video caption", "targets": [{ "node_id": "component_flowbite_video_r1", "prop": "text" }] }
+      ],
+      "variants": [
+        { "id": "default", "name": "With caption", "node_overrides": {} },
+        { "id": "bare", "name": "No caption", "node_overrides": { "component_flowbite_video_r1": { "classes": "hidden" } } }
+      ]
+    },
+
+    {
+      "identifier": "gallery",
+      "name": "Gallery",
+      "category": "Media",
+      "description": "Responsive image grid.",
+      "keywords": ["gallery", "images", "grid", "photos", "masonry"],
+      "node": ["div", { "class": "grid gap-4 grid-cols-2 md:grid-cols-4" }, [
+        ["img", { "src": "", "alt": "", "class": "h-auto w-full rounded-lg object-cover" }],
+        ["img", { "src": "", "alt": "", "class": "h-auto w-full rounded-lg object-cover" }],
+        ["img", { "src": "", "alt": "", "class": "h-auto w-full rounded-lg object-cover" }],
+        ["img", { "src": "", "alt": "", "class": "h-auto w-full rounded-lg object-cover" }]
+      ]],
+      "variants": [
+        { "id": "default", "name": "Grid", "node_overrides": {} },
+        { "id": "masonry", "name": "Masonry", "node_overrides": { "component_flowbite_gallery_r": { "classes": "columns-2 md:columns-4 grid-cols-none block space-y-4" } } },
+        { "id": "featured", "name": "Featured", "node_overrides": { "component_flowbite_gallery_r": { "classes": "grid-cols-2" }, "component_flowbite_gallery_r0": { "classes": "col-span-2" } } }
+      ]
+    },
+
+    {
+      "identifier": "list-group",
+      "name": "List group",
+      "category": "Content",
+      "description": "Vertical list of related items.",
+      "keywords": ["list", "group", "items", "menu", "stack"],
+      "node": ["ul", { "class": "w-full max-w-sm divide-y divide-border rounded-lg border border-border bg-surface text-sm font-medium text-foreground" }, [
+        ["li", { "text": "Profile", "class": "w-full px-4 py-2" }],
+        ["li", { "text": "Settings", "class": "w-full px-4 py-2" }],
+        ["li", { "text": "Messages", "class": "w-full px-4 py-2" }],
+        ["li", { "text": "Download", "class": "w-full px-4 py-2" }]
+      ]],
+      "variants": [
+        { "id": "default", "name": "Default", "node_overrides": {} },
+        { "id": "flush", "name": "Flush", "node_overrides": { "component_flowbite_list_group_r": { "classes": "rounded-none border-x-0" } } }
+      ]
+    },
+
+    {
+      "identifier": "jumbotron",
+      "name": "Jumbotron",
+      "category": "Sections",
+      "description": "Large hero heading block.",
+      "keywords": ["jumbotron", "hero", "headline", "landing", "banner"],
+      "node": ["section", { "class": "bg-surface" }, [
+        ["div", { "class": "mx-auto max-w-(--container-4xl) px-4 py-16 text-center lg:py-24" }, [
+          ["h1", { "text": "Build platform products faster", "class": "mb-4 text-4xl font-extrabold tracking-tight text-foreground md:text-5xl lg:text-6xl", "name": "Heading" }],
+          ["p", { "text": "Everything you need to design, publish and operate a modern website.", "class": "mb-8 text-lg font-normal text-muted-foreground lg:text-xl", "name": "Subheading" }],
+          ["div", { "class": "flex flex-col gap-4 sm:flex-row sm:justify-center empty:hidden", "name": "Actions" }]
+        ]]
+      ]],
+      "public_props": [
+        { "name": "heading", "label": "Heading", "type": "string", "default": "Build platform products faster", "targets": [{ "node_id": "component_flowbite_jumbotron_r00", "prop": "text" }] },
+        { "name": "subheading", "label": "Subheading", "type": "text", "default": "Everything you need to design, publish and operate a modern website.", "targets": [{ "node_id": "component_flowbite_jumbotron_r01", "prop": "text" }] }
+      ],
+      "slots": [
+        { "id": "actions", "name": "Actions", "target_node_id": "component_flowbite_jumbotron_r02" }
+      ],
+      "variants": [
+        { "id": "default", "name": "Centred", "node_overrides": {} },
+        { "id": "left", "name": "Left aligned", "node_overrides": { "component_flowbite_jumbotron_r0": { "classes": "text-left" }, "component_flowbite_jumbotron_r02": { "classes": "sm:justify-start" } } }
+      ]
+    }
+  ]
+}
