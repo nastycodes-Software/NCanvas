@@ -1,0 +1,177 @@
+/* NCanvas — live runtime states. Travels with live.js. Only the runtime sets these attributes. */
+:root{--nc-live-ease:cubic-bezier(.16,1,.3,1)}
+
+/* ── Assembly boxes (boot) and inspect boxes share one drawing ── */
+[data-nc-live-boot-layer],[data-nc-live-inspect-layer]{position:absolute;inset:0;pointer-events:none;overflow:visible}
+[data-nc-live-inspect-layer]{position:fixed;z-index:70}
+[data-nc-live-box]{position:absolute;left:0;top:0;opacity:0;pointer-events:none;box-sizing:border-box}
+[data-nc-live-box]>i{position:absolute;inset:0;border:1px solid var(--color-line-strong,currentColor)}
+[data-nc-live-box][data-nc-live-state="in"]{opacity:1}
+[data-nc-live-box][data-nc-live-state="in"]>i{animation:nc-live-box-in .46s var(--nc-live-ease) both}
+[data-nc-live-box][data-nc-live-state="in"]>span{animation:nc-live-label-in .3s ease .2s both}
+[data-nc-live-box][data-nc-live-state="out"]{opacity:0;transition:opacity .38s ease}
+[data-nc-live-box][data-nc-live-state="hover"]{opacity:1;transition:opacity .16s ease}
+[data-nc-live-box][data-nc-live-state="hold"]{opacity:1}
+[data-nc-live-box]>span{position:absolute;left:-1px;top:-1px;transform:translateY(-100%);white-space:nowrap;padding:4px 6px 3px;font-family:var(--font-mono,ui-monospace,monospace);font-size:10px;font-weight:500;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--color-subtle,currentColor);background:var(--color-background,transparent)}
+[data-nc-live-box][data-nc-live-label="inside"]>span{transform:none;left:0;top:0}
+[data-nc-live-box][data-nc-live-label="below"]>span{top:auto;bottom:-1px;transform:translateY(100%)}
+[data-nc-live-box][data-nc-live-label="right"]>span{left:100%;top:50%;transform:translateY(-50%);margin-left:8px}
+[data-nc-live-box]>span>b{font-weight:500;color:var(--color-foreground,currentColor)}
+[data-nc-live-box]>span>em{font-style:normal;margin-left:.9em;color:var(--color-subtle,currentColor)}
+[data-nc-live-box][data-nc-live-current]{z-index:1}
+[data-nc-live-box][data-nc-live-current]>i{border-color:var(--color-primary,currentColor)}
+[data-nc-live-box][data-nc-live-current]>span{color:var(--color-primary-foreground,#fff);background:var(--color-primary,currentColor)}
+[data-nc-live-box][data-nc-live-current]>span>b,[data-nc-live-box][data-nc-live-current]>span>em{color:inherit}
+[data-nc-live-inspect-layer] [data-nc-live-box]>span{top:calc(var(--nc-live-depth,0) * 1.55em - 1px);transform:none;left:0}
+@keyframes nc-live-label-in{from{opacity:0}to{opacity:1}}
+@keyframes nc-live-box-in{from{clip-path:inset(0 100% 100% 0)}to{clip-path:inset(0 0 0 0)}}
+html[data-nc-live-inspect] [data-nc-live-inspect-hud]{display:block}
+
+/* ── Layers of a region ── */
+[data-nc-live-layers-overlay]{position:absolute;inset:0;pointer-events:none;z-index:20}
+[data-nc-live-layer-boxes][hidden]{display:none}
+[data-nc-live-box][data-nc-live-root]>i{border-style:dashed;opacity:.7}
+[data-nc-live-layers-region]{transition:transform .8s var(--nc-live-ease)}
+[data-nc-live-layer="components"] [data-nc-live-layers-region],[data-nc-live-layer="runtime"] [data-nc-live-layers-region]{transform:translateY(-4px)}
+
+/* ── Typeset: lines the solver set, the frame it worked in ── */
+[data-nc-live="typeset"][data-nc-live-state]{display:flex;flex-direction:column;align-items:stretch;width:100%;transition:opacity .35s ease}
+[data-nc-live="typeset"][data-nc-live-state="pending"]{opacity:0}
+[data-nc-live="typeset"] [data-nc-live-line]{display:flex;align-items:baseline;gap:.22em;white-space:nowrap;width:100%;padding-right:.05em;box-sizing:border-box}
+[data-nc-live="typeset"] [data-nc-live-line][hidden]{display:none}
+[data-nc-live="typeset"] [data-nc-live-word]{display:inline-block;will-change:transform}
+[data-nc-live="typeset"][data-nc-live-frame]{cursor:grabbing}
+[data-nc-live="typeset"][data-nc-live-frame] [data-nc-live-line]{box-shadow:inset 0 0 0 1px var(--color-line-strong,currentColor)}
+[data-nc-live="typeset"][data-nc-live-frame] [data-nc-live-word]{box-shadow:inset 0 0 0 1px var(--color-line,currentColor)}
+[data-nc-live="typeset"][data-nc-live-frame]{outline:1px dashed var(--color-line-strong,currentColor);outline-offset:6px}
+[data-nc-live-typeset-scope]{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+[data-nc-live-typeset-scope] a,[data-nc-live-typeset-scope] p,[data-nc-live-typeset-scope] button{user-select:text;-webkit-user-select:text}
+
+/* ── Glyphs: the field's canvas appears once its first frame is drawn ── */
+[data-nc-live="glyphs"]>canvas[data-nc-live-canvas]{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity 1.4s var(--nc-live-ease)}
+[data-nc-live="glyphs"][data-nc-live-state="live"]>canvas[data-nc-live-canvas],[data-nc-live="glyphs"][data-nc-live-state="still"]>canvas[data-nc-live-canvas],[data-nc-live="glyphs"][data-nc-live-state="paused"]>canvas[data-nc-live-canvas]{opacity:1}
+
+/* ── Checks ── */
+[data-nc-live-check][data-nc-live-state="running"] [data-nc-live-check-result]{animation:nc-live-blink .5s ease-in-out infinite alternate}
+@keyframes nc-live-blink{from{opacity:.25}to{opacity:1}}
+
+/* ── Live system graph ── */
+[data-nc-live="graph"][data-nc-live-focus]{transition:transform .9s var(--nc-live-ease)}
+[data-nc-live-node][data-nc-live-dim]{opacity:.22}
+[data-nc-live-node][data-nc-live-dim]:hover{opacity:.6}
+[data-nc-live="graph"]{position:relative}
+[data-nc-live="graph"]>canvas[data-nc-live-canvas]{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+[data-nc-live-node]{transition:opacity .6s var(--nc-live-ease)}
+[data-nc-live="graph"][data-nc-live-state="booting"] [data-nc-live-node]:not([data-nc-live-state="in"]){opacity:0}
+[data-nc-live-node]>*{transition:border-color .22s ease,color .22s ease,box-shadow .5s ease,transform .5s var(--nc-live-ease)}
+[data-nc-live-node][data-nc-live-hit]>*{border-color:var(--color-primary,currentColor);color:var(--color-foreground,currentColor);box-shadow:0 0 0 3px var(--color-primary-soft,transparent)}
+[data-nc-live-node][data-nc-live-hover]>*{border-color:var(--color-foreground,currentColor);color:var(--color-foreground,currentColor)}
+[data-nc-live-node][data-nc-live-hit][data-nc-live-core]>*{transform:scale(1.04)}
+[data-nc-live-node]{cursor:default}
+[data-nc-live="graph"][data-nc-live-state="ready"] [data-nc-live-node]{cursor:pointer}
+[data-nc-live-dock] [data-nc-live-node]{opacity:calc(1 - var(--nc-live-dock,0) * 1.8)}
+[data-nc-live-dock] [data-nc-live-canvas]{opacity:calc(1 - var(--nc-live-dock,0) * 1.15)}
+[data-nc-live-dock]{transform-origin:50% 50%}
+[data-nc-live-docked="0"]{opacity:0;transform:scale(.5);pointer-events:none;transition:opacity .28s ease,transform .5s var(--nc-live-ease)}
+[data-nc-live-docked="1"]{opacity:1;transform:none;transition:opacity .28s ease .06s,transform .6s var(--nc-live-ease)}
+
+/* ── Stage bar: a rail that fills with the reader's progress through the section ── */
+a[data-nc-live-stage-link]{position:relative}
+a[data-nc-live-stage-link]::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--color-primary,currentColor);transform:scaleX(var(--nc-live-progress,0));transform-origin:left center;pointer-events:none}
+[data-nc-live-rail="bottom"] a[data-nc-live-stage-link]::after{top:auto;bottom:0}
+[data-nc-live-rail="off"] a[data-nc-live-stage-link]::after{display:none}
+[data-nc-live-changing] a[data-nc-live-state="active"]{animation:nc-live-roll .5s var(--nc-live-ease) both}
+/* Segments: one track along the bar's top edge, a segment over each label — done, filling, still ahead. */
+[data-nc-live-rail="segments"] a[data-nc-live-stage-link]::before,[data-nc-live-rail="segments"] a[data-nc-live-stage-link]::after{left:var(--nc-live-rail-start,0px);right:var(--nc-live-rail-end,0px);height:2px;border-radius:0 0 2px 2px}
+[data-nc-live-rail="segments"] a[data-nc-live-stage-link]::before{content:"";position:absolute;top:0;background:currentColor;opacity:.22;pointer-events:none}
+[data-nc-live-rail="segments"] a[data-nc-live-stage-link]::after{transition:opacity .3s ease}
+[data-nc-live-rail="segments"] a[data-nc-live-state="past"]::after{opacity:.5}
+[data-nc-live-rail="segments"][data-nc-live-changing] a[data-nc-live-state="active"]{animation:none}
+/* A track that scrolls sideways: no scrollbar (the swipe and the fading edges say it scrolls), no page swipe behind it. */
+[data-nc-live-stage-track]{scrollbar-width:none;overscroll-behavior-x:contain}
+[data-nc-live-stage-track]::-webkit-scrollbar{display:none}
+[data-nc-live-stage-track][data-nc-live-fade="start"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.5rem);mask-image:linear-gradient(90deg,transparent,#000 2.5rem)}
+[data-nc-live-stage-track][data-nc-live-fade="end"]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2.5rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2.5rem),transparent)}
+[data-nc-live-stage-track][data-nc-live-fade="both"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.5rem,#000 calc(100% - 2.5rem),transparent);mask-image:linear-gradient(90deg,transparent,#000 2.5rem,#000 calc(100% - 2.5rem),transparent)}
+@keyframes nc-live-roll{from{opacity:0;transform:translateY(.45em)}to{opacity:1;transform:none}}
+
+/* ── Staggered entrance of items when their container becomes visible ── */
+[data-nc-live="stagger"] [data-nc-live-state="out"]{opacity:0;transform:translateY(.5em)}
+[data-nc-live="stagger"] [data-nc-live-state="in"]{opacity:1;transform:none;transition:opacity .7s var(--nc-live-ease),transform .7s var(--nc-live-ease)}
+
+/* ── Live summary ── */
+[data-nc-live-field][data-nc-live-state="empty"]{color:var(--color-subtle,currentColor)}
+[data-nc-live-field][data-nc-live-state="filled"]{color:var(--color-foreground,currentColor)}
+
+/* ── Marquee: the band runs while it is seen; reduced motion wraps it as a list ── */
+[data-nc-live="marquee"]{overflow:hidden}
+[data-nc-live="marquee"][data-nc-live-state="running"] [data-nc-live-marquee-track]{will-change:transform}
+[data-nc-live="marquee"][data-nc-live-state="static"] [data-nc-live-marquee-track]{flex-wrap:wrap;width:auto;max-width:100%}
+/* Outlined type: the letters drawn as strokes, filled with the primary colour under the pointer.
+   The stroke is painted under a fill in the ground's colour (the runtime sets it on cards), which
+   covers the inner half of the stroke and the contours a variable font overlaps inside its letters. */
+[data-nc-live-outline]{color:var(--nc-live-outline-fill,var(--color-background,#fff));-webkit-text-stroke:max(2px,.028em) var(--color-foreground,currentColor);paint-order:stroke fill;transition:color .45s ease,-webkit-text-stroke-color .45s ease}
+[data-nc-live-outline]:hover{color:var(--color-primary,currentColor);-webkit-text-stroke-color:var(--color-primary,currentColor)}
+
+/* ── Spotlight: a soft light under the pointer, and the card edges it is near ── */
+:where([data-nc-live-spot]){position:relative;isolation:isolate}
+[data-nc-live-spot]::before,[data-nc-live-spot]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s ease}
+[data-nc-live-spot]::before{z-index:-1;background:radial-gradient(var(--nc-live-spot-size,28rem) circle at var(--nc-live-x,50%) var(--nc-live-y,50%),var(--color-primary-soft,rgba(255,90,40,.14)),transparent 70%)}
+[data-nc-live-spot]::after{padding:1px;background:radial-gradient(var(--nc-live-spot-edge,16rem) circle at var(--nc-live-x,50%) var(--nc-live-y,50%),var(--color-primary,#f50),transparent 72%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+[data-nc-live="spotlight"][data-nc-live-state="on"] [data-nc-live-spot]::before,[data-nc-live="spotlight"][data-nc-live-state="on"] [data-nc-live-spot]::after{opacity:1}
+[data-nc-live-spot="soft"]::after{display:none}
+/* A bleeding host (a list of rows rather than cards) carries one light that reaches past its edges;
+   its items draw none of their own, so the light is never cut at a row or at the list.
+   The layer reaches exactly as far as the light: its gradient turns transparent at --nc-live-reach
+   from the pointer, and the pointer is always inside the host, so no edge of the layer is ever lit. */
+[data-nc-live="spotlight"][data-nc-live-bleed]{position:relative;isolation:isolate;--nc-live-reach:var(--nc-live-bleed,calc(var(--nc-live-spot-size,28rem)*.7))}
+/* Only once the runtime runs it (fine pointers), and never past the page's right edge (cut there by the window anyway). */
+[data-nc-live="spotlight"][data-nc-live-bleed][data-nc-live-state]::before{content:"";position:absolute;inset:calc(var(--nc-live-reach)*-1) calc(min(var(--nc-live-reach),var(--nc-live-bleed-end,0px))*-1) calc(var(--nc-live-reach)*-1) calc(var(--nc-live-reach)*-1);z-index:-1;pointer-events:none;opacity:0;transition:opacity .45s ease;background:radial-gradient(calc(var(--nc-live-reach)/.7) circle at calc(var(--nc-live-x,50%) + var(--nc-live-reach)) calc(var(--nc-live-y,50%) + var(--nc-live-reach)),var(--color-primary-soft,rgba(255,90,40,.14)),transparent 70%)}
+[data-nc-live="spotlight"][data-nc-live-bleed][data-nc-live-state="on"]::before{opacity:1}
+[data-nc-live="spotlight"][data-nc-live-bleed] [data-nc-live-spot]::before{display:none}
+/* Rows light their own top and bottom line only: side edges would draw a box around every row.
+   Two 1px strips rather than the ring's box-minus-content mask: on a half pixel (an odd window
+   width centres the list there) both boxes half-cover the side column and excluding one from the
+   other leaves it half lit, a hairline left and right of every row. */
+[data-nc-live="spotlight"][data-nc-live-bleed] [data-nc-live-spot]::after{padding:0;-webkit-mask:linear-gradient(#000 0 0) top/100% 1px no-repeat,linear-gradient(#000 0 0) bottom/100% 1px no-repeat;mask:linear-gradient(#000 0 0) top/100% 1px no-repeat,linear-gradient(#000 0 0) bottom/100% 1px no-repeat;-webkit-mask-composite:source-over;mask-composite:add}
+
+/* ── Code: highlighted tokens, the untyped rest holding its place, a caret ── */
+[data-nc-live-tok="c"]{color:var(--color-subtle,currentColor);font-style:italic}
+[data-nc-live-tok="k"]{color:var(--color-primary,currentColor)}
+[data-nc-live-tok="s"]{color:var(--color-success,currentColor)}
+[data-nc-live-tok="a"],[data-nc-live-tok="f"]{color:var(--color-foreground,currentColor)}
+[data-nc-live-tok="v"],[data-nc-live-tok="n"],[data-nc-live-tok="t"]{color:var(--color-warning,currentColor)}
+[data-nc-live-tok="p"]{color:var(--color-subtle,currentColor)}
+[data-nc-live="code"] code{font-variant-ligatures:none}
+[data-nc-live-code-rest]{visibility:hidden}
+[data-nc-live-code-caret]{position:relative;display:inline-block;width:0;height:1em}
+[data-nc-live-code-caret]::after{content:"";position:absolute;left:0;bottom:-.2em;width:2px;height:1.25em;background:var(--color-primary,currentColor);animation:nc-live-caret 1.06s steps(1) infinite}
+[data-nc-live-lang="sh"] [data-nc-live-code-caret]::after{width:.62em;opacity:.85}
+[data-nc-live="code"][data-nc-live-state="typing"] [data-nc-live-code-caret]::after{animation:none}
+@keyframes nc-live-caret{50%{opacity:0}}
+[data-nc-live-code-at]:not([data-nc-live-code-effect="none"]){transition:opacity .6s var(--nc-live-ease),transform .75s var(--nc-live-ease),filter .6s ease}
+[data-nc-live-code-at][data-nc-live-state="pending"]:not([data-nc-live-code-effect="none"]){opacity:0;transform:translateY(.5rem);filter:blur(6px)}
+
+/* ── Odometer: one column per digit, one line tall ── */
+[data-nc-live-sr]{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[data-nc-live-odometer-face]{display:inline-block;vertical-align:top;white-space:pre;font-variant-numeric:tabular-nums}
+[data-nc-live-odometer-face]>span{display:inline-block;height:1lh;overflow:hidden;vertical-align:top}
+[data-nc-live-digit]>span{display:block;white-space:pre;transition:transform 1.7s cubic-bezier(.2,.85,.12,1)}
+
+/* ── Horizontal scroll: pinned from lg up; otherwise the track scrolls on its own ── */
+[data-nc-live="hscroll"][data-nc-live-state="pinned"] [data-nc-live-hscroll-stage]{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+[data-nc-live="hscroll"][data-nc-live-state="pinned"] [data-nc-live-hscroll-track]{overflow:visible;scroll-snap-type:none;will-change:transform}
+
+/* ── Ember: the glow's canvas fades in once it is drawn, and out towards the region's top and bottom ── */
+[data-nc-live="ember"]{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 24%,#000 76%,transparent)}
+[data-nc-live="ember"]>canvas[data-nc-live-canvas]{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity 1.6s var(--nc-live-ease)}
+[data-nc-live="ember"][data-nc-live-state="live"]>canvas[data-nc-live-canvas],[data-nc-live="ember"][data-nc-live-state="still"]>canvas[data-nc-live-canvas],[data-nc-live="ember"][data-nc-live-state="paused"]>canvas[data-nc-live-canvas]{opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  [data-nc-live-box],[data-nc-live-node],[data-nc-live="stagger"] [data-nc-live-state],[data-nc-live="glyphs"]>canvas,[data-nc-live-docked],[data-nc-live-changing] a[data-nc-live-state="active"],[data-nc-live-layers-region],[data-nc-live="graph"][data-nc-live-focus],[data-nc-live-check-result],[data-nc-live="ember"]>canvas,[data-nc-live-code-at],[data-nc-live-digit]>span,[data-nc-live-code-caret]::after{animation:none!important;transition:none!important}
+  [data-nc-live="stagger"] [data-nc-live-state="out"]{opacity:1;transform:none}
+}
+
+/* A sideways track that lights one item at a time. */
+[data-nc-live-state="pinned"] [data-nc-live-hscroll-focus] > * { opacity: 0.22; cursor: pointer; transition: opacity 0.5s ease; }
+[data-nc-live-state="pinned"] [data-nc-live-hscroll-focus] > [data-nc-live-current] { opacity: 1; cursor: auto; }

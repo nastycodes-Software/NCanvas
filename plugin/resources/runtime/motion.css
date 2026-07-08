@@ -1,0 +1,12 @@
+/* NCanvas — motion runtime states. Travels with motion.js. */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+[data-nc-motion-mask]{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+[data-nc-motion-line]{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+[data-nc-motion-unit]{display:inline-block;white-space:pre}
+[data-nc-motion-sr]{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){
+  [data-nc-motion-in],[data-nc-motion-at],[data-nc-motion-parallax],[data-nc-motion-loop]{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
+}
