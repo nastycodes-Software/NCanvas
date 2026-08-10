@@ -1,0 +1,784 @@
+{
+ "source": {
+  "id": "wordpress",
+  "label": "WordPress",
+  "description": "Posts, archives, comments and whatever blocks and shortcodes the site's plugins bring.",
+  "version": "1.0.0"
+ },
+ "components": [
+  {
+   "identifier": "wp-latest-posts",
+   "name": "Latest posts",
+   "category": "WordPress",
+   "description": "The newest posts of the blog, as cards.",
+   "keywords": [
+    "blog",
+    "posts",
+    "news",
+    "grid"
+   ],
+   "node": [
+    "section",
+    {
+     "class": "py-16",
+     "name": "Latest posts"
+    },
+    [
+     [
+      "div",
+      {
+       "class": "mx-auto max-w-6xl px-6",
+       "name": "Container"
+      },
+      [
+       [
+        "h2",
+        {
+         "text": "From the blog",
+         "class": "text-3xl font-bold text-foreground",
+         "name": "Heading",
+         "bind": {
+          "$i18n": {
+           "de": {
+            "text": "Aus dem Blog"
+           }
+          }
+         }
+        }
+       ],
+       [
+        "div",
+        {
+         "class": "mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3",
+         "name": "Grid"
+        },
+        [
+         [
+          "article",
+          {
+           "class": "group flex flex-col overflow-hidden rounded-xl border border-border bg-surface",
+           "name": "Post",
+           "repeat": {
+            "source": "posts",
+            "as": "entry",
+            "key": "id"
+           }
+          },
+          [
+           [
+            "a",
+            {
+             "class": "block overflow-hidden bg-muted",
+             "name": "Image link",
+             "href": "#",
+             "tabindex": "-1",
+             "aria-hidden": "true",
+             "bind": {
+              "attributes.href": "entry.url"
+             }
+            },
+            [
+             [
+              "img",
+              {
+               "src": "",
+               "alt": "",
+               "class": "aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105",
+               "name": "Image",
+               "loading": "lazy",
+               "bind": {
+                "attributes.src": "entry.image",
+                "attributes.alt": "entry.image_alt"
+               }
+              }
+             ]
+            ]
+           ],
+           [
+            "div",
+            {
+             "class": "flex flex-1 flex-col gap-2 p-6",
+             "name": "Body"
+            },
+            [
+             [
+              "p",
+              {
+               "text": "Date",
+               "class": "text-sm text-muted-foreground",
+               "name": "Date",
+               "bind": {
+                "text": "entry.date",
+                "$i18n": {
+                 "de": {
+                  "text": "Datum"
+                 }
+                }
+               }
+              }
+             ],
+             [
+              "h3",
+              {
+               "class": "text-xl font-semibold text-foreground",
+               "name": "Title"
+              },
+              [
+               [
+                "a",
+                {
+                 "text": "Post title",
+                 "class": "hover:underline",
+                 "name": "Title link",
+                 "href": "#",
+                 "bind": {
+                  "attributes.href": "entry.url",
+                  "text": "entry.title",
+                  "$i18n": {
+                   "de": {
+                    "text": "Beitragstitel"
+                   }
+                  }
+                 }
+                }
+               ]
+              ]
+             ],
+             [
+              "p",
+              {
+               "text": "A short introduction to the post.",
+               "class": "text-muted-foreground",
+               "name": "Excerpt",
+               "bind": {
+                "text": "entry.excerpt",
+                "$i18n": {
+                 "de": {
+                  "text": "Eine kurze Einleitung zum Beitrag."
+                 }
+                }
+               }
+              }
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "id": "default",
+     "name": "Default",
+     "node_overrides": {}
+    }
+   ],
+   "public_props": [
+    {
+     "name": "heading",
+     "label": "Heading",
+     "type": "string",
+     "default": "From the blog",
+     "targets": [
+      {
+       "node_id": "component_wordpress_wp_latest_posts_r00",
+       "prop": "text"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "identifier": "wp-post",
+   "name": "Post",
+   "category": "WordPress",
+   "description": "A single post: title, author, date, picture, content and the posts around it. For a page used as the template of single posts.",
+   "keywords": [
+    "blog",
+    "post",
+    "article",
+    "single",
+    "template"
+   ],
+   "node": [
+    "article",
+    {
+     "class": "py-16",
+     "name": "Post"
+    },
+    [
+     [
+      "div",
+      {
+       "class": "mx-auto max-w-3xl px-6",
+       "name": "Container"
+      },
+      [
+       [
+        "a",
+        {
+         "text": "Category",
+         "class": "text-sm font-medium text-primary hover:underline",
+         "name": "Category",
+         "href": "#",
+         "bind": {
+          "attributes.href": "post.category.url",
+          "text": "post.category.name",
+          "$i18n": {
+           "de": {
+            "text": "Kategorie"
+           }
+          }
+         }
+        }
+       ],
+       [
+        "h1",
+        {
+         "text": "Post title",
+         "class": "mt-3 text-4xl font-bold text-foreground sm:text-5xl",
+         "name": "Title",
+         "bind": {
+          "text": "post.title",
+          "$i18n": {
+           "de": {
+            "text": "Beitragstitel"
+           }
+          }
+         }
+        }
+       ],
+       [
+        "p",
+        {
+         "class": "mt-4 flex flex-wrap gap-2 text-sm text-muted-foreground",
+         "name": "Byline"
+        },
+        [
+         [
+          "span",
+          {
+           "text": "Author",
+           "class": "",
+           "name": "Author",
+           "bind": {
+            "text": "post.author.name",
+            "$i18n": {
+             "de": {
+              "text": "Autor"
+             }
+            }
+           }
+          }
+         ],
+         [
+          "span",
+          {
+           "text": "·",
+           "class": "",
+           "name": "Separator",
+           "aria-hidden": "true"
+          }
+         ],
+         [
+          "time",
+          {
+           "text": "Date",
+           "class": "",
+           "name": "Date",
+           "bind": {
+            "attributes.datetime": "post.date_iso",
+            "text": "post.date",
+            "$i18n": {
+             "de": {
+              "text": "Datum"
+             }
+            }
+           }
+          }
+         ]
+        ]
+       ],
+       [
+        "img",
+        {
+         "src": "",
+         "alt": "",
+         "class": "mt-10 w-full rounded-xl object-cover",
+         "name": "Featured image",
+         "loading": "lazy",
+         "bind": {
+          "attributes.src": "post.image",
+          "attributes.alt": "post.image_alt"
+         }
+        }
+       ],
+       [
+        "wordpress",
+        {
+         "kind": "post",
+         "code": "",
+         "class": "mt-10 text-lg leading-relaxed text-foreground",
+         "name": "Content"
+        }
+       ],
+       [
+        "nav",
+        {
+         "class": "mt-16 flex flex-wrap justify-between gap-6 border-t border-border pt-8",
+         "name": "Neighbours",
+         "aria-label": "Posts"
+        },
+        [
+         [
+          "a",
+          {
+           "text": "",
+           "class": "font-medium text-foreground hover:underline",
+           "name": "Previous",
+           "href": "#",
+           "bind": {
+            "attributes.href": "post.previous.url",
+            "text": "post.previous.title",
+            "$i18n": {
+             "de": {
+              "text": ""
+             }
+            }
+           }
+          }
+         ],
+         [
+          "a",
+          {
+           "text": "",
+           "class": "ms-auto font-medium text-foreground hover:underline",
+           "name": "Next",
+           "href": "#",
+           "bind": {
+            "attributes.href": "post.next.url",
+            "text": "post.next.title",
+            "$i18n": {
+             "de": {
+              "text": ""
+             }
+            }
+           }
+          }
+         ]
+        ]
+       ],
+       [
+        "wordpress",
+        {
+         "kind": "comments",
+         "code": "",
+         "class": "mt-16",
+         "name": "Comments"
+        }
+       ]
+      ]
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "id": "default",
+     "name": "Default",
+     "node_overrides": {}
+    }
+   ]
+  },
+  {
+   "identifier": "wp-post-content",
+   "name": "Post content",
+   "category": "WordPress",
+   "description": "What is written in the WordPress editor of the post, page or product being shown.",
+   "keywords": [
+    "content",
+    "post",
+    "editor"
+   ],
+   "node": [
+    "wordpress",
+    {
+     "kind": "post",
+     "code": "",
+     "class": "mx-auto max-w-3xl px-6 py-10 text-foreground",
+     "name": "Content"
+    }
+   ],
+   "variants": [
+    {
+     "id": "default",
+     "name": "Default",
+     "node_overrides": {}
+    }
+   ]
+  },
+  {
+   "identifier": "wp-comments",
+   "name": "Comments",
+   "category": "WordPress",
+   "description": "The comments of a post and the form to write one.",
+   "keywords": [
+    "comments",
+    "discussion"
+   ],
+   "node": [
+    "wordpress",
+    {
+     "kind": "comments",
+     "code": "",
+     "class": "mx-auto max-w-3xl px-6 py-10",
+     "name": "Comments"
+    }
+   ],
+   "variants": [
+    {
+     "id": "default",
+     "name": "Default",
+     "node_overrides": {}
+    }
+   ]
+  },
+  {
+   "identifier": "wp-archive",
+   "name": "Post archive",
+   "category": "WordPress",
+   "description": "The posts of an archive or search with page numbers. For a page used as the template of an archive or of the search results.",
+   "keywords": [
+    "blog",
+    "archive",
+    "category",
+    "search",
+    "template",
+    "pagination"
+   ],
+   "node": [
+    "section",
+    {
+     "class": "py-16",
+     "name": "Archive"
+    },
+    [
+     [
+      "div",
+      {
+       "class": "mx-auto max-w-6xl px-6",
+       "name": "Container"
+      },
+      [
+       [
+        "h1",
+        {
+         "text": "Archive",
+         "class": "text-4xl font-bold text-foreground",
+         "name": "Title",
+         "bind": {
+          "text": "archive.title",
+          "$i18n": {
+           "de": {
+            "text": "Archiv"
+           }
+          }
+         }
+        }
+       ],
+       [
+        "p",
+        {
+         "text": "",
+         "class": "mt-3 max-w-2xl text-muted-foreground",
+         "name": "Description",
+         "bind": {
+          "text": "archive.description"
+         }
+        }
+       ],
+       [
+        "div",
+        {
+         "class": "mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3",
+         "name": "Grid"
+        },
+        [
+         [
+          "article",
+          {
+           "class": "group flex flex-col overflow-hidden rounded-xl border border-border bg-surface",
+           "name": "Post",
+           "repeat": {
+            "source": "archive.posts",
+            "as": "entry",
+            "key": "id"
+           }
+          },
+          [
+           [
+            "a",
+            {
+             "class": "block overflow-hidden bg-muted",
+             "name": "Image link",
+             "href": "#",
+             "tabindex": "-1",
+             "aria-hidden": "true",
+             "bind": {
+              "attributes.href": "entry.url"
+             }
+            },
+            [
+             [
+              "img",
+              {
+               "src": "",
+               "alt": "",
+               "class": "aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105",
+               "name": "Image",
+               "loading": "lazy",
+               "bind": {
+                "attributes.src": "entry.image",
+                "attributes.alt": "entry.image_alt"
+               }
+              }
+             ]
+            ]
+           ],
+           [
+            "div",
+            {
+             "class": "flex flex-1 flex-col gap-2 p-6",
+             "name": "Body"
+            },
+            [
+             [
+              "p",
+              {
+               "text": "Date",
+               "class": "text-sm text-muted-foreground",
+               "name": "Date",
+               "bind": {
+                "text": "entry.date",
+                "$i18n": {
+                 "de": {
+                  "text": "Datum"
+                 }
+                }
+               }
+              }
+             ],
+             [
+              "h3",
+              {
+               "class": "text-xl font-semibold text-foreground",
+               "name": "Title"
+              },
+              [
+               [
+                "a",
+                {
+                 "text": "Post title",
+                 "class": "hover:underline",
+                 "name": "Title link",
+                 "href": "#",
+                 "bind": {
+                  "attributes.href": "entry.url",
+                  "text": "entry.title",
+                  "$i18n": {
+                   "de": {
+                    "text": "Beitragstitel"
+                   }
+                  }
+                 }
+                }
+               ]
+              ]
+             ],
+             [
+              "p",
+              {
+               "text": "A short introduction to the post.",
+               "class": "text-muted-foreground",
+               "name": "Excerpt",
+               "bind": {
+                "text": "entry.excerpt",
+                "$i18n": {
+                 "de": {
+                  "text": "Eine kurze Einleitung zum Beitrag."
+                 }
+                }
+               }
+              }
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "nav",
+        {
+         "class": "mt-12 flex flex-wrap items-center justify-center gap-2",
+         "name": "Pages",
+         "aria-label": "Pages",
+         "bind": {
+          "$i18n": {
+           "de": {
+            "attributes.aria-label": "Seiten"
+           }
+          }
+         }
+        },
+        [
+         [
+          "a",
+          {
+           "text": "1",
+           "class": "min-w-10 rounded-lg border border-border px-3 py-2 text-center text-sm text-foreground hover:bg-muted aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground",
+           "name": "Page",
+           "href": "#",
+           "repeat": {
+            "source": "archive.pages",
+            "as": "number",
+            "key": "number"
+           },
+           "bind": {
+            "attributes.aria-current": "number.current",
+            "attributes.href": "number.url",
+            "text": "number.number"
+           }
+          }
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "id": "default",
+     "name": "Default",
+     "node_overrides": {}
+    }
+   ]
+  },
+  {
+   "identifier": "wp-search",
+   "name": "Search form",
+   "category": "WordPress",
+   "description": "Searches the whole site.",
+   "keywords": [
+    "search",
+    "form"
+   ],
+   "node": [
+    "form",
+    {
+     "class": "flex gap-2 mx-auto max-w-xl",
+     "name": "Search",
+     "role": "search",
+     "method": "get",
+     "action": "/",
+     "bind": {
+      "attributes.action": "site.url"
+     }
+    },
+    [
+     [
+      "input",
+      {
+       "type": "search",
+       "field": "s",
+       "class": "min-w-0 flex-1 rounded-lg border border-border bg-surface px-4 py-2 text-foreground",
+       "name": "Search field",
+       "placeholder": "Search …",
+       "aria-label": "Search",
+       "bind": {
+        "attributes.value": "archive.search",
+        "$i18n": {
+         "de": {
+          "attributes.placeholder": "Suchen …",
+          "attributes.aria-label": "Suchen"
+         }
+        }
+       }
+      }
+     ],
+     [
+      "button",
+      {
+       "text": "Search",
+       "class": "rounded-lg bg-primary px-5 py-2 font-medium text-primary-foreground hover:bg-primary/90",
+       "name": "Search button",
+       "type": "submit",
+       "bind": {
+        "$i18n": {
+         "de": {
+          "text": "Suchen"
+         }
+        }
+       }
+      }
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "id": "default",
+     "name": "Default",
+     "node_overrides": {}
+    }
+   ]
+  },
+  {
+   "identifier": "wp-html",
+   "name": "HTML, blocks and shortcodes",
+   "category": "WordPress",
+   "description": "WordPress blocks, shortcodes of any plugin, embeds or HTML.",
+   "keywords": [
+    "shortcode",
+    "block",
+    "html",
+    "plugin",
+    "embed"
+   ],
+   "node": [
+    "wordpress",
+    {
+     "kind": "html",
+     "code": "",
+     "class": "mx-auto max-w-6xl px-6 py-10",
+     "name": "WordPress content"
+    }
+   ],
+   "variants": [
+    {
+     "id": "default",
+     "name": "Default",
+     "node_overrides": {}
+    }
+   ],
+   "public_props": [
+    {
+     "name": "code",
+     "label": "ncanvas.code",
+     "type": "text",
+     "default": "",
+     "role": "content",
+     "targets": [
+      {
+       "node_id": "component_wordpress_wp_html_r",
+       "prop": "code"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
