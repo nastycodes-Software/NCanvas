@@ -1,0 +1,9 @@
+.toplevel_page_ncanvas #wpcontent { padding-inline-start: 0; }
+.toplevel_page_ncanvas #wpbody-content { padding-bottom: 0; }
+.toplevel_page_ncanvas #wpfooter { display: none; }
+#ncanvas-frame { display: block; width: 100%; height: calc(100vh - var(--wp-admin--admin-bar--height, 32px)); border: 0; background: #f4f2ec; }
+[data-ncanvas-theme='dark'] #ncanvas-frame { background: #0c0c0b; }
+@media (max-width: 782px) { #ncanvas-frame { height: calc(100vh - 46px); } }
+/* Below the media window (160000), above the admin bar (99999). */
+.ncanvas-focus #ncanvas-frame { position: fixed; inset: 0; z-index: 100000; height: 100vh; }
+.ncanvas-focus { overflow: hidden; }
