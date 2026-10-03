@@ -1,0 +1,98 @@
+/*
+ * Form Studio canvas — authoring affordances only.
+ *
+ * The form's own presentation is not defined here. It is compiled from the
+ * shared Tailwind grammar (resources/tailwind/forms.json) by the same compiler
+ * the published page uses, and injected into the canvas alongside the theme,
+ * so the Studio shows the real thing rather than a copy of it.
+ *
+ * What remains are the things that exist only while authoring: selection
+ * outlines, hover targets, drop indicators, the label edited in place and the
+ * "hidden by a rule" treatment. They follow the Builder canvas — a 2px accent
+ * outline for the selection, a dashed one on hover, a 3px accent line where a
+ * drop lands — so a field is marked the way an element is. They are scoped to
+ * `.nc-form-canvas` so nothing leaks into the admin chrome.
+ *
+ * They read the admin palette because they are admin UI, not page content — but
+ * the previewed website's theme is scoped to `.nc-form-canvas` and shares
+ * several token names with the admin shell, so the admin values are captured
+ * here at `:root`, outside that scope, and inherited in under their own names.
+ */
+
+:root {
+  --nc-studio-outline: var(--color-accent);
+  --nc-studio-radius: var(--radius-sm);
+  --nc-studio-badge-bg: var(--color-surface);
+  --nc-studio-badge-fg: var(--color-fg-muted);
+}
+
+.nc-form-canvas .nc-preview-field {
+  position: relative;
+  border-radius: var(--nc-studio-radius);
+  outline: 2px solid transparent;
+  outline-offset: 6px;
+  transition: outline-color 120ms ease;
+  cursor: pointer;
+}
+.nc-form-canvas .nc-preview-field:hover { outline: 1px dashed color-mix(in srgb, var(--nc-studio-outline) 55%, transparent); }
+.nc-form-canvas .nc-preview-selected,
+.nc-form-canvas .nc-preview-selected:hover { outline: 2px solid var(--nc-studio-outline); }
+.nc-form-canvas .nc-preview-hidden { opacity: 0.55; }
+.nc-form-canvas .nc-preview-badge {
+  align-self: flex-start;
+  border-radius: 999px;
+  background: var(--nc-studio-badge-bg);
+  color: var(--nc-studio-badge-fg);
+  font-size: 10px;
+  line-height: 1.6;
+  padding: 1px 8px;
+}
+
+/* Where a dragged field lands: the same 3px accent line the Builder canvas draws. */
+.nc-form-canvas .nc-preview-drop-before::before,
+.nc-form-canvas .nc-preview-drop-after::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--nc-studio-outline);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+  z-index: 2;
+}
+.nc-form-canvas .nc-preview-drop-before::before { top: -10px; }
+.nc-form-canvas .nc-preview-drop-after::after { bottom: -10px; }
+.nc-form-canvas .nc-preview-drop-inside {
+  outline: 2px dashed var(--nc-studio-outline);
+  outline-offset: 8px;
+  border-radius: var(--nc-studio-radius);
+  background: color-mix(in srgb, var(--nc-studio-outline) 8%, transparent);
+}
+
+/* The label, edited where it stands. */
+.nc-form-canvas .nc-preview-label-edit {
+  position: absolute;
+  z-index: 3;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 2px;
+  font: inherit;
+  color: inherit;
+  background: var(--color-bg, #fff);
+  border: 0;
+  border-radius: 2px;
+  outline: 2px solid var(--nc-studio-outline);
+}
+
+/*
+ * `nc-form-step` is a <fieldset>, and the step selection outline needs the same
+ * treatment as a field's. The part map zeroes its border and padding, so the
+ * outline is the only thing that marks it.
+ */
+.nc-form-canvas .nc-form-step.nc-preview-selected {
+  border-radius: var(--nc-studio-radius);
+  outline: 2px solid var(--nc-studio-outline);
+  outline-offset: 10px;
+}
