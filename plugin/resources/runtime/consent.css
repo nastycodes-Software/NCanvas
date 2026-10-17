@@ -1,0 +1,7 @@
+/* NCanvas — consent runtime states. Travels with consent.js. */
+[data-nc-consent] [data-nc-consent-banner]{opacity:0;transform:translateY(12px);transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .55s cubic-bezier(.16,1,.3,1)}
+[data-nc-consent][data-nc-consent-shown] [data-nc-consent-banner]{opacity:1;transform:none}
+[data-nc-consent] [data-nc-consent-banner][hidden]{display:none!important}
+[data-nc-consent] [data-nc-consent-dialog]:not([open]){display:none}
+[data-nc-consent] [data-nc-consent-dialog][open]{display:block}
+@media (prefers-reduced-motion:reduce){[data-nc-consent] [data-nc-consent-banner]{transition:none;opacity:1;transform:none}}
