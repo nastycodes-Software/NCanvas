@@ -7,6 +7,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { host } from '@/lib/host';
+import { Support } from '@/components/Credits';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { PAGE_INSET_X } from '@/components/layout/PageContainer';
 import { cn } from '@/lib/utils';
@@ -36,7 +37,10 @@ export function WebsiteNav() {
           </Link>
         ))}
       </nav>
-      <ThemeToggle />
+      <div className="flex shrink-0 items-center gap-1">
+        <Support />
+        <ThemeToggle />
+      </div>
     </div>
   );
 }

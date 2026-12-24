@@ -138,6 +138,8 @@ final class Admin
             'seoPlugin' => Front::seoPlugin(),
             'versolect' => function_exists('versolect_languages'),
             'wordpressCss' => (string) file_get_contents(dirname(__DIR__) . '/resources/wordpress.css'),
+            'version' => NCANVAS_VERSION,
+            ...(current_user_can('manage_options') ? ['system' => ['wordpress' => get_bloginfo('version'), 'php' => PHP_VERSION]] : []),
         ];
     }
 

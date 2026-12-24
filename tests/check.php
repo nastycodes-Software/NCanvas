@@ -30,6 +30,7 @@ $api = static function (string $method, string $path, ?array $body = null): \WP_
 
     return rest_do_request($request);
 };
+$config = static fn (): array => (new ReflectionMethod(NCanvas\Admin::class, 'config'))->invoke(null);
 $posts = $users = $formIds = $components = [];
 $page = static function (array $fields) use (&$posts): WP_Post {
     $posts[] = $id = wp_insert_post(wp_slash($fields + ['post_type' => 'page', 'post_status' => 'draft']), true);
@@ -166,6 +167,7 @@ try {
     $check('limit for the form', [201, 201, 429], array_map(static fn (): int => $send()['status'], range(1, 3)));
 
     // Rights
+    $check('administrators see the versions of the server', PHP_VERSION, $config()['system']['php'] ?? null);
     foreach (['editor' => [200, 403, 403], 'author' => [403, 403, 403], 'subscriber' => [403, 403, 403]] as $role => $expected) {
         $users[] = $user = wp_insert_user(['user_login' => 'ncanvas_check_' . $role, 'user_pass' => wp_generate_password(), 'role' => $role]);
         wp_set_current_user($user);
@@ -174,6 +176,7 @@ try {
             $api('POST', '/themes', ['name' => 'x'])->get_status(),
             $api('POST', '/website-creations', ['brief' => ['name' => 'x']])->get_status(),
         ]);
+        $check("{$role} does not see the versions of the server", [NCANVAS_VERSION, false], [$config()['version'], isset($config()['system'])]);
         $check("{$role} designs", false, Permissions::allows('web.pages.design'));
     }
     wp_set_current_user(0);

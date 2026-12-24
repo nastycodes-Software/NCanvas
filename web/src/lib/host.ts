@@ -15,6 +15,10 @@ export interface HostConfig {
   seoPlugin: string | null;
   versolect: boolean;
   wordpressCss: string;
+  /** Version of the plugin. */
+  version: string;
+  /** Versions of what it runs on, for administrators only. */
+  system?: { wordpress: string; php: string };
 }
 
 declare global {

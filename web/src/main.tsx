@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { HashRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { I18nProvider, useTranslation } from '@/i18n/I18nProvider';
 import { showLocale } from '@/i18n/translations';
+import { MadeBy } from '@/components/Credits';
 import { ResourceError } from '@/components/layout/ResourceLayout';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -74,6 +75,7 @@ function Shell({ focus }: { focus: boolean }) {
       <main className={focus ? 'flex min-h-0 flex-1 flex-col' : 'min-h-0 flex-1 overflow-y-auto print:overflow-visible'}>
         <Failure><Suspense fallback={<div className="p-8" aria-busy="true" />}><Outlet /></Suspense></Failure>
       </main>
+      {!focus && <MadeBy />}
     </div>
   );
 }
