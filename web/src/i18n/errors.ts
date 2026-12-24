@@ -2,7 +2,7 @@
  * What to tell the user when a request failed.
  *
  * The API answers with a stable `error_code` next to its message. A code
- * with its own translation here (`errors.limit_reached`, `errors.login_locked`)
+ * with its own translation here (`errors.web_not_found`)
  * wins, because the interface can say it better than a sentence from the
  * server. Otherwise the server's message is what the person reads: it was
  * written in the request's language (see `X-Locale` in lib/api.ts and
@@ -31,8 +31,7 @@ const INTERFACE_WORDED = new Set([401, 403, 408, 429]);
  */
 const GENERIC_CODES = new Set([
   'NOT_FOUND', 'CONFLICT', 'BAD_REQUEST', 'REQUEST_FAILED', 'INTERNAL_ERROR', 'VALIDATION_FAILED', 'VALIDATION_ERROR',
-  'WEB_REQUEST_FAILED', 'WEB_ERROR', 'OFFICE_REQUEST_FAILED', 'OFFICE_ERROR', 'OFFICE_CALENDAR_REQUEST_FAILED', 'OFFICE_CALENDAR_ERROR',
-  'OFFICE_MAIL_REQUEST_FAILED', 'OFFICE_MAIL_ERROR', 'PLATFORM_ERROR',
+  'WEB_REQUEST_FAILED', 'WEB_ERROR',
 ]);
 
 function detailParams(details: unknown): Record<string, string | number> {
@@ -105,7 +104,7 @@ export function errorMessage(error: unknown, t: TranslateFn, options: ErrorMessa
 
     if (code) {
       const codeKey = `errors.${code.toLowerCase()}`;
-      // Parity between locales is enforced by i18n:check, so the fallback
+      // tests/texts.mjs keeps both locales equal, so the fallback
       // locale answers whether a code has a translation at all.
       if (hasTranslation(codeKey, FALLBACK_LOCALE) && (!message || !GENERIC_CODES.has(code))) return t(codeKey, params);
     }

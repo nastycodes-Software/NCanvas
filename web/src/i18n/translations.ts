@@ -71,10 +71,10 @@ function reportMissing(key: string, outcome: Exclude<LookupOutcome, { kind: 'hit
 const engine = createTranslator(dictionaries, FALLBACK_LOCALE, { onMissing: reportMissing });
 
 /**
- * Whether a key is translated — in the language on screen; `i18n:check`
+ * Whether a key is translated — in the language on screen; `tests/texts.mjs`
  * keeps the languages complete, so any one answers for all. Lets a
  * caller prefer a dictionary entry over a string that arrived with the
- * data — a module's entitlement label, say — without showing a raw key.
+ * data without showing a raw key.
  */
 export function hasTranslation(key: string, locale: Locale = currentLocale): boolean {
   return engine.has(key, locale) || engine.has(key, currentLocale);

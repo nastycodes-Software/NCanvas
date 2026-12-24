@@ -46,7 +46,7 @@ final class Admin
 
     public static function menu(): void
     {
-        $icon = 'data:image/svg+xml;base64,' . base64_encode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="black"><path d="M3 2h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm2.5 4v8h1.7V9.2l5.2 4.8h2.1V6h-1.7v4.8L7.6 6H5.5Z"/></svg>');
+        $icon = 'data:image/svg+xml;base64,' . base64_encode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="black"><path d="M20 6H58V26H42A16 16 0 0 0 26 42V58H6V20A14 14 0 0 1 20 6ZM58 29.5L29.5 58V42A12.5 12.5 0 0 1 42 29.5Z"/></svg>');
         $screen = static function (): void {
             echo self::entry() === null
                 ? '<div class="wrap"><p>' . esc_html__('The interface of NCanvas has not been built. Run bin/build.sh.', 'ncanvas') . '</p></div>'

@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: NCanvas\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Language: de_DE\n"
+"X-Domain: ncanvas\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: app/Admin.php:64
+msgid "Analytics"
+msgstr "Analytics"
+
+#: app/Templates.php:225
+msgid "Archive"
+msgstr "Archiv"
+
+#. translators: %s: name of a content type, e.g. "Posts"
+#. translators: %s: name of a taxonomy, e.g. "Categories"
+#: app/Templates.php:59
+#: app/Templates.php:65
+#, php-format
+msgid "Archive: %s"
+msgstr "Archiv: %s"
+
+#: app/Admin.php:61
+msgid "Components"
+msgstr "Komponenten"
+
+#: app/Admin.php:62
+msgid "Designs"
+msgstr "Themes"
+
+#: app/Admin.php:186
+msgid "Edit template with NCanvas"
+msgstr "Vorlage mit NCanvas bearbeiten"
+
+#: app/Admin.php:165
+#: app/Admin.php:184
+#: app/Admin.php:231
+#: app/Admin.php:247
+msgid "Edit with NCanvas"
+msgstr "Mit NCanvas bearbeiten"
+
+#: app/Admin.php:63
+msgid "Forms"
+msgstr "Formulare"
+
+#. translators: %s: database error message
+#: app/Plugin.php:39
+#, php-format
+msgid "NCanvas could not create its tables. It needs MySQL 8.0.13 or MariaDB 10.2 or later. Database message: %s"
+msgstr "NCanvas konnte seine Tabellen nicht anlegen. Es braucht MySQL ab 8.0.13 oder MariaDB ab 10.2. Meldung der Datenbank: %s"
+
+#: app/Admin.php:53
+msgid "NCanvas needs JavaScript."
+msgstr "NCanvas braucht JavaScript."
+
+#. translators: %s: address of the permalink settings
+#: app/Admin.php:28
+#, php-format
+msgid "NCanvas needs readable addresses. Choose any structure except “Plain” in the <a href=\"%s\">permalink settings</a>."
+msgstr "NCanvas braucht lesbare Adressen. Wählen Sie in den <a href=\"%s\">Permalink-Einstellungen</a> eine andere Struktur als „Einfach“."
+
+#: app/Admin.php:23
+msgid "Open"
+msgstr "Öffnen"
+
+#: app/Admin.php:57
+msgid "Overview"
+msgstr "Übersicht"
+
+#: app/Templates.php:69
+msgid "Page not found (404)"
+msgstr "Seite nicht gefunden (404)"
+
+#: app/Templates.php:123
+#: app/Templates.php:216
+msgid "Page not found"
+msgstr "Seite nicht gefunden"
+
+#: app/Admin.php:59
+msgid "Pages"
+msgstr "Seiten"
+
+#: app/Admin.php:60
+msgid "Page templates"
+msgstr "Seitenvorlagen"
+
+#: app/Admin.php:233
+#: app/Admin.php:249
+msgid "Return to the WordPress editor"
+msgstr "Zurück zum WordPress-Editor"
+
+#. translators: %s: search words
+#: app/Templates.php:125
+#, php-format
+msgid "Search results for “%s”"
+msgstr "Suchergebnisse für „%s“"
+
+#: app/Templates.php:69
+msgid "Search results"
+msgstr "Suchergebnisse"
+
+#: app/Admin.php:65
+msgid "Settings"
+msgstr "Einstellungen"
+
+#. translators: %s: name of a content type, e.g. "Post"
+#: app/Templates.php:56
+#, php-format
+msgid "Single: %s"
+msgstr "Einzelansicht: %s"
+
+#: app/Admin.php:52
+msgid "The interface of NCanvas has not been built. Run bin/build.sh."
+msgstr "Die Oberfläche von NCanvas ist noch nicht gebaut. Führen Sie bin/build.sh aus."
+
+#: app/Api.php:63
+msgid "This address does not exist."
+msgstr "Diese Adresse gibt es nicht."
+
+#: app/Admin.php:222
+msgid "This page can be designed with NCanvas. Its present content is taken along."
+msgstr "Diese Seite lässt sich mit NCanvas gestalten. Der vorhandene Inhalt wird übernommen."
+
+#: app/Admin.php:221
+msgid "This page is designed with NCanvas. Its title, address and publication are the same here and there; its content is edited in the builder."
+msgstr "Diese Seite ist mit NCanvas gestaltet. Titel, Adresse und Veröffentlichung sind hier und dort dieselben; der Inhalt wird im Builder bearbeitet."
+
+#: app/Api.php:76
+msgid "This site already has published NCanvas pages. A new design replaces its theme and its menus; the published pages stay and new pages are added as drafts."
+msgstr "Diese Website hat bereits veröffentlichte NCanvas-Seiten. Ein neuer Entwurf ersetzt Theme und Menüs; die veröffentlichten Seiten bleiben, neue Seiten kommen als Entwurf dazu."
+
+#: app/Admin.php:58
+msgid "Website studio"
+msgstr "Website-Studio"
+
+#: app/Admin.php:212
+msgid "You are not allowed to edit this page."
+msgstr "Sie dürfen diese Seite nicht bearbeiten."
+
+#: app/Admin.php:98
+msgid "You are not allowed to open NCanvas."
+msgstr "Sie dürfen NCanvas nicht öffnen."
+
+#. Plugin Name of the plugin
+#: ncanvas.php
+msgid "NCanvas"
+msgstr "NCanvas"
+
+#. Plugin URI of the plugin
+#: ncanvas.php
+msgid "https://github.com/nastycodes-Software/NCanvas"
+msgstr "https://github.com/nastycodes-Software/NCanvas"
+
+#. Description of the plugin
+#: ncanvas.php
+msgid "A visual website builder that works with WordPress: its pages, menus, media library, users and WooCommerce products. Website studio, components, templates, themes, forms and cookieless analytics."
+msgstr "Ein visueller Website-Baukasten, der mit WordPress arbeitet: mit seinen Seiten, Menüs, der Mediathek, den Benutzern und den Produkten von WooCommerce. Mit Website-Studio, Komponenten, Vorlagen, Themes, Formularen und Statistik ohne Cookies."
+
+#. Author of the plugin
+#: ncanvas.php
+msgid "nasty.codes Software"
+msgstr "nasty.codes Software"
+
+#. Author URI of the plugin
+#: ncanvas.php
+msgid "https://nasty.codes"
+msgstr "https://nasty.codes"

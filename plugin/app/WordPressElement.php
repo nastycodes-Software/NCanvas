@@ -77,7 +77,10 @@ final class WordPressElement
         $footer = self::capture(static function (): void {
             wp_script_modules()->print_import_map();
             wp_script_modules()->print_enqueued_script_modules();
-            wp_script_modules()->print_script_module_data();
+            // Since WordPress 6.7.
+            if (method_exists(wp_script_modules(), 'print_script_module_data')) {
+                wp_script_modules()->print_script_module_data();
+            }
             wp_print_footer_scripts();
         });
         $style = (int) strpos($document, '<style data-ncanvas-document>');

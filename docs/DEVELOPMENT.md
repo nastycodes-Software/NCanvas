@@ -36,6 +36,8 @@ Each script explains itself with `--help`; for `bin/local-wp.sh` it is `-h`.
 |---------|---------|
 | `bin/check.sh` | Syntax of PHP, types, and the texts in both languages. With `--site` also the self-check in WordPress |
 | `bin/build.sh` | Builds the interface and packs `build/ncanvas-<version>.zip` |
+| `bin/test-package.sh` | Runs [Plugin Check](https://wordpress.org/plugins/plugin-check/) on the ZIP. It has to be free of errors and warnings |
+| `bin/i18n.sh` | Updates the German translation of `plugin/app` |
 | `bin/local-wp.sh` | WP-CLI for the LocalWP site. `NCANVAS_WP_PATH` chooses another site |
 
 In `web/`:
@@ -76,7 +78,7 @@ There is no development server: the interface needs the login and the configurat
 |------------------|------|
 | In the interface | `web/src/i18n/locales/en.json` and `de.json`, used with `t('…')` |
 | In answers of the engine, and in forms and e-mails | `plugin/resources/lang/en.json` and `de.json`, used with `\NCanvas\t('…')` |
-| In the WordPress admin, from `plugin/app` | `__('…', 'ncanvas')`, German in `plugin/languages/ncanvas-de_DE.l10n.php` |
+| In the WordPress admin, from `plugin/app` | `__('…', 'ncanvas')`, then run `bin/i18n.sh` and translate it in `plugin/languages/ncanvas-de_DE.po` |
 
 ### A REST address
 
@@ -129,8 +131,11 @@ which hides mistakes with [frames without an origin](ARCHITECTURE.md#interface-w
 1. Set the version in `plugin/ncanvas.php` (twice), `plugin/readme.txt` and `web/package.json`.
    `bin/build.sh` stops if they differ.
 2. Add the changes to the changelog in `plugin/readme.txt`, and update [ROADMAP.md](ROADMAP.md).
-3. Commit. Run `bin/check.sh --site`, `bin/build.sh` and the round above.
+3. Commit. Run `bin/check.sh --site`, `bin/build.sh`, `bin/test-package.sh` and the round above.
 4. Push, and start the workflow "Release" on GitHub (Actions > Release > Run workflow). It builds the
    ZIP and publishes it as the release `v<version>`, before 1.0 as a pre-release.
    The dialog behind the version at the bottom of the interface shows the number of this build and its
    commit.
+
+`.wordpress-org` contains the icons, banners and screenshots for the page on WordPress.org. They are not
+part of the ZIP. `readme.txt` has the captions of the screenshots.
