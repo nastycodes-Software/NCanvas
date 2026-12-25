@@ -97,40 +97,70 @@ msgstr ""
 msgid "You are not allowed to open NCanvas."
 msgstr ""
 
-#: app/Admin.php:165
-#: app/Admin.php:184
-#: app/Admin.php:231
-#: app/Admin.php:247
+#: app/Admin.php:166
+#: app/Admin.php:185
+#: app/Admin.php:232
+#: app/Admin.php:248
 msgid "Edit with NCanvas"
 msgstr ""
 
-#: app/Admin.php:186
+#: app/Admin.php:187
 msgid "Edit template with NCanvas"
 msgstr ""
 
-#: app/Admin.php:212
+#: app/Admin.php:213
 msgid "You are not allowed to edit this page."
 msgstr ""
 
-#: app/Admin.php:221
+#: app/Admin.php:222
 msgid "This page is designed with NCanvas. Its title, address and publication are the same here and there; its content is edited in the builder."
 msgstr ""
 
-#: app/Admin.php:222
+#: app/Admin.php:223
 msgid "This page can be designed with NCanvas. Its present content is taken along."
 msgstr ""
 
-#: app/Admin.php:233
-#: app/Admin.php:249
+#: app/Admin.php:234
+#: app/Admin.php:250
 msgid "Return to the WordPress editor"
 msgstr ""
 
-#: app/Api.php:63
+#: app/Ai.php:35
+msgid "AI needs WordPress 7.0 or later and must not be switched off there."
+msgstr ""
+
+#: app/Ai.php:46
+msgid "No AI model answers. Connect a provider under Settings > Connectors."
+msgstr ""
+
+#. translators: %s: what the AI provider answered
+#: app/Ai.php:55
+#, php-format
+msgid "The AI did not answer: %s"
+msgstr ""
+
+#: app/Ai.php:78
+msgid "The answer of the AI could not be read. Try again."
+msgstr ""
+
+#: app/Api.php:66
 msgid "This address does not exist."
 msgstr ""
 
-#: app/Api.php:76
+#: app/Api.php:73
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: app/Api.php:92
 msgid "This site already has published NCanvas pages. A new design replaces its theme and its menus; the published pages stay and new pages are added as drafts."
+msgstr ""
+
+#: app/Assistant.php:26
+msgid "Describe the page first."
+msgstr ""
+
+#: app/Assistant.php:78
+msgid "Say first what the texts should be about."
 msgstr ""
 
 #. translators: %s: database error message

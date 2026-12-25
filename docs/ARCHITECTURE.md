@@ -51,6 +51,12 @@ For posts, archives, the search and "not found", `Templates` looks for a design 
 and of other plugins cannot reach it. Its requests go to `ncanvas/v1`. `Api` finds the controller in
 `routes.php`, and the controller checks the permission.
 
+**Somebody uses AI.** The builder sends the wish and the names of the components to `/ai/page`, and gets
+sections with a brief for each. Then it asks `/ai/texts` for one section after the other, so every question
+fits into the memory of a small model. `web/src/web/lib/document/copy.ts` picks the texts out of a section and
+puts the new ones back: only words, never links, addresses or pictures. The AI writes no HTML and no design. The
+result is one step to undo, and saved like any other change.
+
 **Somebody changes a page in WordPress.** `PageSync` listens to the hooks for posts and updates the
 page of the builder: title, address, parent, status, trash.
 
@@ -64,6 +70,7 @@ page of the builder: title, address, parent, status, trash.
 | `Templates` | Designs for posts, archives, search, 404 and products |
 | `Admin` | The screen, and the ways into it from pages and posts |
 | `Api`, `routes.php` | REST |
+| `Assistant`, `Ai` | What the AI is asked for: the plan of a page, and texts. The AI client of WordPress |
 | `Permissions` | Permissions of the engine as capabilities |
 | `Pages`, `PageSync` | A page of the builder and a post are the same page |
 | `Menus`, `MenuItems` | The menus under Appearance → Menus |

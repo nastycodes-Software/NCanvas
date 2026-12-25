@@ -19,10 +19,11 @@ import { useNavigate } from 'react-router-dom';
 import { toast } from '@/components/ui/sonner';
 import { loadPrimitiveCatalog } from '../../lib/artifactWorkflow';
 import { useConfirm } from '@/components/useConfirm';
+import { host } from '@/lib/host';
 import { Button } from '@/components/ui/button';
 import {
   ArrowDown, ArrowUp, Blocks, Copy, CornerLeftUp, Eye, EyeOff, ExternalLink, FileText, Globe, Keyboard, Languages, Layers,
-  Loader2, Maximize2, Monitor, MousePointerClick, PenLine, Plus, RefreshCw, Rocket, Save, Search, Settings2, Smartphone, Tablet, Trash2,
+  Loader2, Maximize2, Monitor, MousePointerClick, PenLine, Plus, RefreshCw, Rocket, Save, Search, Settings2, Smartphone, Sparkles, Tablet, Trash2,
   Type, X, ClipboardPaste, RotateCcw, Unlink, type LucideIcon,
 } from 'lucide-react';
 
@@ -40,6 +41,7 @@ import { ComponentPalette } from './ComponentPalette';
 import { NodeInspector, type InspectorView } from './NodeInspector';
 import { ReusableComponentPalette, placedComponentIds } from './ReusableComponentPalette';
 import { ReusableInstanceInspector } from './ReusableInstanceInspector';
+import { AiDialog } from './AiDialog';
 import { ArtifactSidebar } from './ArtifactSidebar';
 import { BuilderEmptyState, PanelNotice } from './BuilderChrome';
 import { ContentInspector, TranslationNotice } from './ContentInspector';
@@ -343,6 +345,7 @@ function VisualDocumentEditorInner({
   // The palette and the shortcut sheet, both reachable from every key and button.
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
   // What the canvas draws for the selection, so a field nothing sets still
   // names its real value.
   const [computedStyles, setComputedStyles] = useState<{ nodeId: string | null; values: Record<string, string> }>({ nodeId: null, values: {} });
@@ -2230,6 +2233,8 @@ function VisualDocumentEditorInner({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [select, panels.setInspectorOpen]);
 
+  // Pages are made of sections; a variant shows one part of a component only.
+  const canAskAi = host.ai && policy.contextType === 'page' && !overrideLayer && !!documentState;
   const commands = useMemo<EditorCommand[]>(() => {
     const group = {
       add: t('web.shell.group.add'),
@@ -2249,6 +2254,7 @@ function VisualDocumentEditorInner({
       list.push({ id: `action-${action.key}`, label: action.label, group: group.selection, icon: actionIcons[action.key], shortcut: action.shortcut, disabled: action.disabled, hint: action.disabled ? action.reason : undefined, run: action.run });
     }
     if (selectedNodeId) list.push({ id: 'deselect', label: t('web.shell.deselect'), group: group.selection, icon: X, shortcut: 'escape', run: () => select(null) });
+    if (canAskAi) list.push({ id: 'ai', label: t('web.builder.ai.title'), group: group.document, icon: Sparkles, run: () => setAiOpen(true) });
     if (canDesign) {
       list.push({ id: 'open-library', label: t('web.shell.open_library'), group: group.add, icon: Plus, shortcut: 'a', run: openLibrary });
       for (const component of reusableComponents) {
@@ -2310,7 +2316,7 @@ function VisualDocumentEditorInner({
     list.push({ id: 'shortcuts', label: t('web.shell.shortcuts'), group: group.help, icon: Keyboard, shortcut: '?', run: () => setShortcutsOpen(true) });
     return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeLocale, canDesign, canvasInfo.overlays, capabilities.publish, contentHierarchy, elementCatalog, flushChanges, goTo, handlePreview, handlePublish, hierarchy, insertComponent, insertReusableComponent, livePreview, liveUrl, localeOptions, nodeActions, onPreview, onPublish, openLibrary, overlaysVisible, panels.toggle, panels.setInspectorOpen, policy.artifactLabel, policy.panels, previewing, reusableComponents, select, selectedNodeId, setInspectorTab, showDocumentSettings, siblings, t, togglePanels, viewport, zoomTo]);
+  }, [activeLocale, canAskAi, canDesign, canvasInfo.overlays, capabilities.publish, contentHierarchy, elementCatalog, flushChanges, goTo, handlePreview, handlePublish, hierarchy, insertComponent, insertReusableComponent, livePreview, liveUrl, localeOptions, nodeActions, onPreview, onPublish, openLibrary, overlaysVisible, panels.toggle, panels.setInspectorOpen, policy.artifactLabel, policy.panels, previewing, reusableComponents, select, selectedNodeId, setInspectorTab, showDocumentSettings, siblings, t, togglePanels, viewport, zoomTo]);
 
   const shortcutGroups = useMemo<ShortcutGroup[]>(() => [
     {
@@ -2752,9 +2758,12 @@ function VisualDocumentEditorInner({
               title={t(bareRoot ? policy.bareRootTitle : policy.emptyTitle)}
               description={t(bareRoot ? policy.bareRootDescription : policy.emptyDescription)}
               action={canDesign ? (
-                <Button size="sm" variant="accent" onClick={openLibrary}>
-                  <Plus className="h-3.5 w-3.5" /> {t('web.shell.open_library')}
-                </Button>
+                <div className="flex flex-wrap justify-center gap-2">
+                  <Button size="sm" variant="accent" onClick={openLibrary}>
+                    <Plus className="h-3.5 w-3.5" /> {t('web.shell.open_library')}
+                  </Button>
+                  {canAskAi && <Button size="sm" variant="outline" onClick={() => setAiOpen(true)}><Sparkles className="h-3.5 w-3.5" /> {t('web.builder.ai.open')}</Button>}
+                </div>
               ) : undefined}
             />
           </div>
@@ -2870,6 +2879,7 @@ function VisualDocumentEditorInner({
           {languageSwitch}
           {overlaysToggle}
           <ShortcodesToggle />
+          {canAskAi && !previewing && <Button variant="ghost" size="sm" onClick={() => setAiOpen(true)}><Sparkles className="h-3.5 w-3.5" /><span className="max-xl:sr-only">{t('web.builder.ai.open')}</span></Button>}
         </ViewControls>
       )}
       preview={livePreview
@@ -2884,6 +2894,19 @@ function VisualDocumentEditorInner({
           <CanvasContextMenu state={contextMenu} onClose={() => setContextMenu(null)} />
           <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} commands={commands} placeholder={t('web.shell.command_placeholder_builder', { kind: t(policy.artifactLabelLower) })} />
           <ShortcutSheet open={shortcutsOpen} onOpenChange={setShortcutsOpen} groups={shortcutGroups} />
+          {canAskAi && documentState && (
+            <AiDialog
+              open={aiOpen} onOpenChange={setAiOpen} document={documentState} title={pageName} canDesign={canDesign} instanceOf={instanceNode}
+              selected={selectedChain.find((id) => documentState.root.children.some((child) => child.id === id)) ?? selectedNodeId}
+              context={{ components: reusableComponents, elementCatalog, definitions: componentMap, theme: classTheme, wording: unresolvedWording, locale: activeLocale, defaultLocale }}
+              onApply={(next, seo) => {
+                if (!commitDocument(next)) return false;
+                // Only what nobody has written yet.
+                if (seo && artifact?.contextType === 'page' && !artifact.seoTitle && !artifact.seoDescription) changeArtifact({ ...artifact, seoTitle: seo.title, seoDescription: seo.description });
+                return true;
+              }}
+            />
+          )}
           {confirmDialog}
         </>
       )}

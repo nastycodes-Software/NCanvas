@@ -44,6 +44,7 @@ A WordPress site is one website, and its id is always `site`.
 | Publishing | `/websites/site/pages/{id}/publish`, `/unpublish`, `/revisions` | Publish, withdraw, restore a version as draft, roll back; `/websites/site/publish` for the whole website |
 | Studio | `/website-creations` | Drafts of new websites; `/plan`, `/preview`, `/{id}/create` |
 | Components | `/components` | Your own and the built-in ones |
+| AI | `/ai/page`, `/ai/texts` | The plan of a page from a wish and a list of components; new texts for one section. Neither stores anything |
 | Page templates | `/templates` | With import and export |
 | Themes | `/themes`, `/websites/site/theme` | Themes, and the one in use |
 | Fonts | `/fonts` | Upload, or import from the catalog |

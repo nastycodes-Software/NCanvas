@@ -51,6 +51,9 @@ final class Api
 
             return new \WP_REST_Response(['success' => true, 'data' => ['html' => in_array($kind, ['html', 'sidebar'], true) ? WordPressElement::preview((bool) $request->get_param('shortcodes'), null, static fn (): string => WordPressElement::render($kind, (string) $request->get_param('code'))) : '']]);
         }
+        if ($method === 'POST' && in_array($path, ['/ai/page', '/ai/texts'], true)) {
+            return self::assistant($request, $path);
+        }
         foreach (require __DIR__ . '/routes.php' as [$verb, $pattern, $controller, $action]) {
             if ($verb !== $method || preg_match('~^' . preg_replace('/\{(\w+)\}/', '(?P<$1>[^/]+)', $pattern) . '$~', $path, $m) !== 1) {
                 continue;
@@ -61,6 +64,19 @@ final class Api
         }
 
         return new \WP_Error('ncanvas_no_route', __('This address does not exist.', 'ncanvas'), ['status' => 404]);
+    }
+
+    private static function assistant(\WP_REST_Request $request, string $path): \WP_REST_Response
+    {
+        [$permission, $ask] = $path === '/ai/page' ? ['web.pages.design', Assistant::page(...)] : ['web.pages.update', Assistant::texts(...)];
+        if (!Permissions::allows($permission)) {
+            return new \WP_REST_Response(['success' => false, 'error' => __('You are not allowed to do this.', 'ncanvas')], 403);
+        }
+        $answer = $ask($request);
+
+        return is_wp_error($answer)
+            ? new \WP_REST_Response(['success' => false, 'error' => $answer->get_error_message(), 'error_code' => strtoupper((string) $answer->get_error_code())], (int) ($answer->get_error_data()['status'] ?? 500))
+            : new \WP_REST_Response(['success' => true, 'data' => $answer]);
     }
 
     /** @param array<string, string> $parameters */

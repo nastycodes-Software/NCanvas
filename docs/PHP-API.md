@@ -3,7 +3,8 @@
 Filters, actions and data for themes and plugins. Everything else in the plugin is internal and may
 change with every version.
 
-- [Filters](#filters): [`ncanvas_capability`](#ncanvas_capability), [`ncanvas_scope`](#ncanvas_scope)
+- [Filters](#filters): [`ncanvas_capability`](#ncanvas_capability), [`ncanvas_scope`](#ncanvas_scope),
+  [`ncanvas_ai_prompt`](#ncanvas_ai_prompt)
 - [Actions](#actions)
 - [Constant](#constant)
 - [Data in designs](#data-in-designs)
@@ -65,6 +66,15 @@ add_filter('ncanvas_scope', function (array $scope): array {
 A design repeats an element for `data.events` and reads `title` in it. The filter runs whenever a page
 is rendered, so cache what is slow. Visitors can see everything a design shows: pass on public data
 only.
+
+### `ncanvas_ai_prompt`
+
+The question to the AI, before it is sent: a `WP_AI_Client_Prompt_Builder` of WordPress. NCanvas uses
+Ollama if it is connected, with `qwen3:8b` if that model is installed, and otherwise lets WordPress choose.
+
+```php
+add_filter('ncanvas_ai_prompt', fn ($prompt) => $prompt->using_model_preference(['ollama', 'gemma3:12b']));
+```
 
 ## Actions
 

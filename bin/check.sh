@@ -4,7 +4,7 @@
 # Usage: bin/check.sh [--site] [--php | --ui] [--help]
 #
 #   --php    Only PHP: syntax.
-#   --ui     Only the interface: types, texts in both languages.
+#   --ui     Only the interface: types, texts in both languages, texts written by AI.
 #   --site   Also the self-check in the LocalWP site (see bin/local-wp.sh).
 #            It removes what it creates. The plugin has to be active there.
 set -euo pipefail
@@ -34,6 +34,7 @@ fi
 if ((ui)); then
     step 'Types' npm --prefix web run typecheck
     step 'Texts of the interface' node tests/texts.mjs
+    step 'Texts written by AI' node tests/copy.mjs
 fi
 if ((site)); then
     step 'Self-check in WordPress' bin/local-wp.sh eval-file tests/check.php

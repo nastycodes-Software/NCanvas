@@ -8,6 +8,7 @@ with a self-check, but not yet on many sites.
 - [x] Website studio: drafts, preview, creation with pages, menus, form and theme
 - [x] Builder: editing on the page, structure, screen sizes, undo, publishing
 - [x] Versions: restore as draft, roll back
+- [x] AI of WordPress 7.0: creates a page from the components of the website, and writes texts anew
 - [x] Themes, components, page templates, fonts
 - [x] Designs for posts, archives, search, 404 and WooCommerce products
 - [x] Forms: steps, rules, uploads, e-mail, webhooks, protection against spam, export
@@ -24,6 +25,8 @@ with a self-check, but not yet on many sites.
 
 ## Known limits
 
+- **AI** is tested with Ollama and `qwen3:8b` only. A small model writes usable drafts, but mixes up forms of address now
+  and then. It does not choose pictures or links, and does not fill the website studio.
 - **Shortcodes in previews** run in an isolated frame. One that needs the visitor's session, such as a cart,
   can look different there than on the website.
 - **One website per WordPress site.** In a network, every site has its own.

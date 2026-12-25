@@ -14,6 +14,8 @@ export interface HostConfig {
   shop: boolean;
   seoPlugin: string | null;
   versolect: boolean;
+  /** Whether WordPress can talk to a language model. */
+  ai: boolean;
   wordpressCss: string;
   /** Version of the plugin. */
   version: string;

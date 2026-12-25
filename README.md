@@ -25,6 +25,13 @@ pictures and users stay those of WordPress.
 - Designs for WordPress content: single posts, archives, search results, the 404 page, and products
   of WooCommerce.
 
+**With AI**
+
+- Describe a page and get it: fitting sections of your website in a good order, with texts and the search
+  result. Or have the texts of a page or one section written anew. One step to undo.
+- Uses the AI of WordPress 7.0 or later with the provider you connect there. Works with
+  [Ollama](https://wordpress.org/plugins/ai-provider-for-ollama/) on your own computer.
+
 **Operation**
 
 - Forms with several steps, rules, uploads, e-mails, webhooks and protection against spam.

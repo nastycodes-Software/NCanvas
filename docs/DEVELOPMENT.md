@@ -34,7 +34,7 @@ Each script explains itself with `--help`; for `bin/local-wp.sh` it is `-h`.
 
 | Command | Purpose |
 |---------|---------|
-| `bin/check.sh` | Syntax of PHP, types, and the texts in both languages. With `--site` also the self-check in WordPress |
+| `bin/check.sh` | Syntax of PHP, types, the texts in both languages, and how texts of the AI get into a section. With `--site` also the self-check in WordPress |
 | `bin/build.sh` | Builds the interface and packs `build/ncanvas-<version>.zip` |
 | `bin/test-package.sh` | Runs [Plugin Check](https://wordpress.org/plugins/plugin-check/) on the ZIP. It has to be free of errors and warnings |
 | `bin/i18n.sh` | Updates the German translation of `plugin/app` |

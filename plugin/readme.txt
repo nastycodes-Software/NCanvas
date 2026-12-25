@@ -23,6 +23,10 @@ NCanvas builds websites on the page, and stays with WordPress: pages, menus, pic
 * Themes, components and page templates change the design everywhere at once.
 * Designs for single posts, archives, search results, the 404 page and WooCommerce products.
 
+= AI =
+
+* With the AI of WordPress 7.0 or later: describe a page and get its sections and texts, or have the texts of a page or section written anew.
+
 = Operation =
 
 * Forms with steps, uploads, e-mails, webhooks and protection against spam.
@@ -47,6 +51,7 @@ NCanvas builds websites on the page, and stays with WordPress: pages, menus, pic
 NCanvas sends nothing to its author and does not track anybody. It uses other services only when you ask it to:
 
 * **Google Fonts.** When you choose a font from the catalog, or a design that uses one, your server downloads it once from fonts.googleapis.com and fonts.gstatic.com. The request contains the name of the font and the address of your server. Visitors load the font from your site. [Terms](https://developers.google.com/fonts/terms), [privacy](https://developers.google.com/fonts/faq/privacy)
+* **Your AI provider.** When you create a page or texts with AI, your description, the name and tagline of the website, the title of the page, and the names and texts of its sections are sent through WordPress to the provider that you have connected there. Its terms and privacy policy apply.
 * **Your webhooks.** If you add a webhook to a form, its submissions are sent to the address that you enter.
 * **Google Analytics.** Only if you enter your own measurement ID in a consent banner, and only after a visitor has agreed. The browser of the visitor then loads a script from www.googletagmanager.com. [Terms](https://marketingplatform.google.com/about/analytics/terms/), [privacy](https://policies.google.com/privacy)
 

@@ -100,6 +100,21 @@ try {
     }
     $check('delete menu', 200, $api('DELETE', "/websites/site/menus/{$menu->id}")->get_status());
 
+    // The AI is not asked here. What it may answer, and who may ask it, is checked instead.
+    $plan = ['type' => 'object', 'properties' => ['section' => ['type' => 'string', 'enum' => ['s1']]], 'required' => ['section'], 'additionalProperties' => false];
+    $check('answer of the AI', ['section' => 's1'], NCanvas\Ai::read("```json\n{\"section\": \"s1\"}\n```", $plan));
+    foreach (['a section that does not exist' => '{"section": "s2"}', 'something extra' => '{"section": "s1", "script": "x"}', 'half an answer' => '{"section": "s'] as $name => $text) {
+        $check("AI: {$name}", true, is_wp_error(NCanvas\Ai::read($text, $plan)));
+    }
+    $check('AI: no wish', 422, $api('POST', '/ai/page', ['wish' => ' ', 'components' => [['id' => 'x', 'name' => 'X']]])->get_status());
+    $check('AI: no texts', 422, $api('POST', '/ai/texts', ['brief' => 'x', 'fields' => []])->get_status());
+    $users[] = $editor = wp_insert_user(['user_login' => 'ncanvas-check-ai', 'user_pass' => wp_generate_password(), 'role' => 'editor']);
+    foreach ([[$editor, '/ai/page', [403]], [$editor, '/ai/texts', [422]], [0, '/ai/page', [401, 403]], [0, '/ai/texts', [401, 403]]] as [$user, $path, $expected]) {
+        wp_set_current_user($user);
+        $check("AI: user {$user} at {$path}", true, in_array($api('POST', $path)->get_status(), $expected, true));
+    }
+    wp_set_current_user($admin);
+
     // A new form speaks the language of the website, whoever creates it.
     $language = NCanvas\make(NCanvas\Engine\Repositories\WebsiteRepositoryContract::class)->findById(NCanvas\WEBSITE)->defaultLanguage;
     $form = $api('POST', '/forms', ['name' => 'NCanvas check', 'website_id' => 'site'])->get_data()->data->form;
