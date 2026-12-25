@@ -4,7 +4,7 @@ Tags: website builder, page builder, forms, analytics, templates
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ A visual website builder that works with WordPress: its pages, menus, media libr
 
 NCanvas builds websites on the page, and stays with WordPress: pages, menus, pictures and users are those you already have.
 
-**Version 0.1.0 is a preview.** Try it on a copy of your site first.
+**Version 0.1.1 is a preview.** Try it on a copy of your site first.
 
 = Design =
 
@@ -48,10 +48,11 @@ NCanvas builds websites on the page, and stays with WordPress: pages, menus, pic
 
 == External services ==
 
-NCanvas sends nothing to its author and does not track anybody. It uses other services only when you ask it to:
+NCanvas sends nothing to its author and does not track anybody. Apart from the search for updates, it uses other services only when you ask it to:
 
 * **Google Fonts.** When you choose a font from the catalog, or a design that uses one, your server downloads it once from fonts.googleapis.com and fonts.gstatic.com. The request contains the name of the font and the address of your server. Visitors load the font from your site. [Terms](https://developers.google.com/fonts/terms), [privacy](https://developers.google.com/fonts/faq/privacy)
 * **Your AI provider.** When you create a page or texts with AI, your description, the name and tagline of the website, the title of the page, and the names and texts of its sections are sent through WordPress to the provider that you have connected there. Its terms and privacy policy apply.
+* **GitHub.** When an administrator opens the dialog with the version, and twice a day together with the updates of other plugins, your server asks github.com for the newest release of NCanvas, and downloads it when you install it. GitHub receives the IP address of your server. [Terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), [privacy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 * **Your webhooks.** If you add a webhook to a form, its submissions are sent to the address that you enter.
 * **Google Analytics.** Only if you enter your own measurement ID in a consent banner, and only after a visitor has agreed. The browser of the visitor then loads a script from www.googletagmanager.com. [Terms](https://marketingplatform.google.com/about/analytics/terms/), [privacy](https://policies.google.com/privacy)
 
@@ -104,6 +105,10 @@ Counting visits uses no cookies and stores no addresses. Clicks, scrolling and s
 5. The form studio, in dark mode.
 
 == Changelog ==
+
+= 0.1.1 =
+* New versions can be installed from the dialog behind the version, and under Plugins.
+* Create pages and write texts with the AI of WordPress.
 
 = 0.1.0 =
 * First version.

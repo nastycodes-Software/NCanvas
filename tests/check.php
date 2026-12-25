@@ -38,6 +38,25 @@ $page = static function (array $fields) use (&$posts): WP_Post {
 $admin = get_users(['role' => 'administrator', 'number' => 1])[0]->ID;
 wp_set_current_user($admin);
 
+// New versions from GitHub, whose answers are made up here.
+$latest = static function (string $releases, string $header = " * Requires at least: 6.9\n * Requires PHP:      8.4\n", string $file = ''): mixed {
+    $answer = static fn ($response, $arguments, string $url): array => ['response' => ['code' => 200], 'body' => str_starts_with($url, 'https://github.com/') ? $releases : $header];
+    add_filter('pre_http_request', $answer, 10, 3);
+    $update = apply_filters('update_plugins_github.com', false, [], $file ?: plugin_basename(NCANVAS_FILE), []);
+    remove_filter('pre_http_request', $answer);
+
+    return $update;
+};
+$release = '<link href="https://github.com/nastycodes-Software/NCanvas/releases/tag/v9.1.0"/><link href="https://github.com/nastycodes-Software/NCanvas/releases/tag/v9.0.0"/>';
+$update = $latest($release);
+$check('newest release', ['9.1.0', '6.9', '8.4'], [$update['version'] ?? null, $update['requires'] ?? null, $update['requires_php'] ?? null]);
+$check('an update never replaces source code', is_link(WP_PLUGIN_DIR . '/' . dirname(plugin_basename(NCANVAS_FILE))) ? '' : 'https://github.com/nastycodes-Software/NCanvas/releases/download/v9.1.0/ncanvas-9.1.0.zip', $update['package'] ?? null);
+$check('updates of other plugins', false, $latest($release, file: 'other/other.php'));
+$check('a release without requirements', false, $latest($release, 'no header'));
+foreach (['', '<feed></feed>', '<link href="https://github.com/nastycodes-Software/NCanvas/releases/tag/v1/../../x"/>'] as $answer) {
+    $check("unusable answer of GitHub: {$answer}", false, $latest($answer));
+}
+
 try {
     // Database adapter: values are data, whatever they look like.
     global $wpdb;

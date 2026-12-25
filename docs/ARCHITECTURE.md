@@ -71,6 +71,7 @@ page of the builder: title, address, parent, status, trash.
 | `Admin` | The screen, and the ways into it from pages and posts |
 | `Api`, `routes.php` | REST |
 | `Assistant`, `Ai` | What the AI is asked for: the plan of a page, and texts. The AI client of WordPress |
+| `Updater` | New versions from the releases on GitHub, which WordPress installs |
 | `Permissions` | Permissions of the engine as capabilities |
 | `Pages`, `PageSync` | A page of the builder and a post are the same page |
 | `Menus`, `MenuItems` | The menus under Appearance → Menus |

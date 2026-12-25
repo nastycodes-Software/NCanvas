@@ -46,6 +46,7 @@ final class Plugin
         PageSync::register();
         Front::register();
         Admin::register();
+        Updater::register();
         add_action('rest_api_init', [Api::class, 'register']);
         add_action('init', static function (): void {
             if (!wp_next_scheduled('ncanvas_daily')) {

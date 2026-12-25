@@ -9,7 +9,7 @@ A visual website builder for WordPress. A studio that turns a few answers into a
 a builder that edits it on the page, and themes, forms and analytics to go with it. Pages, menus,
 pictures and users stay those of WordPress.
 
-> **Version 0.1.0 is a preview.** Try it on a copy of your site first.
+> **Version 0.1.1 is a preview.** Try it on a copy of your site first.
 > [What works and what is missing](docs/ROADMAP.md)
 
 ## What it does
@@ -61,14 +61,17 @@ structure except "Plain". Download the ZIP of a
 Node 20 and the PHP extension `zip`:
 
 ```bash
-bin/build.sh        # creates build/ncanvas-0.1.0.zip
+bin/build.sh        # creates build/ncanvas-0.1.1.zip
 ```
 
 Upload it under Plugins → Add New, activate it, and open **NCanvas → Website studio**. Or with WP-CLI:
 
 ```bash
-wp plugin install build/ncanvas-0.1.0.zip --activate
+wp plugin install build/ncanvas-0.1.1.zip --activate
 ```
+
+New versions appear in NCanvas itself: open the dialog behind the version at the bottom and choose
+**Install**. They are listed under Plugins as well.
 
 **On nginx**, also choose a folder for files that visitors upload through forms, outside the web
 root. Apache is told to refuse access to the default folder, but nginx ignores that rule:

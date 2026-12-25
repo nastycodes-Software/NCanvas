@@ -137,5 +137,12 @@ which hides mistakes with [frames without an origin](ARCHITECTURE.md#interface-w
    The dialog behind the version at the bottom of the interface shows the number of this build and its
    commit.
 
+Every website with NCanvas then offers the new version, because `app/Updater.php` reads the
+newest release: its tag has to be `v<version>`, and its ZIP `ncanvas-<version>.zip`. A plugin folder that
+is a link, as in development, is not replaced.
+
+WordPress.org does not allow updates from elsewhere. Before a submission there, remove that class and
+the header `Update URI` in `ncanvas.php`.
+
 `.wordpress-org` contains the icons, banners and screenshots for the page on WordPress.org. They are not
 part of the ZIP. `readme.txt` has the captions of the screenshots.

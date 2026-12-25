@@ -4,7 +4,7 @@
  * Plugin Name:       NCanvas
  * Plugin URI:        https://github.com/nastycodes-Software/NCanvas
  * Description:       A visual website builder that works with WordPress: its pages, menus, media library, users and WooCommerce products. Website studio, components, templates, themes, forms and cookieless analytics.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.6
  * Requires PHP:      8.2
  * Author:            nasty.codes Software
@@ -13,6 +13,7 @@
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       ncanvas
  * Domain Path:       /languages
+ * Update URI:        https://github.com/nastycodes-Software/NCanvas
  *
  * @package NCanvas
  */
@@ -23,7 +24,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-const NCANVAS_VERSION = '0.1.0';
+const NCANVAS_VERSION = '0.1.1';
 const NCANVAS_FILE = __FILE__;
 
 spl_autoload_register(static function (string $class): void {

@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { Logo } from '@/components/Logo';
+import { Update } from '@/components/Update';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { useTranslation } from '@/i18n/I18nProvider';
@@ -74,6 +75,7 @@ export function About() {
               <a href={LICENSE} target="_blank" rel="noreferrer" className={LINK}>GPLv2 or later</a>
             </Fact>
           </dl>
+          {host.update && <Update config={host.update} />}
         </DialogBody>
         {/* Browsers only allow it on pages with HTTPS. */}
         {'clipboard' in navigator && (

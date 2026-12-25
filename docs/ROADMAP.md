@@ -1,6 +1,6 @@
 # Roadmap
 
-What NCanvas 0.1.0 can do, what is missing, and what comes next. It is a preview: tested by hand and
+What NCanvas 0.1.1 can do, what is missing, and what comes next. It is a preview: tested by hand and
 with a self-check, but not yet on many sites.
 
 ## State

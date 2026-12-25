@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: NCanvas 0.1.0\n"
+"Project-Id-Version: NCanvas 0.1.1\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -97,31 +97,31 @@ msgstr ""
 msgid "You are not allowed to open NCanvas."
 msgstr ""
 
-#: app/Admin.php:166
-#: app/Admin.php:185
-#: app/Admin.php:232
-#: app/Admin.php:248
+#: app/Admin.php:167
+#: app/Admin.php:186
+#: app/Admin.php:233
+#: app/Admin.php:249
 msgid "Edit with NCanvas"
 msgstr ""
 
-#: app/Admin.php:187
+#: app/Admin.php:188
 msgid "Edit template with NCanvas"
 msgstr ""
 
-#: app/Admin.php:213
+#: app/Admin.php:214
 msgid "You are not allowed to edit this page."
 msgstr ""
 
-#: app/Admin.php:222
+#: app/Admin.php:223
 msgid "This page is designed with NCanvas. Its title, address and publication are the same here and there; its content is edited in the builder."
 msgstr ""
 
-#: app/Admin.php:223
+#: app/Admin.php:224
 msgid "This page can be designed with NCanvas. Its present content is taken along."
 msgstr ""
 
-#: app/Admin.php:234
-#: app/Admin.php:250
+#: app/Admin.php:235
+#: app/Admin.php:251
 msgid "Return to the WordPress editor"
 msgstr ""
 

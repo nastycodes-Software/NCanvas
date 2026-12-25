@@ -37,14 +37,14 @@ msgstr "Komponenten"
 msgid "Designs"
 msgstr "Themes"
 
-#: app/Admin.php:187
+#: app/Admin.php:188
 msgid "Edit template with NCanvas"
 msgstr "Vorlage mit NCanvas bearbeiten"
 
-#: app/Admin.php:166
-#: app/Admin.php:185
-#: app/Admin.php:232
-#: app/Admin.php:248
+#: app/Admin.php:167
+#: app/Admin.php:186
+#: app/Admin.php:233
+#: app/Admin.php:249
 msgid "Edit with NCanvas"
 msgstr "Mit NCanvas bearbeiten"
 
@@ -93,8 +93,8 @@ msgstr "Seiten"
 msgid "Page templates"
 msgstr "Seitenvorlagen"
 
-#: app/Admin.php:234
-#: app/Admin.php:250
+#: app/Admin.php:235
+#: app/Admin.php:251
 msgid "Return to the WordPress editor"
 msgstr "Zurück zum WordPress-Editor"
 
@@ -126,11 +126,11 @@ msgstr "Die Oberfläche von NCanvas ist noch nicht gebaut. Führen Sie bin/build
 msgid "This address does not exist."
 msgstr "Diese Adresse gibt es nicht."
 
-#: app/Admin.php:223
+#: app/Admin.php:224
 msgid "This page can be designed with NCanvas. Its present content is taken along."
 msgstr "Diese Seite lässt sich mit NCanvas gestalten. Der vorhandene Inhalt wird übernommen."
 
-#: app/Admin.php:222
+#: app/Admin.php:223
 msgid "This page is designed with NCanvas. Its title, address and publication are the same here and there; its content is edited in the builder."
 msgstr "Diese Seite ist mit NCanvas gestaltet. Titel, Adresse und Veröffentlichung sind hier und dort dieselben; der Inhalt wird im Builder bearbeitet."
 
@@ -142,7 +142,7 @@ msgstr "Diese Website hat bereits veröffentlichte NCanvas-Seiten. Ein neuer Ent
 msgid "Website studio"
 msgstr "Website-Studio"
 
-#: app/Admin.php:213
+#: app/Admin.php:214
 msgid "You are not allowed to edit this page."
 msgstr "Sie dürfen diese Seite nicht bearbeiten."
 

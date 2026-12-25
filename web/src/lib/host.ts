@@ -21,6 +21,8 @@ export interface HostConfig {
   version: string;
   /** Versions of what it runs on, for administrators only. */
   system?: { wordpress: string; php: string };
+  /** For those who may update plugins. */
+  update: { url: string; plugin: string; nonce: string } | null;
 }
 
 declare global {
